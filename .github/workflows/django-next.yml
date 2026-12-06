@@ -16,7 +16,7 @@ jobs:
     continue-on-error: true
     env:
       DJANGO_SETTINGS_MODULE: quillkeep.settings.dev
-      DATA_DIR: ${{ runner.temp }}/data
+      DATA_DIR: /tmp/quillkeep-data
     steps:
       - uses: actions/checkout@v4
         env:
