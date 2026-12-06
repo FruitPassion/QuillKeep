@@ -20,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        env:
+          # GitHub repositories are SHA-256, checkout starts from a SHA-1 one by default.
+          GIT_DEFAULT_HASH: sha256
 
       - name: Work out the image name and version
         run: |

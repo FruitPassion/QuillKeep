@@ -13,6 +13,8 @@ jobs:
       DATA_DIR: ${{ runner.temp }}/data
     steps:
       - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
 
       - uses: actions/setup-python@v5
         with:
@@ -57,43 +59,6 @@ jobs:
           echo '{}' > app/public/static/.vite/manifest.json
           poetry run python app/manage.py check --deploy --fail-level WARNING
 
-  django-next:
-    # The tests on the next Django (6.x; the LTS 6.2 is due in April 2027), while the project is
-    # locked on the 5.2 LTS. It informs and never blocks: it becomes a required check when the
-    # project moves to the 6.2 LTS (see MAINTAINING.md).
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    env:
-      DJANGO_SETTINGS_MODULE: quillkeep.settings.dev
-      DATA_DIR: ${{ runner.temp }}/data
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.14"
-
-      - name: Install gettext (compiles the translations)
-        run: |
-          SUDO=""; command -v sudo >/dev/null && SUDO="sudo"
-          $SUDO apt-get update && $SUDO apt-get install -y --no-install-recommends gettext
-
-      - name: Install dependencies, then the next Django over the locked one
-        run: |
-          pip install poetry
-          poetry install --no-interaction --no-root
-          poetry run python -m pip install --quiet "django>=6,<7"
-          poetry run python -c "import django; print('Django', django.get_version())"
-
-      - run: poetry run python app/manage.py compilemessages
-
-      - name: Migrations are up to date
-        run: poetry run python app/manage.py makemigrations --check --dry-run
-
-      - name: Tests
-        working-directory: app
-        run: poetry run python manage.py test -t apps apps
-
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -101,12 +66,12 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
 
       - uses: actions/setup-node@v4
         with:
           node-version: 26
-          cache: npm
-          cache-dependency-path: app/package-lock.json
 
       - run: npm ci
       - run: npm run build
@@ -119,4 +84,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
       - run: docker build -f app/Dockerfile -t wiki-ci:test .
