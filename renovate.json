@@ -1,0 +1,64 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "labels": ["dependencies"],
+  "commitMessagePrefix": "chore(deps):",
+  "schedule": ["before 6am on monday"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "pinDigests": true,
+  "github-actions": {
+    "managerFilePatterns": ["/(^|/)\\.gitea/workflows/[^/]+\\.ya?ml$/"]
+  },
+  "packageRules": [
+    {
+      "description": "The framework and the packages whose minor versions change behaviour: one pull request each, reviewed by hand.",
+      "matchPackageNames": ["django", "django-unfold", "django-allauth"],
+      "groupName": null,
+      "automerge": false,
+      "addLabels": ["review-carefully"]
+    },
+    {
+      "description": "Major versions are never merged without a look.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["major"]
+    },
+    {
+      "description": "Front-end build tooling: group the minor and patch updates, merge them when CI is green.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "frontend tooling",
+      "automerge": true
+    },
+    {
+      "description": "Python linters and formatters: group the minor and patch updates, merge them when CI is green.",
+      "matchManagers": ["pep621", "poetry"],
+      "matchPackageNames": ["ruff", "djlint", "cssbeautifier", "jsbeautifier"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "python lint tooling",
+      "automerge": true
+    },
+    {
+      "description": "Django stays on the 5.2 LTS. When the 6.2 LTS is out (April 2027, see MAINTAINING.md), change allowedVersions to <6.3; the django-next job of the CI already tests the next release.",
+      "matchPackageNames": ["django"],
+      "allowedVersions": "<6"
+    },
+    {
+      "description": "Python follows what the locked Django declares: 5.2 stops at 3.14. Raise this when Django announces 3.15.",
+      "matchPackageNames": ["python"],
+      "allowedVersions": "<3.15"
+    },
+    {
+      "description": "Base images follow their pinned digest.",
+      "matchDatasources": ["docker"],
+      "pinDigests": true
+    }
+  ]
+}

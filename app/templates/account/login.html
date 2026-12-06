@@ -1,0 +1,98 @@
+{% load socialaccount static i18n django_vite form_styles %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="description" content="{{ instance.meta_description }}">
+        <meta name="robots" content="noindex">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>{% trans "Login" %} - {{ instance.site_name }}</title>
+        <link rel="icon" href="{{ instance.favicon_url }}">
+        <style>
+            /* No white flash in dark mode while the stylesheet loads (zinc-950, same as the page gradient end). */
+            @media (prefers-color-scheme: dark) { html { background: #09090b; } }
+        </style>
+        {% vite_hmr_client %}
+        <link rel="stylesheet" href="{% vite_asset_url 'application/auth.css' %}">
+    </head>
+    <body class="min-h-screen bg-gradient-to-b from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-zinc-950 flex items-center justify-center">
+        <main class="w-full max-w-md p-8 bg-white dark:bg-zinc-900 rounded-2xl shadow-lg border border-zinc-200 dark:border-zinc-800 text-center space-y-6">
+            <img src="{{ instance.logo_url }}"
+                 width="80"
+                 height="80"
+                 alt="{{ instance.site_name }}"
+                 class="mx-auto w-20 h-20 mb-2">
+            <h1 class="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+                {% trans "Login to" %} <span style="color: {{ instance.primary_color }}">{{ instance.site_name }}</span>
+            </h1>
+            <form method="post"
+                  action="{% url 'account_login' %}"
+                  class="space-y-4 text-left">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <ul class="space-y-1">
+                        {% for error in form.non_field_errors %}
+                            <li class="text-sm text-red-600 dark:text-red-400">{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                <div class="space-y-1.5">
+                    <label for="{{ form.login.id_for_label }}"
+                           class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ form.login.label }}</label>
+                    {{ form.login|styled }}
+                    {% for error in form.login.errors %}<p class="text-xs text-red-600 dark:text-red-400">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="space-y-1.5">
+                    <label for="{{ form.password.id_for_label }}"
+                           class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ form.password.label }}</label>
+                    {{ form.password|styled }}
+                    {% for error in form.password.errors %}<p class="text-xs text-red-600 dark:text-red-400">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                    <label class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                        {{ form.remember }} {{ form.remember.label }}
+                    </label>
+                    {% if EMAIL_CONFIGURED %}
+                        <a href="{% url 'account_reset_password' %}"
+                           class="text-sm underline"
+                           style="color: {{ instance.primary_color }}">{% trans "Forgot your password?" %}</a>
+                    {% endif %}
+                </div>
+                {% if redirect_field_value %}
+                    <input type="hidden"
+                           name="{{ redirect_field_name }}"
+                           value="{{ redirect_field_value }}">
+                {% endif %}
+                <button type="submit"
+                        class="w-full px-5 py-3 rounded-lg font-medium text-white hover:opacity-90 transition-opacity"
+                        style="background: {{ instance.primary_color }}">{% trans "Login" %}</button>
+            </form>
+            {% get_providers as socialaccount_providers %}
+            {% for provider in socialaccount_providers %}
+                {% if provider.id == "discord" %}
+                    <div class="pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                        <a href="{% provider_login_url 'discord' %}{% if redirect_field_value %}?next={{ redirect_field_value|urlencode }}{% endif %}"
+                           class="mt-4 inline-flex items-center justify-center gap-3 w-full px-5 py-3 rounded-lg font-medium text-white bg-[#5865F2] hover:bg-[#4752c4] transition-colors shadow-xs">
+                            <i class="fa-brands fa-discord text-xl"></i>
+                            <span>{% trans "Login with Discord" %}</span>
+                        </a>
+                    </div>
+                {% endif %}
+            {% endfor %}
+            {% if instance.registration_mode == "open" %}
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">
+                    {% trans "No account yet?" %}
+                    <a href="{% url 'account_signup' %}"
+                       class="underline"
+                       style="color: {{ instance.primary_color }}">{% trans "Sign up" %}</a>
+                </p>
+            {% endif %}
+            {% if messages %}
+                <ul class="space-y-2 mt-4">
+                    {% for message in messages %}<li class="text-sm text-red-600 dark:text-red-400">{{ message }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+        </main>
+    </body>
+</html>

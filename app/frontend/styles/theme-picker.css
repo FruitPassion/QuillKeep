@@ -1,0 +1,239 @@
+/* Theme picker (setup.widgets.ThemePicker): cards with a miniature in dark and light.
+   Shared by the admin (frontend/admin/admin.css) and the setup (frontend/styles/auth.css). */
+.wf-themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.75rem;
+}
+
+.wf-theme {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    border: 2px solid #d4d4d8;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #18181b;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.wf-theme:hover {
+    border-color: #a1a1aa;
+}
+
+.wf-theme:has(input:checked) {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 0.25);
+}
+
+.wf-theme:has(input:focus-visible) {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+html.dark .wf-theme,
+.dark .wf-theme {
+    border-color: #3f3f46;
+    background: #18181b;
+    color: #f4f4f5;
+}
+
+.wf-theme input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wf-theme__minis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+}
+
+.wf-theme__name {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.wf-theme__genres {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+/* A miniature of the site: bar, card, button. */
+.wf-mini {
+    display: flex;
+    flex-direction: column;
+    height: 3.6rem;
+    overflow: hidden;
+    border-radius: 0.3rem;
+    background: var(--m-page);
+    box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.25);
+}
+
+.wf-mini__bar {
+    display: flex;
+    gap: 0.2rem;
+    align-items: center;
+    height: 0.8rem;
+    padding: 0 0.25rem;
+    background: var(--m-header);
+}
+
+.wf-mini__bar i {
+    width: 0.5rem;
+    height: 0.2rem;
+    border-radius: 9999px;
+    background: var(--m-header-text);
+    opacity: 0.75;
+}
+
+.wf-mini__bar i:first-child {
+    width: 0.8rem;
+}
+
+.wf-mini__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.25rem;
+}
+
+.wf-mini__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.2rem;
+    border-radius: 0.2rem;
+    background: var(--m-card);
+    border-left: 2px solid var(--m-second);
+}
+
+.wf-mini__card b,
+.wf-mini__card s {
+    display: block;
+    height: 0.15rem;
+    border-radius: 9999px;
+    background: var(--m-text);
+    text-decoration: none;
+}
+
+.wf-mini__card b {
+    width: 70%;
+}
+
+.wf-mini__card s {
+    width: 45%;
+    opacity: 0.5;
+}
+
+.wf-mini__button {
+    width: 1.4rem;
+    height: 0.5rem;
+    border-radius: 0.2rem;
+    background: var(--m-accent);
+}
+
+
+/* Font picker (setup.widgets.FontPicker). */
+.wf-fonts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+}
+
+.wf-font {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.5rem 0.6rem;
+    border: 2px solid #d4d4d8;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #18181b;
+    cursor: pointer;
+}
+
+.wf-font:hover {
+    border-color: #a1a1aa;
+}
+
+.wf-font:has(input:checked) {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 0.25);
+}
+
+.wf-font:has(input:focus-visible) {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+html.dark .wf-font,
+.dark .wf-font {
+    border-color: #3f3f46;
+    background: #18181b;
+    color: #f4f4f5;
+}
+
+.wf-font input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wf-font__sample {
+    font-size: 1.6rem;
+    line-height: 1.2;
+}
+
+.wf-font__name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.wf-font__kind {
+    font-size: 0.72rem;
+    opacity: 0.7;
+}
+
+/* Fonts of one's own: the "+" card that adds one, the "×" that removes it (admin/font-upload.js). */
+.wf-font--add {
+    justify-content: center;
+    border-style: dashed;
+    font: inherit;
+    text-align: left;
+}
+
+.wf-font__delete {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    opacity: 0.55;
+    cursor: pointer;
+}
+
+.wf-font__delete:hover,
+.wf-font__delete:focus-visible {
+    background: rgb(220 38 38 / 0.15);
+    color: #dc2626;
+    opacity: 1;
+}
+
+.wf-fonts__error {
+    margin: 0.5rem 0 0;
+    font-size: 0.8125rem;
+    color: #dc2626;
+}

@@ -1,0 +1,56 @@
+/*
+ * Public site stylesheet (templates/base.html).
+ *
+ * Tailwind 4 is assembled by hand (instead of `@import "tailwindcss"`) to keep the
+ * exact cascade the site had with the Tailwind v3 Play CDN: everything is UNLAYERED and
+ * ordered   base.css (design system) -> preflight -> vendors -> utilities,
+ * so that specificity then source order decide, as before. Using CSS layers would make
+ * utilities always win over base.css (e.g. `rounded-full` over `form input[type=search]`).
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "./base.css";
+@import "tailwindcss/preflight.css";
+@import "./compat-v3.css";
+
+/* Vendors */
+@import "@fortawesome/fontawesome-free/css/all.css";
+@import "rpg-awesome/css/rpg-awesome.min.css";
+@import "../../static/css/pages/wikilinks.css";
+@import "./fonts.css";
+
+@import "tailwindcss/utilities.css";
+
+@source "../../templates";
+@source "../../apps";
+@source "../../static/js";
+/* Replaced by the v3 rules of compat-v3.css (same class names). */
+@source not inline("space-y-{1,2,3,4,5,6,8}");
+@source not inline("space-x-1");
+
+/*
+ * base.css defines CSS variables with the same names as Tailwind v4 theme variables
+ * (--radius-*, --leading-*, --shadow-xs/sm, --font-mono), which would silently change what
+ * `rounded-lg`, `leading-tight`, `shadow-sm`... mean. `inline` makes the utilities use these
+ * literal values (the Tailwind defaults, same as v3) instead of reading the variables.
+ */
+@theme inline {
+    --radius-xs: 0.125rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+/* Former `darkMode: 'class'` (toggled by static/js/common/theme-toggle.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Former `container: { center: true, padding: '1rem' }`. */
+@utility container {
+    margin-inline: auto;
+    padding-inline: 1rem;
+}

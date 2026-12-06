@@ -1,0 +1,78 @@
+{% load socialaccount static i18n django_vite form_styles %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="robots" content="noindex">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>{% trans "Sign up" %} - {{ instance.site_name }}</title>
+        <link rel="icon" href="{{ instance.favicon_url }}">
+        <style>
+            @media (prefers-color-scheme: dark) { html { background: #09090b; } }
+        </style>
+        {% vite_hmr_client %}
+        <link rel="stylesheet" href="{% vite_asset_url 'application/auth.css' %}">
+    </head>
+    <body class="min-h-screen bg-gradient-to-b from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-zinc-950 flex items-center justify-center py-8">
+        <main class="w-full max-w-md p-8 bg-white dark:bg-zinc-900 rounded-2xl shadow-lg border border-zinc-200 dark:border-zinc-800 space-y-6">
+            <header class="text-center space-y-2">
+                <img src="{{ instance.logo_url }}"
+                     width="64"
+                     height="64"
+                     alt="{{ instance.site_name }}"
+                     class="mx-auto w-16 h-16">
+                <h1 class="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+                    {% trans "Sign up to" %} <span style="color: {{ instance.primary_color }}">{{ instance.site_name }}</span>
+                </h1>
+            </header>
+            <form method="post"
+                  action="{% url 'account_signup' %}"
+                  class="space-y-4">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <ul class="space-y-1">
+                        {% for error in form.non_field_errors %}
+                            <li class="text-sm text-red-600 dark:text-red-400">{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                {% for field in form %}
+                    <div class="space-y-1.5">
+                        <label for="{{ field.id_for_label }}"
+                               class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ field.label }}</label>
+                        {{ field|styled }}
+                        {% if field.help_text %}<div class="field-help text-xs text-zinc-500 dark:text-zinc-400">{{ field.help_text|safe }}</div>{% endif %}
+                        {% for error in field.errors %}<p class="text-xs text-red-600 dark:text-red-400">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endfor %}
+                {% if redirect_field_value %}
+                    <input type="hidden"
+                           name="{{ redirect_field_name }}"
+                           value="{{ redirect_field_value }}">
+                {% endif %}
+                <button type="submit"
+                        class="w-full px-5 py-3 rounded-lg font-medium text-white hover:opacity-90 transition-opacity"
+                        style="background: {{ instance.primary_color }}">{% trans "Sign up" %}</button>
+            </form>
+            {% get_providers as socialaccount_providers %}
+            {% for provider in socialaccount_providers %}
+                {% if provider.id == "discord" %}
+                    <div class="pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                        <a href="{% provider_login_url 'discord' %}"
+                           class="mt-4 inline-flex items-center justify-center gap-3 w-full px-5 py-3 rounded-lg font-medium text-white bg-[#5865F2] hover:bg-[#4752c4] transition-colors shadow-xs">
+                            <i class="fa-brands fa-discord text-xl"></i>
+                            <span>{% trans "Sign up with Discord" %}</span>
+                        </a>
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <p class="text-sm text-center text-zinc-600 dark:text-zinc-400">
+                {% trans "Already have an account?" %}
+                <a href="{% url 'account_login' %}"
+                   class="underline"
+                   style="color: {{ instance.primary_color }}">{% trans "Login" %}</a>
+            </p>
+        </main>
+    </body>
+</html>

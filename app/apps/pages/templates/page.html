@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load markdown_extras nav_sidebar dict_utils page_types static i18n %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block breadcrumbs %}
+    {% for crumb in breadcrumbs %}<a href="{{ crumb.get_absolute_url }}">{{ crumb.title }}</a>{% endfor %}
+{% endblock %}
+{% block supplementary %}
+    {% include "partials/markdown_supplementary.html" %}
+{% endblock supplementary %}
+{% block hero %}
+    {% if page.slug == "home" and not page.parent_id %}{% include "partials/hero.html" %}{% endif %}
+{% endblock hero %}
+{% block content %}
+    {% if page.cover_image %}
+        <img class="page-cover" src="{{ page.cover_image.url }}" alt="" width="1600" height="533">
+    {% endif %}
+    {% include "partials/translation_notice.html" with obj=page %}
+    <article class="page prose prose-zinc max-w-none">
+        <h1 class="!mb-2">
+            <span>{{ page.title }}</span>
+            {% if page.get_type_display != "" %}
+                <span class="type-badge {% type_class page.type %} -translate-y-2 ">{{ page.get_type_display }}</span>
+            {% endif %}
+        </h1>
+        {% if page.tags.all %}
+            <div class="page-tags mt-4 flex flex-wrap gap-2">
+                {% for t in page.tags.all %}
+                    <a class="tag-chip" href="{% url 'tag-detail' t.slug %}">#{{ t.name }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <hr class="my-6">
+        <div class="page-content"{% if page.translation_missing %} lang="{{ instance.default_language }}"{% endif %}>{{ page.content_md|markdownify:request|safe }}</div>
+    </article>
+    {% if relations_out or relations_in %}
+        <section class="section relations space-y-6 mt-10 pt-6 border-t border-[var(--neutral-200)]">
+            <h2 class="text-2xl font-semibold tracking-tight">{% trans "Relations" %}</h2>
+            {% if relations_out %}
+                <div class="space-y-3">
+                    <h3 class="text-lg font-medium text-[var(--neutral-700)]">
+                        {% trans "From" %} <span class="font-semibold text-[var(--text)]">{{ page.title }}</span>
+                    </h3>
+                    <ul class="relations-list list-none m-0 space-y-2">
+                        {% for r in relations_out %}
+                            <li class="p-3 rounded-md border border-[var(--neutral-200)] hover:border-[var(--neutral-300)] transition card--hover {% type_class r.target.type %}">
+                                <div class="text-sm text-[var(--neutral-700)]">
+                                    <strong class="text-[var(--text)]">{{ r.get_type_display }} :</strong>
+                                    <a href="{{ r.target.get_absolute_url }}" class="wikilink">{{ r.target.title }}</a>
+                                </div>
+                                {% if r.description %}
+                                    <div class="rel-desc mt-1 text-sm text-[var(--neutral-600)]">{{ r.description }}</div>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+            {% if relations_in %}
+                <div class="space-y-3">
+                    <h3 class="text-lg font-medium text-[var(--neutral-700)]">
+                        {% trans "To" %} <span class="font-semibold text-[var(--text)]">{{ page.title }}</span>
+                    </h3>
+                    <ul class="relations-list list-none m-0 space-y-2">
+                        {% for r in relations_in %}
+                            <li class="p-3 rounded-md border border-[var(--neutral-200)] hover:border-[var(--neutral-300)] transition card--hover">
+                                <div class="text-sm text-[var(--neutral-700)]">
+                                    <strong class="text-[var(--text)]">{{ r.get_type_display }} :</strong>
+                                    <a href="{{ r.source.get_absolute_url }}" class="wikilink">{{ r.source.title }}</a>
+                                </div>
+                                {% if r.description %}
+                                    <div class="rel-desc mt-1 text-sm text-[var(--neutral-600)]">{{ r.description }}</div>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+    {% if related_sessions %}
+        <section class="related-chronicles section space-y-4 mt-10 pt-6 border-t border-[var(--neutral-200)]">
+            <h2 class="text-2xl font-semibold tracking-tight">{% trans "Related Sessions" %}</h2>
+            <ul class="related-chron-list card list-clean list-divider overflow-hidden">
+                {% for s in related_sessions %}
+                    <li class="p-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div class="space-x-1 text-[var(--neutral-800)]">
+                                {% if s.number %}
+                                    <span class="font-medium">{% trans "Session" %} {{ s.number }} -</span>
+                                {% endif %}
+                                <a href="{{ s.get_absolute_url }}"
+                                   class="font-medium hover:underline text-[var(--text)]">{{ s.title }}</a>
+                                {% if s.date %}<span class="muted">· {{ s.date|date:"Y-m-d" }}</span>{% endif %}
+                            </div>
+                            <div class="text-sm muted">
+                                {% trans "Campaign" %} :
+                                <a href="{{ s.campaign.get_absolute_url }}"
+                                   class="hover:underline text-[var(--neutral-700)]">{{ s.campaign.title }}</a>
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+    {% if calendar_entries %}
+        <section class="cal-links section space-y-4 mt-10 pt-6 border-t border-[var(--neutral-200)]">
+            <h2 class="text-2xl font-semibold tracking-tight">{% trans "In the calendar" %}</h2>
+            <ul class="cal-link-list card list-clean list-divider overflow-hidden">
+                {% for e in calendar_entries %}
+                    {% with s=e.span.start eend=e.span.end %}
+                        <li class="p-4">
+                            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="cal-pill">{{ e.calendar.name }}</span>
+                                    <span class="cal-date">
+                                        {{ s.day }} {{ s.month.name }} {{ s.year }}
+                                        {% if e.calendar.epoch_label %}{{ e.calendar.epoch_label }}{% endif %}
+                                        {% if e.era_label %}
+                                            · <span class="era-badge"
+       {% if e.era.color %}style="border-color:{{ e.era.color }};color:{{ e.era.color }}"{% endif %}>{{ e.era_label }}</span>
+                                        {% endif %}
+                                        {% if e.season %}
+                                            · <span class="season-badge"
+       {% if e.season.color %}style="background:{{ e.season.color }}22;border-color:{{ e.season.color }}"{% endif %}>
+                                            {% if e.season.icon %}<i class="{{ e.season.icon }}"></i>{% endif %}
+                                            {{ e.season.name }}
+                                        </span>
+                                    {% endif %}
+                                    {% if e.span.end %}- {{ e.span.end.day }} {{ e.span.end.month.name }} {{ e.span.end.year }}{% endif %}
+                                </span>
+                            </div>
+                            <a class="cal-see btn btn-outline btn-sm whitespace-nowrap"
+                               href="{% url 'calendar' %}">{% trans "see the calendar" %}</a>
+                        </div>
+                    </li>
+                {% endwith %}
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}
+{% endblock %}
+{% block sidebar %}
+    {% sidebar_nav current_page=page %}
+{% endblock %}
+{% block extra_js %}
+    {{ block.super }}
+    <script src="{% static "js/pages/wikilinks.js" %}"></script>
+{% endblock %}

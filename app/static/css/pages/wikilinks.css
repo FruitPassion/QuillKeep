@@ -1,0 +1,60 @@
+.wikilink-tooltip {
+    position: fixed;
+    max-width: 420px;
+    background: var(--neutral-200);
+    border: 1px solid var(--neutral-200);
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+    padding: 12px;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .12s ease;
+}
+
+.wikilink-tooltip .wl-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.wikilink-tooltip .wl-thumb {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+.wikilink-tooltip .wl-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.wikilink-tooltip .wl-summary p {
+    margin: 0 0 6px 0;
+}
+
+.wikilink-tooltip .wl-link a {
+    font-size: .9rem;
+}
+
+.wikilink-missing {
+    border-bottom: 1px dotted #c00;
+    color: #900;
+    cursor: help;
+}
+
+a.wikilink {
+    position: relative;
+    color: var(--link-color, #2563eb);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px dotted color-mix(in srgb, var(--link-color, #2563eb) 40%, transparent);
+    transition: color .15s ease, border-color .15s ease;
+}
+
+a.wikilink:hover {
+    color: var(--secondary-ui, var(--link-color, #1d4ed8));
+    border-color: color-mix(in srgb, var(--link-color, #2563eb) 70%, transparent);
+}

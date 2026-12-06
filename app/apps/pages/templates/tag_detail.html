@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load nav_sidebar i18n %}
+{% block title %}
+    {% trans "Tag" %} : {{ tag.name }}
+{% endblock %}
+{% block breadcrumbs %}
+    {% trans "Tags" %} » {{ tag.name }}
+{% endblock %}
+{% block content %}
+    <section class="space-y-6">
+        <header class="space-y-2">
+            <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Tag" %} : {{ tag.name }}</h1>
+            {% if tag.description %}<p class="text-[var(--neutral-600)]">{{ tag.description }}</p>{% endif %}
+            <div>
+                <a href="{% url 'tag-detail' tag.slug %}"
+                   class="tag-chip text-sm"
+                   aria-current="page">#{{ tag.name }}</a>
+            </div>
+        </header>
+        <hr class="my-6">
+        <h2 class="text-2xl font-semibold tracking-tight">{% trans "Pages with this tag" %}</h2>
+        {% if pages %}
+            <ul class="card list-clean list-divider overflow-hidden">
+                {% for p in pages %}
+                    <li class="p-4">
+                        <a href="{{ p.get_absolute_url }}"
+                           class="font-medium text-[var(--text)] hover:underline text-lg">{{ p.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-[var(--neutral-600)]">{% trans "No visible pages with this tag." %}</p>
+        {% endif %}
+    </section>
+{% endblock %}

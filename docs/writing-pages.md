@@ -1,0 +1,77 @@
+*[Documentation](README.md)*
+
+# Writing pages
+
+In the admin, *Pages* > *Add*. The text is Markdown, in an editor with a toolbar and a preview.
+
+Tables, fenced code blocks (highlighted), footnotes, definition lists, abbreviations and
+`!!! note "Title"` boxes work.
+
+A page **without any text** is shown as a folder: the list of its sub-pages.
+
+The page whose slug is `home`, at the root of the tree, is the home page of the wiki.
+
+## Links between pages
+
+```markdown
+The island is looked after by !page:the Lantern Guild:lantern-guild.
+```
+
+The form is `!page:Label:slug`. The *mention a page* button of the editor writes it for you.
+Hovering such a link shows a preview of the page. When a page changes slug, the old one keeps
+working in these links.
+
+## Maps
+
+```markdown
+!map:veyra
+```
+
+Puts the [map](maps.md) with that slug in the text.
+
+## Images
+
+Drop or choose an image in the editor. PNG and JPEG files are converted to WebP; a GIF keeps its
+animation. 20 MB at most. Readers can open an image full screen.
+
+Placement and size go after the image:
+
+```markdown
+![A lantern](/media/…){: .img-left width="240" }
+![The harbor](/media/…){: .img-center .w-75 }
+```
+
+`.img-left` and `.img-right` let the text wrap around, `.img-center` does not. Width is in pixels
+(`width="320"`) or in percent (`.w-25`, `.w-33`, `.w-50`, `.w-66`, `.w-75`, `.w-100`).
+
+The admin lists the uploaded images and finds those no text uses any more.
+
+> Uploaded images are served directly by the web server: anyone who knows the address of an image
+> can see it, even if the page that holds it is private.
+
+## GM notes
+
+Write a note for the game master between two lines, `:::gm` and `:::` (the editor has a button):
+
+```markdown
+:::gm The lantern
+Only game masters read this. Lists, headings and images work inside.
+:::
+```
+
+The title is optional. A note that is never closed runs to the end of the page, so forgetting the
+last line hides too much rather than leaking. The older form, `!!! gm "Title"` with the text
+indented by four spaces, still works.
+
+Game masters see the note in a tinted box. Everyone else receives nothing: it is removed on the
+server, and left out of search results, link previews and map popups. Because of that, a word that
+only appears in a GM note is not found by the search.
+
+Who counts as a game master: see [Accounts](accounts.md#roles).
+
+![A GM note](images/gm-note.webp)
+
+## Search
+
+The search covers titles and texts, ignores accents ("epee" finds "épée") and matches the
+beginning of words. It only returns pages the reader may see.

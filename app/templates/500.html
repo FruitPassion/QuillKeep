@@ -1,0 +1,11 @@
+{% extends "errors/layout.html" %}
+{% load i18n %}
+{% block title %}{% trans "Server error" %}{% endblock %}
+{% block code %}500{% endblock %}
+{% block heading %}{% trans "Something went wrong" %}{% endblock %}
+{% block message %}{% trans "The server met an unexpected error. Try again in a moment." %}{% endblock %}
+{% block actions %}
+    {# An empty address reloads the current page. #}
+    <a class="button" href="">{% trans "Try again" %}</a>
+    <a class="button secondary" href="/">{% trans "Back to home" %}</a>
+{% endblock %}

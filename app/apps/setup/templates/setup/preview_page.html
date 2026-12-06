@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n page_types %}
+{% comment %}
+    The page the live preview of the admin shows (setup.preview): one of each component that the
+    look of the site touches. Links go nowhere on purpose.
+{% endcomment %}
+{% block title %}{% trans "Sample page" %}{% endblock %}
+{% block breadcrumbs %}
+    <a href="#">{% trans "World" %}</a><span class="mx-1">›</span><a href="#">{% trans "Sample page" %}</a>
+{% endblock %}
+{% block hero %}
+    {% include "partials/hero.html" %}
+{% endblock hero %}
+{% block content %}
+    <article class="page prose prose-zinc max-w-none">
+        <h1 class="!mb-2">
+            <span>{% trans "A sample page" %}</span>
+            <span class="type-badge type-place -translate-y-2">{% trans "Place" %}</span>
+        </h1>
+        <div class="page-tags mt-4 flex flex-wrap gap-2">
+            <a class="tag-chip" href="#">#{% trans "Geography" %}</a>
+            <a class="tag-chip" href="#">#{% trans "History" %}</a>
+        </div>
+        <hr class="my-6">
+        <div class="page-content">
+            <p>
+                {% trans "A paragraph of text, with" %} <strong>{% trans "bold" %}</strong>, <em>{% trans "italic" %}</em>,
+                <a class="wikilink" href="#">{% trans "a link to another page" %}</a> {% trans "and" %}
+                <a href="#" class="external-link">{% trans "an external link" %}</a>.
+            </p>
+            <h2>{% trans "A second-level title" %}</h2>
+            <blockquote>
+                <p>{% trans "A quotation, as a character would say it." %}</p>
+            </blockquote>
+            <ul>
+                <li>{% trans "A list item" %}</li>
+                <li>{% trans "Another list item" %}</li>
+            </ul>
+            <div class="admonition gm">
+                <p data-gm-label="{% trans "Visible to game masters only" %}">{% trans "GM note" %}</p>
+                <p>{% trans "What only the game master knows." %}</p>
+            </div>
+        </div>
+    </article>
+    <section class="mt-8 space-y-3">
+        <h2 class="text-xl font-semibold">{% trans "Types of page" %}</h2>
+        <ul class="child-list grid gap-2">
+            {% for key, label in types %}
+                <li>
+                    <a class="block rounded-md border border-[var(--neutral-200)] px-3 py-2 hover:bg-[var(--neutral-50)] hover:border-[var(--neutral-300)] transition {% type_class key %}"
+                       href="#">{% type_icon key %} {{ label }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+    <section class="mt-8 flex flex-wrap items-center gap-3">
+        <div class="card p-4">{% trans "A card" %}</div>
+        <button type="button" class="btn btn-primary">{% trans "Primary button" %}</button>
+        <button type="button" class="btn btn-light">{% trans "Light button" %}</button>
+    </section>
+{% endblock %}
+{% block sidebar %}
+    <aside class="sidebar-nav">
+        <div class="nav-group">
+            <div class="nav-group-title text-xs font-semibold uppercase tracking-wide text-[var(--neutral-500)] mb-2 select-none">{% trans "World" %}</div>
+            <ul class="nav-tree space-y-1">
+                {% for key, label in types|slice:":4" %}
+                    <li class="nav-node {% type_class key %} {% if forloop.first %}is-current{% endif %}">
+                        <a class="nav-link group flex items-center gap-2 rounded-md px-2 py-1.5 text-sm {% if forloop.first %}bg-[var(--neutral-200)] text-[var(--text)] font-medium{% else %}text-[var(--neutral-700)]{% endif %}"
+                           href="#">{% type_icon key %}<span class="truncate">{{ label }}</span></a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </aside>
+{% endblock %}

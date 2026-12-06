@@ -1,0 +1,52 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+    <div class="wf-status">
+        {% if alerts %}
+            <section class="wf-status__alerts" role="alert">
+                <h2>{% trans "To look at" %}</h2>
+                <ul>
+                    {% for row in alerts %}
+                        <li>
+                            <strong>{{ row.label }}</strong>: {{ row.value }}
+                            {% if row.hint %}<span>{{ row.hint }}</span>{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% else %}
+            <p class="wf-status__allgood">{% trans "Nothing to report." %}</p>
+        {% endif %}
+        <div class="wf-status__grid">
+            {% for section in sections %}
+                <section class="wf-status__card">
+                    <h2>{{ section.title }}</h2>
+                    <dl>
+                        {% for row in section.rows %}
+                            <div class="wf-status__row wf-status__row--{{ row.level }}">
+                                <dt>{{ row.label }}</dt>
+                                <dd>
+                                    {{ row.value }}
+                                    {% if row.hint %}<small>{{ row.hint }}</small>{% endif %}
+                                </dd>
+                            </div>
+                        {% endfor %}
+                    </dl>
+                </section>
+            {% endfor %}
+        </div>
+        <p class="wf-status__actions">
+            {% if not deep %}
+                <a class="wf-btn" href="{{ check_url }}">{% trans "Check the database integrity" %}</a>
+            {% endif %}
+            {% if can_download_backup %}
+                <form method="post" action="{{ backup_url }}" style="display: inline">
+                    {% csrf_token %}
+                    <button type="submit" class="wf-btn">{% trans "Download a backup" %}</button>
+                </form>
+            {% endif %}
+            <a class="wf-btn" href="{{ settings_url }}">{% trans "Instance settings" %}</a>
+        </p>
+    </div>
+{% endblock %}

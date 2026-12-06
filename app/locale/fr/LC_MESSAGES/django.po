@@ -1,0 +1,3146 @@
+# French translation of the project.
+# This file is distributed under the same license as the project.
+msgid ""
+msgstr ""
+"Project-Id-Version: quillkeep\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 11:21+0100\n"
+"PO-Revision-Date: 2026-12-01 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/accounts/adapters.py:86
+msgid "Only Discord login allowed."
+msgstr "Seule la connexion Discord est autorisée."
+
+#: apps/accounts/adapters.py:95
+msgid "Access restricted: your Discord account is not allowed."
+msgstr "Accès restreint : votre compte Discord n'est pas autorisé."
+
+#: apps/accounts/adapters.py:106 apps/accounts/adapters.py:115
+msgid "This Discord account is already associated with another user."
+msgstr "Ce compte Discord est déjà associé à un autre utilisateur."
+
+#: apps/accounts/admin.py:20
+msgid "Linked to a user"
+msgstr "Lié à un utilisateur"
+
+#: apps/accounts/admin.py:24
+msgid "Yes"
+msgstr "Oui"
+
+#: apps/accounts/admin.py:24
+msgid "No"
+msgstr "Non"
+
+#: apps/accounts/admin.py:52 apps/accounts/models.py:16
+#: apps/accounts/models.py:121 apps/notifications/models.py:13
+msgid "User"
+msgstr "Utilisateur"
+
+#: apps/accounts/admin.py:59
+msgid "Detach user"
+msgstr "Détacher l'utilisateur"
+
+#: apps/accounts/admin.py:62
+msgid "line(s) detached."
+msgstr "ligne(s) détachée(s)."
+
+#: apps/accounts/admin.py:120
+msgid "State"
+msgstr "État"
+
+#: apps/accounts/admin.py:123
+msgid "Used"
+msgstr "Utilisée"
+
+#: apps/accounts/admin.py:124
+msgid "Valid"
+msgstr "Valide"
+
+#: apps/accounts/admin.py:124
+msgid "Expired"
+msgstr "Expirée"
+
+#: apps/accounts/admin.py:126
+msgid "Link to send"
+msgstr "Lien à envoyer"
+
+#: apps/accounts/admin.py:144
+msgid "Invitation created: copy its link below."
+msgstr "Invitation créée : copiez son lien ci-dessous."
+
+#: apps/accounts/admin.py:187 apps/accounts/admin.py:222
+#: apps/accounts/models.py:124
+msgid "Role"
+msgstr "Rôle"
+
+#: apps/accounts/apps.py:8 quillkeep/settings/unfold.py:239
+msgid "Authentication"
+msgstr "Authentification"
+
+#: apps/accounts/management/commands/add_allowed_discord_user.py:9
+msgid "Add a new AllowedDiscordUser by Discord ID"
+msgstr "Ajouter un nouvel AllowedDiscordUser par ID Discord"
+
+#: apps/accounts/management/commands/add_allowed_discord_user.py:13
+msgid "The Discord ID to be added"
+msgstr "L'ID Discord à ajouter"
+
+#: apps/accounts/management/commands/add_allowed_discord_user.py:24
+#, python-brace-format
+msgid "Discord ID {discord_id} already exists."
+msgstr "L'ID Discord {discord_id} existe déjà."
+
+#: apps/accounts/management/commands/add_allowed_discord_user.py:34
+msgid "No User exists in the database. Please create a User first."
+msgstr ""
+"Aucun utilisateur n'existe dans la base de données. Veuillez d'abord créer "
+"un utilisateur."
+
+#: apps/accounts/management/commands/add_allowed_discord_user.py:38
+msgid "Added via management command"
+msgstr "Ajouté via la commande de gestion"
+
+#: apps/accounts/management/commands/add_allowed_discord_user.py:42
+#, python-brace-format
+msgid "Successfully added Discord ID {discord_id}."
+msgstr "ID Discord {discord_id} ajouté avec succès."
+
+#: apps/accounts/management/commands/add_allowed_discord_user.py:50
+#, python-brace-format
+msgid "Error adding Discord ID {discord_id}: {error}"
+msgstr "Erreur lors de l'ajout de l'ID Discord {discord_id} : {error}"
+
+#: apps/accounts/models.py:19
+msgid "Discord ID"
+msgstr "ID Discord"
+
+#: apps/accounts/models.py:21 apps/accounts/models.py:58
+msgid "Note"
+msgstr "Note"
+
+#: apps/accounts/models.py:24
+msgid "Allowed Discord user"
+msgstr "Utilisateur Discord autorisé"
+
+#: apps/accounts/models.py:25 quillkeep/settings/unfold.py:250
+msgid "Allowed Discord users"
+msgstr "Utilisateurs Discord autorisés"
+
+#: apps/accounts/models.py:51
+msgid "Token"
+msgstr "Jeton"
+
+#: apps/accounts/models.py:61
+msgid "Who this invitation is for (only you see it)."
+msgstr "À qui s'adresse cette invitation (visible de vous seul)."
+
+#: apps/accounts/models.py:69 apps/campaigns/models.py:26
+#: apps/campaigns/models.py:119
+msgid "Created by"
+msgstr "Créé par"
+
+#: apps/accounts/models.py:71 apps/campaigns/models.py:20
+#: apps/campaigns/models.py:113 apps/core/models.py:56 apps/maps/models.py:28
+#: apps/notifications/models.py:15 apps/notifications/models.py:35
+#: apps/pages/models.py:216 apps/pages/models.py:403 apps/pages/models.py:432
+msgid "Created at"
+msgstr "Créé le"
+
+#: apps/accounts/models.py:73
+msgid "Expires at"
+msgstr "Expire le"
+
+#: apps/accounts/models.py:75
+msgid "The link stops working after this date."
+msgstr "Le lien ne fonctionne plus après cette date."
+
+#: apps/accounts/models.py:83
+msgid "Used by"
+msgstr "Utilisée par"
+
+#: apps/accounts/models.py:85
+msgid "Used at"
+msgstr "Utilisée le"
+
+#: apps/accounts/models.py:91
+msgid "Invitation"
+msgstr "Invitation"
+
+#: apps/accounts/models.py:92 quillkeep/settings/unfold.py:256
+msgid "Invitations"
+msgstr "Invitations"
+
+#: apps/accounts/models.py:110
+msgid "Player"
+msgstr "Joueur"
+
+#: apps/accounts/models.py:111
+msgid "Game master"
+msgstr "MJ"
+
+#: apps/accounts/models.py:128
+msgid "Game masters see the GM notes of the pages."
+msgstr "Les MJ voient les notes du MJ des pages."
+
+#: apps/accounts/models.py:132
+msgid "Profile"
+msgstr "Profil"
+
+#: apps/accounts/models.py:133
+msgid "Profiles"
+msgstr "Profils"
+
+#: apps/campaigns/admin.py:24 apps/campaigns/admin.py:50
+msgid "General"
+msgstr "Général"
+
+#: apps/campaigns/admin.py:28 apps/campaigns/models.py:33
+#: apps/pages/admin.py:51 apps/pages/admin.py:150 apps/pages/models.py:64
+#: apps/pages/models.py:192 apps/pages/templates/admin/pages/page_tree.html:27
+msgid "Visibility"
+msgstr "Visibilité"
+
+#: apps/campaigns/admin.py:34 apps/campaigns/admin.py:57
+#: apps/pages/admin.py:162
+msgid "Info"
+msgstr "Info"
+
+#: apps/campaigns/admin.py:54 apps/campaigns/models.py:104
+#: apps/pages/admin.py:148 apps/pages/models.py:155
+msgid "Content (Markdown)"
+msgstr "Contenu (Markdown)"
+
+#: apps/campaigns/apps.py:8 apps/campaigns/models.py:53
+#: apps/campaigns/templates/campaign_list.html:4
+#: apps/campaigns/templates/campaign_list.html:7
+#: apps/campaigns/templates/campaign_list.html:11 apps/setup/forms.py:121
+#: apps/setup/models.py:278 apps/setup/status.py:146
+#: quillkeep/settings/unfold.py:129 quillkeep/settings/unfold.py:134
+#: templates/base.html:72
+msgid "Campaigns"
+msgstr "Campagnes"
+
+#: apps/campaigns/models.py:17 apps/campaigns/models.py:100
+#: apps/maps/models.py:13 apps/maps/models.py:87 apps/pages/admin.py:177
+#: apps/pages/models.py:140 apps/timeline/models.py:244
+msgid "Title"
+msgstr "Titre"
+
+#: apps/campaigns/models.py:18 apps/maps/models.py:14 apps/pages/models.py:25
+#: apps/pages/models.py:144 apps/pages/models.py:401 apps/timeline/models.py:13
+msgid "Slug"
+msgstr "Slug"
+
+#: apps/campaigns/models.py:19 apps/maps/models.py:98 apps/pages/models.py:27
+#: apps/pages/models.py:371 apps/timeline/models.py:314
+msgid "Description"
+msgstr "Description"
+
+#: apps/campaigns/models.py:39 apps/pages/models.py:70 apps/pages/models.py:198
+msgid "Allowed groups"
+msgstr "Groupes autorisés"
+
+#: apps/campaigns/models.py:45 apps/pages/models.py:76 apps/pages/models.py:201
+msgid "Allowed users"
+msgstr "Utilisateurs autorisés"
+
+#: apps/campaigns/models.py:52 apps/campaigns/models.py:92
+#: apps/campaigns/templates/campaign_detail.html:5
+#: apps/campaigns/templates/session_detail.html:10
+#: apps/pages/templates/page.html:96 apps/timeline/templates/calendar.html:57
+msgid "Campaign"
+msgstr "Campagne"
+
+#: apps/campaigns/models.py:95
+msgid "Session number"
+msgstr "Numéro de session"
+
+#: apps/campaigns/models.py:95
+msgid "Number"
+msgstr "Numéro"
+
+#: apps/campaigns/models.py:99
+msgid "Ex: Meeting with the king"
+msgstr "Ex : Entrevue avec le roi"
+
+#: apps/campaigns/models.py:102
+msgid "Date"
+msgstr "Date"
+
+#: apps/campaigns/models.py:110
+msgid "Entities"
+msgstr "Entités"
+
+#: apps/campaigns/models.py:126
+#: apps/campaigns/templates/campaign_detail.html:29
+#: apps/campaigns/templates/session_detail.html:5
+#: apps/campaigns/templates/session_detail.html:12
+#: apps/campaigns/templates/session_detail.html:25
+#: apps/pages/templates/page.html:89 apps/timeline/models.py:261
+msgid "Session"
+msgstr "Session"
+
+#: apps/campaigns/models.py:127
+#: apps/campaigns/templates/campaign_detail.html:20 apps/setup/status.py:188
+#: quillkeep/settings/unfold.py:141
+msgid "Sessions"
+msgstr "Sessions"
+
+#: apps/campaigns/templates/campaign_detail.html:36
+msgid "Open"
+msgstr "Ouvert"
+
+#: apps/campaigns/templates/campaign_detail.html:41
+msgid "No sessions yet."
+msgstr "Pas encore de sessions."
+
+#: apps/campaigns/templates/campaign_list.html:22
+msgid "No visible campaigns."
+msgstr "Aucune campagne visible."
+
+#: apps/campaigns/templates/session_detail.html:36
+msgid "Involved entities"
+msgstr "Entités impliquées"
+
+#: apps/campaigns/templates/session_detail.html:50
+#: apps/pages/templates/page.html:108
+msgid "In the calendar"
+msgstr "Dans le calendrier"
+
+#: apps/campaigns/templates/session_detail.html:76
+#: apps/pages/templates/page.html:134
+msgid "see the calendar"
+msgstr "voir le calendrier"
+
+#: apps/campaigns/templates/session_detail.html:88
+msgid "Back to campaign"
+msgstr "Retour à la campagne"
+
+#: apps/core/admin.py:53
+msgid "modified"
+msgstr "modifié"
+
+#: apps/core/admin.py:102
+msgid "Usage report"
+msgstr "Rapport d'utilisation"
+
+#: apps/core/admin.py:114
+#: apps/core/templates/admin/markdownimage_report.html:72
+#: apps/core/templates/admin/markdownimage_report.html:138
+#: apps/setup/templates/admin/instance_preview_panel.html:14
+#: apps/setup/templates/admin/instance_preview_panel.html:21
+#: apps/setup/templates/admin/instance_preview_panel.html:31
+msgid "Preview"
+msgstr "Aperçu"
+
+#: apps/core/admin.py:160
+msgid "Report - Markdown images"
+msgstr "Rapport - Images Markdown"
+
+#: apps/core/admin.py:214
+msgid "Disk deletion errors: "
+msgstr "Erreurs de suppression sur le disque : "
+
+#: apps/core/admin.py:258
+msgid "DB deletion errors: "
+msgstr "Erreurs de suppression dans la base de données : "
+
+#: apps/core/admin.py:270
+msgid "Rescan usages - Markdown images"
+msgstr "Rescanner les utilisations - Images Markdown"
+
+#: apps/core/admin_site.py:8 templates/base.html:131
+msgid "Administration"
+msgstr "Administration"
+
+#: apps/core/apps.py:9 quillkeep/settings/unfold.py:206
+msgid "Media"
+msgstr "Médias"
+
+#: apps/core/models.py:12
+#: apps/core/templates/admin/markdownimage_report.html:71
+#: apps/setup/status.py:167
+msgid "File"
+msgstr "Fichier"
+
+#: apps/core/models.py:13
+msgid "Uploaded at"
+msgstr "Envoyée le"
+
+#: apps/core/models.py:20
+msgid "Uploaded by"
+msgstr "Envoyée par"
+
+#: apps/core/models.py:24
+msgid "Markdown image"
+msgstr "Image Markdown"
+
+#: apps/core/models.py:25 quillkeep/settings/unfold.py:211
+msgid "Markdown images"
+msgstr "Images Markdown"
+
+#: apps/core/models.py:45
+#: apps/core/templates/admin/markdownimage_report.html:137
+#: apps/maps/models.py:15
+msgid "Image"
+msgstr "Image"
+
+#: apps/core/models.py:49 apps/multilingual/models.py:15
+msgid "Content type"
+msgstr "Type de contenu"
+
+#: apps/core/models.py:51 apps/multilingual/models.py:17
+#: apps/notifications/models.py:42
+msgid "Object ID"
+msgstr "ID de l'objet"
+
+#: apps/core/models.py:54
+msgid "Field name"
+msgstr "Nom du champ"
+
+#: apps/core/models.py:59
+msgid "Markdown image usage"
+msgstr "Utilisation d'une image Markdown"
+
+#: apps/core/models.py:60
+msgid "Markdown image usages"
+msgstr "Utilisations des images Markdown"
+
+#: apps/core/templates/admin/markdownimage_report.html:9
+msgid "Scanned folder"
+msgstr "Dossier scanné"
+
+#: apps/core/templates/admin/markdownimage_report.html:15
+msgid "Back to admin"
+msgstr "Retour à l'administration"
+
+#: apps/core/templates/admin/markdownimage_report.html:18
+msgid "Rescan usages"
+msgstr "Rescanner les utilisations"
+
+#: apps/core/templates/admin/markdownimage_report.html:24
+msgid "Images on disk"
+msgstr "Images sur le disque"
+
+#: apps/core/templates/admin/markdownimage_report.html:28
+msgid "Images in DB"
+msgstr "Images dans la base de données"
+
+#: apps/core/templates/admin/markdownimage_report.html:32
+msgid "Orphan images"
+msgstr "Images orphelines"
+
+#: apps/core/templates/admin/markdownimage_report.html:36
+msgid "Unused images"
+msgstr "Images inutilisées"
+
+#: apps/core/templates/admin/markdownimage_report.html:46
+msgid "Orphan images on disk"
+msgstr "Images orphelines sur le disque"
+
+#: apps/core/templates/admin/markdownimage_report.html:50
+msgid "Delete ALL orphan disk images?"
+msgstr "Supprimer TOUTES les images orphelines sur le disque ?"
+
+#: apps/core/templates/admin/markdownimage_report.html:56
+#: apps/core/templates/admin/markdownimage_report.html:122
+msgid "Delete all"
+msgstr "Supprimer tout"
+
+#: apps/core/templates/admin/markdownimage_report.html:60
+msgid "These images are not referenced in the image management engine."
+msgstr ""
+"Ces images ne sont pas référencées dans le moteur de gestion des images."
+
+#: apps/core/templates/admin/markdownimage_report.html:69
+#: apps/core/templates/admin/markdownimage_report.html:135
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+#: apps/core/templates/admin/markdownimage_report.html:96
+msgid "Delete selected files?"
+msgstr "Supprimer les fichiers sélectionnés ?"
+
+#: apps/core/templates/admin/markdownimage_report.html:97
+#: apps/core/templates/admin/markdownimage_report.html:169
+msgid "Delete selected"
+msgstr "Supprimer les éléments sélectionnés"
+
+#: apps/core/templates/admin/markdownimage_report.html:103
+msgid "No orphan images on disk."
+msgstr "Aucune image orpheline sur le disque."
+
+#: apps/core/templates/admin/markdownimage_report.html:112
+msgid "Referenced but unused images"
+msgstr "Images référencées mais inutilisées"
+
+#: apps/core/templates/admin/markdownimage_report.html:116
+msgid "Delete ALL unused DB images?"
+msgstr "Supprimer TOUTES les images inutilisées dans la base de données ?"
+
+#: apps/core/templates/admin/markdownimage_report.html:126
+msgid ""
+"These images are referenced in the database but are not used by any page."
+msgstr ""
+"Ces images sont référencées dans la base de données mais ne sont utilisées "
+"par aucune page."
+
+#: apps/core/templates/admin/markdownimage_report.html:168
+msgid "Delete selected images? (file + DB)"
+msgstr "Supprimer les images sélectionnées ? (fichier + base de données)"
+
+#: apps/core/templates/admin/markdownimage_report.html:175
+msgid "No unused DB images."
+msgstr "Aucune image inutilisée dans la base de données."
+
+#: apps/core/templates/admin/markdownimage_rescan_confirm.html:8
+msgid "This operation erases and then rebuilds"
+msgstr "Cette opération efface puis reconstruit"
+
+#: apps/core/templates/admin/markdownimage_rescan_confirm.html:8
+msgid "by scanning all Markdown contents."
+msgstr "en scannant tous les contenus Markdown."
+
+#: apps/core/templates/admin/markdownimage_rescan_confirm.html:12
+msgid "Launch rescan now?"
+msgstr "Lancer la nouvelle analyse maintenant ?"
+
+#: apps/core/templates/admin/markdownimage_rescan_confirm.html:15
+msgid "Launch rescan"
+msgstr "Lancer la nouvelle analyse"
+
+#: apps/core/templates/admin/markdownimage_rescan_confirm.html:17
+msgid "Cancel"
+msgstr "Annuler"
+
+#: apps/core/templates/empty_homepage.html:4
+#: apps/core/templates/empty_homepage.html:8 apps/pages/admin.py:68
+#: apps/pages/apps.py:8 apps/pages/models.py:229
+#: apps/pages/templates/empty_homepage.html:4
+#: apps/pages/templates/empty_homepage.html:8 apps/setup/status.py:187
+#: quillkeep/settings/unfold.py:103 quillkeep/settings/unfold.py:108
+msgid "Pages"
+msgstr "Pages"
+
+#: apps/core/templates/empty_homepage.html:9
+#: apps/pages/templates/empty_homepage.html:9
+msgid "No pages have been created yet, please create one."
+msgstr "Aucune page n'a encore été créée, veuillez en créer une."
+
+#: apps/core/utils/convert.py:15
+msgid "The provided image must have a 'file' attribute."
+msgstr "L'image fournie doit avoir un attribut 'file'."
+
+#: apps/core/utils/markdown.py:56 apps/core/utils/markdown.py:106
+#: apps/setup/templates/setup/preview_page.html:40
+msgid "GM note"
+msgstr "Note du MJ"
+
+#: apps/core/utils/markdown.py:118
+#: apps/setup/templates/setup/preview_page.html:40
+msgid "Visible to game masters only"
+msgstr "Visible des MJ uniquement"
+
+#: apps/core/utils/markdown.py:314
+msgid "The map could not be loaded."
+msgstr "La carte n'a pas pu être chargée."
+
+#: apps/core/utils/markdown.py:320
+#, python-format
+msgid "Map not found: %(slug)s"
+msgstr "Carte introuvable : %(slug)s"
+
+#: apps/core/views.py:53
+msgid "No file received (missing 'image' key)."
+msgstr "Aucun fichier reçu (clé 'image' manquante)."
+
+#: apps/core/views.py:57
+msgid "This image is too large (20 MB at most)."
+msgstr "Cette image est trop volumineuse (20 Mo au maximum)."
+
+#: apps/core/views.py:62
+msgid "This file is not a PNG, JPEG, WebP or GIF image."
+msgstr "Ce fichier n'est pas une image PNG, JPEG, WebP ou GIF."
+
+#: apps/core/visibility.py:9
+msgid "Public"
+msgstr "Publique"
+
+#: apps/core/visibility.py:10 quillkeep/settings/unfold.py:247
+msgid "Groups"
+msgstr "Groupes"
+
+#: apps/core/visibility.py:11 apps/setup/status.py:189
+#: quillkeep/settings/unfold.py:244
+msgid "Users"
+msgstr "Utilisateurs"
+
+#: apps/core/visibility.py:12
+msgid "Private (staff/superuser)"
+msgstr "Privé (personnel/superutilisateur)"
+
+#: apps/core/widgets.py:84
+msgid "(no preview: unknown icon class?)"
+msgstr "(prévisualisation introuvable : classe inconnue ?)"
+
+#: apps/maps/admin.py:73
+msgid "Zoom"
+msgstr "Zoom"
+
+#: apps/maps/admin.py:75
+msgid "Preview & markers"
+msgstr "Aperçu et marqueurs"
+
+#: apps/maps/admin.py:78
+msgid ""
+"Click on the map to position markers. The last selected inline form (focus "
+"on x/y/title) will be updated."
+msgstr ""
+"Cliquez sur la carte pour positionner les marqueurs. Le dernier formulaire "
+"en ligne sélectionné (focus sur x/y/titre) sera mis à jour."
+
+#: apps/maps/admin.py:85
+msgid "Infos"
+msgstr "Infos"
+
+#: apps/maps/admin.py:92
+msgid "Save the map with an image to see the preview."
+msgstr "Enregistrez la carte avec une image pour voir l'aperçu."
+
+#: apps/maps/admin.py:114
+msgid "Map editor"
+msgstr "Éditeur de carte"
+
+#: apps/maps/apps.py:8 apps/maps/models.py:36 apps/setup/forms.py:133
+#: apps/setup/models.py:292 apps/setup/status.py:148
+#: quillkeep/settings/unfold.py:150 quillkeep/settings/unfold.py:155
+msgid "Maps"
+msgstr "Cartes"
+
+#: apps/maps/models.py:17
+msgid "Original image width (px)"
+msgstr "Largeur originale de l'image (px)"
+
+#: apps/maps/models.py:17
+msgid "Width (px)"
+msgstr "Largeur (px)"
+
+#: apps/maps/models.py:20
+msgid "Original image height (px)"
+msgstr "Hauteur originale de l'image (px)"
+
+#: apps/maps/models.py:20
+msgid "Height (px)"
+msgstr "Hauteur (px)"
+
+#: apps/maps/models.py:22 apps/pages/models.py:157
+#: apps/pages/templates/admin/pages/page_tree.html:25
+#: apps/pages/templates/admin/pages/page_tree.html:56
+msgid "Published"
+msgstr "Publiée"
+
+#: apps/maps/models.py:24
+msgid "Minimum zoom"
+msgstr "Zoom minimal"
+
+#: apps/maps/models.py:25
+msgid "Maximum zoom"
+msgstr "Zoom maximal"
+
+#: apps/maps/models.py:26
+msgid "Default zoom"
+msgstr "Zoom par défaut"
+
+#: apps/maps/models.py:29 apps/multilingual/models.py:20
+#: apps/pages/models.py:217
+msgid "Updated at"
+msgstr "Modifié le"
+
+#: apps/maps/models.py:35 apps/maps/models.py:79
+msgid "Map"
+msgstr "Carte"
+
+#: apps/maps/models.py:56
+msgid "Internal name (e.g., 'castle', 'tree')"
+msgstr "Nom interne (par exemple, 'château', 'arbre')"
+
+#: apps/maps/models.py:57 apps/pages/models.py:24 apps/pages/models.py:50
+#: apps/setup/models.py:348 apps/setup/status.py:118 apps/timeline/models.py:12
+#: apps/timeline/models.py:78 apps/timeline/models.py:307
+#: apps/timeline/models.py:418
+msgid "Name"
+msgstr "Nom"
+
+#: apps/maps/models.py:61
+msgid "Icon image (e.g., 32x32px)"
+msgstr "Image d'icône (par exemple, 32x32px)"
+
+#: apps/maps/models.py:62 apps/maps/models.py:104 apps/pages/models.py:182
+#: apps/timeline/models.py:421
+msgid "Icon"
+msgstr "Icône"
+
+#: apps/maps/models.py:69
+msgid "Marker icon"
+msgstr "Icône de marqueur"
+
+#: apps/maps/models.py:70 quillkeep/settings/unfold.py:162
+msgid "Marker icons"
+msgstr "Icônes de marqueurs"
+
+#: apps/maps/models.py:82
+msgid "Position X (px) from the left"
+msgstr "Position X (px) depuis la gauche"
+
+#: apps/maps/models.py:82
+msgid "X (px)"
+msgstr "X (px)"
+
+#: apps/maps/models.py:85
+msgid "Position Y (px) from the bottom"
+msgstr "Position Y (px) depuis le bas"
+
+#: apps/maps/models.py:85
+msgid "Y (px)"
+msgstr "Y (px)"
+
+#: apps/maps/models.py:93 apps/pages/models.py:228 apps/pages/models.py:399
+#: apps/timeline/models.py:254
+msgid "Page"
+msgstr "Page"
+
+#: apps/maps/models.py:96
+msgid "Custom URL if no linked page"
+msgstr "URL personnalisée si aucune page liée"
+
+#: apps/maps/models.py:96 apps/notifications/models.py:17
+#: apps/notifications/models.py:45
+msgid "URL"
+msgstr "URL"
+
+#: apps/maps/models.py:111
+msgid "Map marker"
+msgstr "Marqueur de carte"
+
+#: apps/maps/models.py:112
+msgid "Map markers"
+msgstr "Marqueurs de carte"
+
+#: apps/maps/models.py:131
+msgid "Open page"
+msgstr "Ouvrir la page"
+
+#: apps/maps/models.py:137
+msgid "Open link"
+msgstr "Ouvrir le lien"
+
+#: apps/multilingual/admin.py:206
+#, python-format
+msgid "Translation: %(language)s"
+msgstr "Traduction : %(language)s"
+
+#: apps/multilingual/apps.py:8 apps/setup/forms.py:140 apps/setup/models.py:299
+#: apps/setup/status.py:149
+msgid "Multilingual"
+msgstr "Multilingue"
+
+#: apps/multilingual/models.py:18 apps/setup/forms.py:49
+msgid "Language"
+msgstr "Langue"
+
+#: apps/multilingual/models.py:19
+msgid "Texts"
+msgstr "Textes"
+
+#: apps/multilingual/models.py:23
+msgid "Translation"
+msgstr "Traduction"
+
+#: apps/multilingual/models.py:24
+msgid "Translations"
+msgstr "Traductions"
+
+#: apps/notifications/apps.py:8 apps/notifications/models.py:22
+#: apps/notifications/templates/notifications.html:4
+#: apps/notifications/templates/notifications.html:7 templates/base.html:88
+msgid "Notifications"
+msgstr "Notifications"
+
+#: apps/notifications/models.py:16
+msgid "Message"
+msgstr "Message"
+
+#: apps/notifications/models.py:18
+msgid "Read"
+msgstr "Lue"
+
+#: apps/notifications/models.py:21
+msgid "Notification"
+msgstr "Notification"
+
+#: apps/notifications/models.py:31
+msgid "Creation"
+msgstr "Création"
+
+#: apps/notifications/models.py:32
+msgid "Modification"
+msgstr "Modification"
+
+#: apps/notifications/models.py:33
+msgid "Suppression"
+msgstr "Suppression"
+
+#: apps/notifications/models.py:37
+msgid "Actor"
+msgstr "Auteur"
+
+#: apps/notifications/models.py:40
+msgid "Object type"
+msgstr "Type d'objet"
+
+#: apps/notifications/models.py:43
+msgid "Object name"
+msgstr "Nom de l'objet"
+
+#: apps/notifications/models.py:44
+msgid "Action"
+msgstr "Action"
+
+#: apps/notifications/models.py:48
+msgid "Change log entry"
+msgstr "Entrée du journal"
+
+#: apps/notifications/models.py:49
+msgid "Change log"
+msgstr "Journal des modifications"
+
+#: apps/notifications/models.py:53
+msgid "System"
+msgstr "Système"
+
+#: apps/notifications/templates/notifications.html:12
+msgid "My notifications"
+msgstr "Mes notifications"
+
+#: apps/notifications/templates/notifications.html:21
+msgid "Mark all as read"
+msgstr "Marquer tout comme lu"
+
+#: apps/notifications/templates/notifications.html:42
+#: apps/notifications/templates/notifications.html:44
+msgid "Mark as read"
+msgstr "Marquer comme lu"
+
+#: apps/notifications/templates/notifications.html:49
+msgid "Nothing for now."
+msgstr "Rien pour le moment."
+
+#: apps/pages/admin.py:95 apps/pages/models.py:378
+msgid "Relation"
+msgstr "Relation"
+
+#: apps/pages/admin.py:96 apps/pages/models.py:379
+#: apps/pages/templates/page.html:37
+msgid "Relations"
+msgstr "Relations"
+
+#: apps/pages/admin.py:131
+msgid "Details"
+msgstr "Détails"
+
+#: apps/pages/admin.py:185
+msgid "Page tree"
+msgstr "Arborescence des pages"
+
+#: apps/pages/admin.py:218 apps/pages/admin.py:231
+msgid "Permission denied."
+msgstr "Permission refusée."
+
+#: apps/pages/admin.py:225 apps/pages/admin.py:238
+msgid "Invalid request."
+msgstr "Requête invalide."
+
+#: apps/pages/admin.py:229 apps/pages/admin.py:236
+msgid "Page not found."
+msgstr "Page introuvable."
+
+#: apps/pages/admin.py:242
+msgid "This address is taken by the site itself: choose another one."
+msgstr ""
+"Cette adresse est prise par le site lui-même : choisissez-en une autre."
+
+#: apps/pages/admin.py:250
+msgid "A page with the same slug already exists at this level."
+msgstr "Une page avec le même identifiant (slug) existe déjà à ce niveau."
+
+#: apps/pages/admin.py:269
+msgid "Moved in the page tree."
+msgstr "Déplacée dans l'arborescence des pages."
+
+#: apps/pages/admin.py:279
+msgid "A page cannot be moved inside itself."
+msgstr "Une page ne peut pas être déplacée dans elle-même."
+
+#: apps/pages/management/commands/rebuild_index.py:8
+msgid "Rebuild the search index from the pages."
+msgstr "Reconstruire l'index de recherche à partir des pages."
+
+#: apps/pages/management/commands/rebuild_index.py:12
+msgid "Do not ask."
+msgstr "Ne rien demander."
+
+#: apps/pages/management/commands/rebuild_index.py:17
+#, python-brace-format
+msgid "{total} pages indexed."
+msgstr "{total} pages indexées."
+
+#: apps/pages/management/commands/rebuild_page_links.py:9
+msgid "Rebuild internal links (PageLink) from contents."
+msgstr "Reconstruire les liens internes (PageLink) à partir des contenus."
+
+#: apps/pages/management/commands/rebuild_page_links.py:14
+#, python-brace-format
+msgid "Rebuilding links for {total} pages..."
+msgstr "Reconstruction des liens pour {total} pages..."
+
+#: apps/pages/management/commands/rebuild_page_links.py:20
+#, python-brace-format
+msgid "  - {i}/{total} pages processed"
+msgstr "  - {i}/{total} pages traitées"
+
+#: apps/pages/management/commands/rebuild_page_links.py:22
+msgid "Done."
+msgstr "Terminé."
+
+#: apps/pages/models.py:34 apps/pages/templates/tag_detail.html:4
+#: apps/pages/templates/tag_detail.html:12
+msgid "Tag"
+msgstr "Étiquette"
+
+#: apps/pages/models.py:35 apps/pages/models.py:220
+#: apps/pages/templates/tag_detail.html:7
+#: apps/pages/templates/tags_index.html:4
+#: apps/pages/templates/tags_index.html:7
+#: apps/pages/templates/tags_index.html:11 quillkeep/settings/unfold.py:121
+msgid "Tags"
+msgstr "Étiquettes"
+
+#: apps/pages/models.py:52
+msgid "Display order (ascending)."
+msgstr "Ordre d'affichage (ascendant)."
+
+#: apps/pages/models.py:52 apps/timeline/models.py:77
+#: apps/timeline/models.py:312 apps/timeline/models.py:419
+msgid "Order"
+msgstr "Ordre"
+
+#: apps/pages/models.py:56
+msgid "Optional, e.g., #3366cc or CSS name to style the title."
+msgstr "Optionnel, par exemple, #3366cc ou nom CSS pour styliser le titre."
+
+#: apps/pages/models.py:57 apps/timeline/models.py:311
+#: apps/timeline/models.py:420
+msgid "Color"
+msgstr "Couleur"
+
+#: apps/pages/models.py:83 apps/pages/models.py:168
+#: apps/pages/templates/admin/pages/page_tree.html:26
+msgid "Navigation group"
+msgstr "Groupe de navigation"
+
+#: apps/pages/models.py:84 quillkeep/settings/unfold.py:115
+msgid "Navigation groups"
+msgstr "Groupes de navigation"
+
+#: apps/pages/models.py:129
+msgid "Character"
+msgstr "Personnage"
+
+#: apps/pages/models.py:130 apps/setup/templates/setup/preview_page.html:18
+msgid "Place"
+msgstr "Lieu"
+
+#: apps/pages/models.py:131
+msgid "Item"
+msgstr "Objet"
+
+#: apps/pages/models.py:132
+msgid "Organization"
+msgstr "Organisation"
+
+#: apps/pages/models.py:133 apps/timeline/templates/calendar.html:63
+msgid "Event"
+msgstr "Événement"
+
+#: apps/pages/models.py:134
+msgid "Creature / Monster"
+msgstr "Créature / Monstre"
+
+#: apps/pages/models.py:135
+msgid "Faction / Religion"
+msgstr "Faction / Religion"
+
+#: apps/pages/models.py:136
+msgid "Power / Spell"
+msgstr "Pouvoir / Sort"
+
+#: apps/pages/models.py:137
+msgid "Technology / Artifact"
+msgstr "Technologie / Artéfact"
+
+#: apps/pages/models.py:143
+msgid "URL segment (e.g., 'kingdom-history')"
+msgstr "Segment d'URL (par exemple, 'histoire-du-royaume')"
+
+#: apps/pages/models.py:152 apps/pages/models.py:348
+msgid "Parent"
+msgstr "Parent"
+
+#: apps/pages/models.py:159
+msgid "Show in navigation"
+msgstr "Afficher dans la navigation"
+
+#: apps/pages/models.py:167
+msgid "Navigation group (inherited from roots)."
+msgstr "Groupe de navigation (hérité des racines)."
+
+#: apps/pages/models.py:173
+msgid "Cover image"
+msgstr "Image de couverture"
+
+#: apps/pages/models.py:174
+msgid "Shown at the top of the page and in link previews."
+msgstr "Affichée en haut de la page et dans les aperçus de lien."
+
+#: apps/pages/models.py:180
+msgid ""
+"From the RPG-Awesome list (e.g., 'ra-dragon') or FontAwesome (e.g., 'fa-"
+"solid fa-dragon')"
+msgstr ""
+"De la liste RPG-Awesome (par exemple, 'ra-dragon') ou FontAwesome (par "
+"exemple, 'fa-solid fa-dragon')"
+
+#: apps/pages/models.py:185 apps/pages/models.py:368
+#: apps/pages/templates/admin/pages/page_tree.html:28
+msgid "Type"
+msgstr "Type"
+
+#: apps/pages/models.py:205
+msgid "Edit groups"
+msgstr "Groupes pouvant modifier"
+
+#: apps/pages/models.py:208
+msgid "Edit users"
+msgstr "Utilisateurs pouvant modifier"
+
+#: apps/pages/models.py:267
+msgid ""
+"This address is taken by the site itself: choose another one, or put the "
+"page under another."
+msgstr ""
+"Cette adresse est prise par le site lui-même : choisissez-en une autre, ou "
+"placez la page sous une autre."
+
+#: apps/pages/models.py:344
+msgid "Ally"
+msgstr "Allié"
+
+#: apps/pages/models.py:345
+msgid "Enemy"
+msgstr "Ennemi"
+
+#: apps/pages/models.py:346
+msgid "Member"
+msgstr "Membre"
+
+#: apps/pages/models.py:347
+msgid "Belongs to"
+msgstr "Appartient à"
+
+#: apps/pages/models.py:349
+msgid "Child"
+msgstr "Enfant"
+
+#: apps/pages/models.py:350
+msgid "Related to"
+msgstr "Lié à"
+
+#: apps/pages/models.py:356
+msgid "Source"
+msgstr "Source"
+
+#: apps/pages/models.py:362
+msgid "Target"
+msgstr "Cible"
+
+#: apps/pages/models.py:406
+msgid "Page slug alias"
+msgstr "Alias d'adresse de page"
+
+#: apps/pages/models.py:407
+msgid "Page slug aliases"
+msgstr "Alias d'adresse de page"
+
+#: apps/pages/models.py:419
+msgid "From page"
+msgstr "Page d'origine"
+
+#: apps/pages/models.py:427
+msgid "To page"
+msgstr "Page cible"
+
+#: apps/pages/models.py:429
+msgid "Target slug"
+msgstr "Adresse cible"
+
+#: apps/pages/models.py:430
+msgid "Label"
+msgstr "Libellé"
+
+#: apps/pages/models.py:435
+msgid "Page link"
+msgstr "Lien de page"
+
+#: apps/pages/models.py:436
+msgid "Page links"
+msgstr "Liens de page"
+
+#: apps/pages/services.py:19 apps/pages/services.py:24 templates/404.html:3
+#: templates/404.html:5
+msgid "Page not found"
+msgstr "Page non trouvée"
+
+#: apps/pages/templates/admin/pages/page_tree.html:13
+msgid "Filter pages…"
+msgstr "Filtrer les pages…"
+
+#: apps/pages/templates/admin/pages/page_tree.html:14
+msgid "Filter pages"
+msgstr "Filtrer les pages"
+
+#: apps/pages/templates/admin/pages/page_tree.html:15
+msgid "Expand all"
+msgstr "Tout déplier"
+
+#: apps/pages/templates/admin/pages/page_tree.html:16
+msgid "Collapse all"
+msgstr "Tout replier"
+
+#: apps/pages/templates/admin/pages/page_tree.html:17
+msgid "List view"
+msgstr "Vue liste"
+
+#: apps/pages/templates/admin/pages/page_tree.html:18
+msgid "Add a page"
+msgstr "Ajouter une page"
+
+#: apps/pages/templates/admin/pages/page_tree.html:38
+msgid "Drag to move"
+msgstr "Glisser pour déplacer"
+
+#: apps/pages/templates/admin/pages/page_tree.html:42
+msgid "Expand / collapse"
+msgstr "Déplier / replier"
+
+#: apps/pages/templates/admin/pages/page_tree.html:50
+msgid "Not in menu"
+msgstr "Hors menu"
+
+#: apps/pages/templates/admin/pages/page_tree.html:58
+msgid "Draft"
+msgstr "Brouillon"
+
+#: apps/pages/templates/admin/pages/page_tree.html:73
+msgid "Add a child page"
+msgstr "Ajouter une page enfant"
+
+#: apps/pages/templates/admin/pages/page_tree.html:77
+msgid "View on site"
+msgstr "Voir sur le site"
+
+#: apps/pages/templates/folder.html:30
+msgid "No sub-pages yet."
+msgstr "Pas encore de sous-pages."
+
+#: apps/pages/templates/page.html:41
+msgid "From"
+msgstr "De"
+
+#: apps/pages/templates/page.html:61
+msgid "To"
+msgstr "Vers"
+
+#: apps/pages/templates/page.html:82
+msgid "Related Sessions"
+msgstr "Sessions liées"
+
+#: apps/pages/templates/search.html:4 apps/pages/templates/search.html:7
+#: apps/pages/templates/search.html:11 apps/pages/templates/search.html:22
+#: apps/setup/status.py:435 templates/404.html:11 templates/404.html:13
+#: templates/base.html:157
+msgid "Search"
+msgstr "Recherche"
+
+#: apps/pages/templates/search.html:19 templates/404.html:12
+#: templates/base.html:154
+msgid "Search…"
+msgstr "Recherche…"
+
+#: apps/pages/templates/search.html:36
+msgid "No results."
+msgstr "Aucun résultat."
+
+#: apps/pages/templates/tag_detail.html:21
+msgid "Pages with this tag"
+msgstr "Pages avec cette étiquette"
+
+#: apps/pages/templates/tag_detail.html:32
+msgid "No visible pages with this tag."
+msgstr "Aucune page visible avec cette étiquette."
+
+#: apps/pages/templates/tags_index.html:24
+msgid "No tags."
+msgstr "Aucune étiquette."
+
+#: apps/setup/admin.py:58 apps/setup/forms.py:219 apps/setup/models.py:265
+msgid "Discord client secret"
+msgstr "Secret client Discord"
+
+#: apps/setup/admin.py:61
+msgid "Leave empty to keep the current secret."
+msgstr "Laissez vide pour conserver le secret actuel."
+
+#: apps/setup/admin.py:90
+msgid "Enter a colour such as #2563eb, or leave empty."
+msgstr "Saisissez une couleur comme #2563eb, ou laissez vide."
+
+#: apps/setup/admin.py:104 quillkeep/settings/unfold.py:231
+msgid "Instance status"
+msgstr "État de l'instance"
+
+#: apps/setup/admin.py:132
+msgid "Identity"
+msgstr "Identité"
+
+#: apps/setup/admin.py:143
+msgid "Appearance"
+msgstr "Apparence"
+
+#: apps/setup/admin.py:168 templates/setup/configure.html:30
+msgid "Access"
+msgstr "Accès"
+
+#: apps/setup/admin.py:170 apps/setup/models.py:225
+msgid "Colours by page type"
+msgstr "Couleurs par type de page"
+
+#: apps/setup/admin.py:173
+msgid ""
+"Characters, places, items... each type has a colour on its badge and in the "
+"navigation. Leave empty for the automatic colour."
+msgstr ""
+"Personnages, lieux, objets… chaque type a une couleur sur son badge et dans "
+"la navigation. Laissez vide pour la couleur automatique."
+
+#: apps/setup/admin.py:181 apps/setup/status.py:153
+#: templates/setup/configure.html:35
+msgid "Modules"
+msgstr "Modules"
+
+#: apps/setup/admin.py:192 apps/setup/status.py:434
+msgid "Backup"
+msgstr "Sauvegarde"
+
+#: apps/setup/admin.py:196 templates/setup/discord.html:3
+#: templates/setup/discord.html:4
+msgid "Discord sign-in"
+msgstr "Connexion Discord"
+
+#: apps/setup/admin.py:199
+msgid ""
+"Optional. Create an application in the Discord developer portal and give it "
+"the redirect URL below."
+msgstr ""
+"Facultatif. Créez une application dans le portail développeur de Discord et "
+"indiquez-lui l'URL de redirection ci-dessous."
+
+#: apps/setup/admin.py:220
+msgid "Redirect URL"
+msgstr "URL de redirection"
+
+#: apps/setup/admin.py:271
+msgid ""
+"The site language has changed, but the texts already written are not "
+"converted: the existing translations stay as they are, so check that the "
+"texts of each language are in the right place."
+msgstr ""
+"La langue du site a changé, mais les textes déjà écrits ne sont pas "
+"convertis : les traductions existantes restent telles quelles, vérifiez donc "
+"que les textes de chaque langue sont à la bonne place."
+
+#: apps/setup/admin.py:373
+#, python-format
+msgid "Set by environment variables, so not editable here: %(names)s."
+msgstr ""
+"Défini par des variables d'environnement, donc non modifiable ici : "
+"%(names)s."
+
+#: apps/setup/ambiance.py:11
+msgid "None"
+msgstr "Aucune"
+
+#: apps/setup/ambiance.py:12
+msgid "Grain"
+msgstr "Grain"
+
+#: apps/setup/ambiance.py:13
+msgid "Paper"
+msgstr "Papier"
+
+#: apps/setup/ambiance.py:14
+msgid "Grid"
+msgstr "Grille"
+
+#: apps/setup/ambiance.py:15
+msgid "Dots"
+msgstr "Points"
+
+#: apps/setup/ambiance.py:16
+msgid "Scan lines"
+msgstr "Lignes de balayage"
+
+#: apps/setup/ambiance.py:19
+msgid "Square corners"
+msgstr "Coins carrés"
+
+#: apps/setup/ambiance.py:20
+msgid "Soft corners"
+msgstr "Coins adoucis"
+
+#: apps/setup/ambiance.py:21
+msgid "Round corners"
+msgstr "Coins arrondis"
+
+#: apps/setup/ambiance.py:24
+msgid "Flat"
+msgstr "À plat"
+
+#: apps/setup/ambiance.py:25
+msgid "Outlined"
+msgstr "Bordées"
+
+#: apps/setup/ambiance.py:26
+msgid "Raised"
+msgstr "Surélevées"
+
+#: apps/setup/ambiance.py:31
+msgctxt "background veil"
+msgid "Light"
+msgstr "Léger"
+
+#: apps/setup/ambiance.py:32
+msgctxt "background veil"
+msgid "Medium"
+msgstr "Moyen"
+
+#: apps/setup/ambiance.py:33
+msgctxt "background veil"
+msgid "Strong"
+msgstr "Fort"
+
+#: apps/setup/ambiance.py:39
+msgctxt "banner image fit"
+msgid "Fill (cropped)"
+msgstr "Remplir (rogné)"
+
+#: apps/setup/ambiance.py:40
+msgctxt "banner image fit"
+msgid "Whole image"
+msgstr "Image entière"
+
+#: apps/setup/ambiance.py:41
+msgctxt "banner image fit"
+msgid "Stretched"
+msgstr "Étirée"
+
+#: apps/setup/ambiance.py:42
+msgctxt "banner image fit"
+msgid "Tiled"
+msgstr "Mosaïque"
+
+#: apps/setup/ambiance.py:46
+msgctxt "banner image position"
+msgid "Top"
+msgstr "Haut"
+
+#: apps/setup/ambiance.py:47
+msgctxt "banner image position"
+msgid "Centre"
+msgstr "Centre"
+
+#: apps/setup/ambiance.py:48
+msgctxt "banner image position"
+msgid "Bottom"
+msgstr "Bas"
+
+#: apps/setup/ambiance.py:54 apps/setup/fonts.py:69
+msgid "Follow the theme"
+msgstr "Suivre le thème"
+
+#: apps/setup/apps.py:8 apps/setup/status.py:431
+#: quillkeep/settings/unfold.py:219
+msgid "Instance"
+msgstr "Instance"
+
+#: apps/setup/font_views.py:42
+msgid "Too many fonts: delete one first."
+msgstr "Trop de polices : supprimez-en une d'abord."
+
+#: apps/setup/fonts.py:49
+msgid "Clean sans-serif"
+msgstr "Bâton net"
+
+#: apps/setup/fonts.py:50
+msgid "Technical sans-serif"
+msgstr "Bâton technique"
+
+#: apps/setup/fonts.py:51
+msgid "Book serif"
+msgstr "Empattement de livre"
+
+#: apps/setup/fonts.py:52
+msgid "Readable serif"
+msgstr "Empattement lisible"
+
+#: apps/setup/fonts.py:53
+msgid "Elegant old-style serif"
+msgstr "Empattement élégant à l'ancienne"
+
+#: apps/setup/fonts.py:54
+msgid "High-contrast serif"
+msgstr "Empattement très contrasté"
+
+#: apps/setup/fonts.py:55
+msgid "Engraved capitals"
+msgstr "Capitales gravées"
+
+#: apps/setup/fonts.py:56
+msgid "Condensed sans-serif"
+msgstr "Bâton condensé"
+
+#: apps/setup/fonts.py:57
+msgid "Futuristic"
+msgstr "Futuriste"
+
+#: apps/setup/fonts.py:58
+msgid "Typewriter"
+msgstr "Machine à écrire"
+
+#: apps/setup/fonts.py:59
+msgid "Monospace"
+msgstr "Chasse fixe"
+
+#: apps/setup/fonts.py:105
+msgid "Your font"
+msgstr "Votre police"
+
+#: apps/setup/fonts.py:142
+msgid "Send a font file: .woff2, .woff, .ttf or .otf."
+msgstr "Envoyez un fichier de police : .woff2, .woff, .ttf ou .otf."
+
+#: apps/setup/fonts.py:144
+msgid "This font is too heavy (2 MB at most)."
+msgstr "Cette police est trop lourde (2 Mo au maximum)."
+
+#: apps/setup/fonts.py:148
+msgid "This file is not a valid font."
+msgstr "Ce fichier n'est pas une police valide."
+
+#: apps/setup/forms.py:37
+msgid "Setup token"
+msgstr "Jeton d'installation"
+
+#: apps/setup/forms.py:61
+msgid "This is not the setup token."
+msgstr "Ce n'est pas le jeton d'installation."
+
+#: apps/setup/forms.py:71
+#, python-format
+msgid "Set by the environment variable %(var)s."
+msgstr "Défini par la variable d'environnement %(var)s."
+
+#: apps/setup/forms.py:81
+msgid "Email"
+msgstr "E-mail"
+
+#: apps/setup/forms.py:83
+msgid "Name of your wiki"
+msgstr "Nom de votre wiki"
+
+#: apps/setup/forms.py:89 apps/setup/models.py:86
+msgid "Tagline"
+msgstr "Accroche"
+
+#: apps/setup/forms.py:92
+msgid "Optional. A short description of the wiki."
+msgstr "Facultatif. Une courte description du wiki."
+
+#: apps/setup/forms.py:95 apps/setup/models.py:110 apps/setup/status.py:119
+msgid "Theme"
+msgstr "Thème"
+
+#: apps/setup/forms.py:100
+msgid "The mood of the site. You can change it, and every colour, later."
+msgstr ""
+"L'ambiance du site. Vous pourrez la changer, ainsi que chaque couleur, plus "
+"tard."
+
+#: apps/setup/forms.py:104 apps/setup/models.py:120
+msgid "Accent colour"
+msgstr "Couleur d'accent"
+
+#: apps/setup/forms.py:108 apps/setup/models.py:98
+msgid "Logo"
+msgstr "Logo"
+
+#: apps/setup/forms.py:110 apps/setup/models.py:254 apps/setup/status.py:142
+msgid "Public wiki"
+msgstr "Wiki public"
+
+#: apps/setup/forms.py:113
+msgid "Anyone can read it. Otherwise, visitors must sign in first."
+msgstr ""
+"Tout le monde peut le lire. Sinon, les visiteurs doivent d'abord se "
+"connecter."
+
+#: apps/setup/forms.py:116 apps/setup/models.py:243 apps/setup/status.py:141
+msgid "Registration"
+msgstr "Inscription"
+
+#: apps/setup/forms.py:124
+msgid "Campaigns and their sessions."
+msgstr "Les campagnes et leurs séances."
+
+#: apps/setup/forms.py:127 apps/setup/models.py:285 apps/setup/status.py:147
+#: apps/timeline/apps.py:8 apps/timeline/models.py:36
+#: apps/timeline/models.py:75 apps/timeline/models.py:106
+#: apps/timeline/models.py:175 apps/timeline/models.py:235
+#: apps/timeline/models.py:305 apps/timeline/models.py:416
+#: apps/timeline/templates/calendar.html:4
+#: apps/timeline/templates/calendar.html:9
+#: apps/timeline/templates/calendar.html:15
+#: apps/timeline/templates/calendar_overview.html:4
+#: apps/timeline/templates/calendar_overview.html:9
+#: quillkeep/settings/unfold.py:171 templates/base.html:81
+msgid "Calendar"
+msgstr "Calendrier"
+
+#: apps/setup/forms.py:130
+msgid "A calendar for your world, with its own months and eras."
+msgstr "Un calendrier pour votre monde, avec ses mois et ses ères."
+
+#: apps/setup/forms.py:136
+msgid "Interactive maps made from your own images, with markers."
+msgstr "Des cartes interactives faites de vos images, avec des marqueurs."
+
+#: apps/setup/forms.py:143
+msgid "Write the content in several languages. Can be turned on later."
+msgstr "Écrire le contenu en plusieurs langues. Peut être activé plus tard."
+
+#: apps/setup/forms.py:190
+msgid "Enter a colour such as #2563eb."
+msgstr "Saisissez une couleur telle que #2563eb."
+
+#: apps/setup/forms.py:216 apps/setup/models.py:262
+msgid "Discord client ID"
+msgstr "Identifiant client Discord"
+
+#: apps/setup/forms.py:225
+msgid "Your Discord user ID"
+msgstr "Votre identifiant utilisateur Discord"
+
+#: apps/setup/forms.py:228
+msgid "A Discord ID is a long number."
+msgstr "Un identifiant Discord est un long nombre."
+
+#: apps/setup/forms.py:230
+msgid "Optional. Lets you sign in with Discord as this administrator."
+msgstr ""
+"Facultatif. Vous permet de vous connecter avec Discord en tant que cet "
+"administrateur."
+
+#: apps/setup/forms.py:249
+msgid "Give both the Discord client ID and the client secret, or neither."
+msgstr ""
+"Indiquez à la fois l'identifiant client et le secret client Discord, ou "
+"aucun des deux."
+
+#: apps/setup/models.py:66
+msgid "Closed: accounts are created by an administrator"
+msgstr "Fermée : les comptes sont créés par un administrateur"
+
+#: apps/setup/models.py:67
+msgid "By invitation: accounts are created from a link you send"
+msgstr ""
+"Sur invitation : les comptes sont créés depuis un lien que vous envoyez"
+
+#: apps/setup/models.py:68
+msgid "Open: anyone can create an account"
+msgstr "Ouverte : tout le monde peut créer un compte"
+
+#: apps/setup/models.py:80
+msgid "Site name"
+msgstr "Nom du site"
+
+#: apps/setup/models.py:83
+msgid "Shown in the header, the page titles and the admin."
+msgstr "Affiché dans l'en-tête, les titres de page et l'administration."
+
+#: apps/setup/models.py:89
+msgid "Short description of the wiki."
+msgstr "Courte description du wiki."
+
+#: apps/setup/models.py:92
+msgid "Meta description"
+msgstr "Méta-description"
+
+#: apps/setup/models.py:95
+msgid "Description shown by search engines. Defaults to the tagline."
+msgstr ""
+"Description affichée par les moteurs de recherche. Par défaut, l'accroche."
+
+#: apps/setup/models.py:101
+msgid "Shown in the header and on the login page."
+msgstr "Affiché dans l'en-tête et sur la page de connexion."
+
+#: apps/setup/models.py:104
+msgid "Favicon"
+msgstr "Favicon"
+
+#: apps/setup/models.py:107
+msgid "Defaults to the logo."
+msgstr "Par défaut, le logo."
+
+#: apps/setup/models.py:115
+msgid ""
+"The mood of the site: tint of the backgrounds, bars and default colours. "
+"Every colour below can still be changed."
+msgstr ""
+"L'ambiance du site : teinte des fonds, barres et couleurs par défaut. Chaque "
+"couleur ci-dessous reste modifiable."
+
+#: apps/setup/models.py:124
+msgid ""
+"Links and buttons. The other shades are derived from it. Empty: the colour "
+"of the theme."
+msgstr ""
+"Liens et boutons. Les autres nuances en sont déduites. Vide : la couleur du "
+"thème."
+
+#: apps/setup/models.py:129
+msgid "Secondary colour"
+msgstr "Couleur secondaire"
+
+#: apps/setup/models.py:133
+msgid "Hovered links, quotes, rules. Empty: the secondary colour of the theme."
+msgstr ""
+"Liens survolés, citations, filets. Vide : la couleur secondaire du thème."
+
+#: apps/setup/models.py:137
+msgid "Header colour"
+msgstr "Couleur de l'en-tête"
+
+#: apps/setup/models.py:140
+msgid "The bar at the top of the pages. Empty: the theme's."
+msgstr "La barre en haut des pages. Vide : celle du thème."
+
+#: apps/setup/models.py:143
+msgid "Title font"
+msgstr "Police des titres"
+
+#: apps/setup/models.py:147
+msgid "Font of the titles. By default, the theme's."
+msgstr "Police des titres. Par défaut, celle du thème."
+
+#: apps/setup/models.py:150
+msgid "Text font"
+msgstr "Police du texte"
+
+#: apps/setup/models.py:154
+msgid "Font of the text. By default, the theme's."
+msgstr "Police du texte. Par défaut, celle du thème."
+
+#: apps/setup/models.py:157
+msgid "Background texture"
+msgstr "Texture de fond"
+
+#: apps/setup/models.py:161
+msgid "A light pattern on the background of the pages."
+msgstr "Un motif léger sur le fond des pages."
+
+#: apps/setup/models.py:164
+msgid "Corners"
+msgstr "Coins"
+
+#: apps/setup/models.py:168
+msgid "Shape of buttons, cards and boxes."
+msgstr "Forme des boutons, cartes et encadrés."
+
+#: apps/setup/models.py:171
+msgid "Cards"
+msgstr "Cartes"
+
+#: apps/setup/models.py:175
+msgid "How cards and lists stand out from the page."
+msgstr "Comment les cartes et les listes se détachent de la page."
+
+#: apps/setup/models.py:178
+msgid "Background image"
+msgstr "Image de fond"
+
+#: apps/setup/models.py:181
+msgid "Replaces the texture. A veil keeps the text readable."
+msgstr "Remplace la texture. Un voile garde le texte lisible."
+
+#: apps/setup/models.py:184
+msgid "Veil over the background image"
+msgstr "Voile sur l'image de fond"
+
+#: apps/setup/models.py:189
+msgid ""
+"The stronger the veil, the easier the text is to read and the less the image "
+"shows."
+msgstr ""
+"Plus le voile est fort, plus le texte est facile à lire et moins l'image se "
+"voit."
+
+#: apps/setup/models.py:193
+msgid "Banner on the home page"
+msgstr "Bannière sur la page d'accueil"
+
+#: apps/setup/models.py:196
+msgid "A wide band with the name and tagline of the wiki, above the home page."
+msgstr ""
+"Un large bandeau avec le nom et l'accroche du wiki, au-dessus de la page "
+"d'accueil."
+
+#: apps/setup/models.py:200
+msgid "Banner image"
+msgstr "Image de bannière"
+
+#: apps/setup/models.py:204
+msgid "Behind the banner. Without it, a gradient of the theme's colours."
+msgstr "Derrière la bannière. Sans elle, un dégradé des couleurs du thème."
+
+#: apps/setup/models.py:208
+msgid "Banner image fit"
+msgstr "Ajustement de l'image de la bannière"
+
+#: apps/setup/models.py:213
+msgid ""
+"How the image fills the banner. Fill crops it; the whole image leaves the "
+"banner colour around it."
+msgstr ""
+"Comment l'image remplit la bannière. « Remplir » la rogne ; l'image entière "
+"laisse la couleur de la bannière autour."
+
+#: apps/setup/models.py:218
+msgid "Banner image position"
+msgstr "Position de l'image de la bannière"
+
+#: apps/setup/models.py:222
+msgid "The part of the image that stays in view when it is cropped."
+msgstr "La partie de l'image qui reste visible quand elle est rognée."
+
+#: apps/setup/models.py:228
+msgid "Colour of each type of page; empty: automatic."
+msgstr "Couleur de chaque type de page ; vide : automatique."
+
+#: apps/setup/models.py:231
+msgid "Footer colour"
+msgstr "Couleur du pied de page"
+
+#: apps/setup/models.py:234
+msgid "The bar at the bottom of the pages. Empty: the theme's."
+msgstr "La barre en bas des pages. Vide : celle du thème."
+
+#: apps/setup/models.py:237
+msgid "Footer text"
+msgstr "Texte du pied de page"
+
+#: apps/setup/models.py:240
+msgid "Shown in the footer of the public site."
+msgstr "Affiché dans le pied de page du site public."
+
+#: apps/setup/models.py:248
+msgid ""
+"Closed: only accounts created by an administrator (and Discord accounts "
+"listed in the allowed Discord users) can sign in. By invitation: people sign "
+"up from a link created in the Invitations."
+msgstr ""
+"Fermée : seuls les comptes créés par un administrateur (et les comptes "
+"Discord listés dans les utilisateurs Discord autorisés) peuvent se "
+"connecter. Sur invitation : les gens s'inscrivent depuis un lien créé dans "
+"les Invitations."
+
+#: apps/setup/models.py:257
+msgid ""
+"When off, visitors must sign in to read anything. Uploaded images are still "
+"served by the web server and stay reachable to anyone who knows their "
+"address."
+msgstr ""
+"Désactivé, les visiteurs doivent se connecter pour lire quoi que ce soit. "
+"Les images téléversées sont toujours servies par le serveur web et restent "
+"accessibles à qui en connaît l'adresse."
+
+#: apps/setup/models.py:268 apps/setup/status.py:154
+msgid "Site language"
+msgstr "Langue du site"
+
+#: apps/setup/models.py:272
+msgid ""
+"Language of the whole site. With the Multilingual module on, it is the main "
+"language of the content, shown to visitors whose browser asks for none of "
+"the available ones."
+msgstr ""
+"Langue de tout le site. Avec le module Multilingue activé, c'est la langue "
+"principale du contenu, montrée aux visiteurs dont le navigateur n'en demande "
+"aucune parmi celles disponibles."
+
+#: apps/setup/models.py:281
+msgid ""
+"Campaigns and their sessions. When off they are hidden everywhere; nothing "
+"is deleted."
+msgstr ""
+"Les campagnes et leurs séances. Désactivées, elles sont masquées partout ; "
+"rien n'est supprimé."
+
+#: apps/setup/models.py:288
+msgid ""
+"The world calendar. When off it is hidden everywhere; nothing is deleted."
+msgstr ""
+"Le calendrier du monde. Désactivé, il est masqué partout ; rien n'est "
+"supprimé."
+
+#: apps/setup/models.py:295
+msgid ""
+"Interactive maps and their markers. When off they are hidden everywhere; "
+"nothing is deleted."
+msgstr ""
+"Les cartes interactives et leurs marqueurs. Désactivées, elles sont masquées "
+"partout ; rien n'est supprimé."
+
+#: apps/setup/models.py:302
+msgid ""
+"Pages, tags, campaigns, maps and the calendar can be written in several "
+"languages, and visitors choose theirs. When off, the site has a single "
+"language; translations are kept."
+msgstr ""
+"Les pages, tags, campagnes, cartes et le calendrier peuvent être écrits en "
+"plusieurs langues, et les visiteurs choisissent la leur. Désactivé, le site "
+"n'a qu'une seule langue ; les traductions sont conservées."
+
+#: apps/setup/models.py:308 apps/setup/status.py:368
+msgid "Automatic backup"
+msgstr "Sauvegarde automatique"
+
+#: apps/setup/models.py:311
+msgid ""
+"Once a day, a copy of the database and of the uploaded files is kept on the "
+"server (the latest few). It is on the same disk as the site: download copies "
+"from time to time, or copy them elsewhere."
+msgstr ""
+"Une fois par jour, une copie de la base et des fichiers envoyés est gardée "
+"sur le serveur (les dernières). Elle est sur le même disque que le site : "
+"téléchargez des copies de temps en temps, ou copiez-les ailleurs."
+
+#: apps/setup/models.py:317
+msgid "Setup completed at"
+msgstr "Installation terminée le"
+
+#: apps/setup/models.py:321 apps/setup/models.py:322 apps/setup/models.py:328
+#: apps/setup/templates/admin/instance_status.html:49
+#: quillkeep/settings/unfold.py:224
+msgid "Instance settings"
+msgstr "Réglages de l'instance"
+
+#: apps/setup/models.py:325
+msgid "Can download a backup"
+msgstr "Peut télécharger une sauvegarde"
+
+#: apps/setup/models.py:349
+msgid "Font file"
+msgstr "Fichier de police"
+
+#: apps/setup/models.py:350
+msgid "Added on"
+msgstr "Ajoutée le"
+
+#: apps/setup/models.py:354
+msgid "Custom font"
+msgstr "Police personnelle"
+
+#: apps/setup/models.py:355
+msgid "Custom fonts"
+msgstr "Polices personnelles"
+
+#: apps/setup/preview.py:86 apps/setup/templates/setup/preview_page.html:7
+#: apps/setup/templates/setup/preview_page.html:9
+msgid "Sample page"
+msgstr "Page d'exemple"
+
+#: apps/setup/preview.py:88
+msgid "Home page"
+msgstr "Page d'accueil"
+
+#: apps/setup/services.py:234
+msgid ""
+"A wiki for tabletop role-playing worlds: campaigns, maps, calendars and more."
+msgstr ""
+"Un wiki pour les mondes de jeux de rôle sur table : campagnes, cartes, "
+"calendriers et plus encore."
+
+#: apps/setup/status.py:70
+msgid "unknown"
+msgstr "inconnue"
+
+#: apps/setup/status.py:101
+msgid "Version"
+msgstr "Version"
+
+#: apps/setup/status.py:107
+msgid "on"
+msgstr "activé"
+
+#: apps/setup/status.py:109
+msgid "Debug mode shows internal details to visitors: turn it off."
+msgstr ""
+"Le mode debug montre des détails internes aux visiteurs : désactivez-le."
+
+#: apps/setup/status.py:112 apps/setup/status.py:371
+msgid "off"
+msgstr "désactivé"
+
+#: apps/setup/status.py:121
+msgid "Colours"
+msgstr "Couleurs"
+
+#: apps/setup/status.py:130
+msgid "A public wiki should be served over HTTPS (https:// in SITE_URL)."
+msgstr "Un wiki public devrait être servi en HTTPS (https:// dans SITE_URL)."
+
+#: apps/setup/status.py:134
+msgid "Set up on"
+msgstr "Installée le"
+
+#: apps/setup/status.py:142
+msgid "yes"
+msgstr "oui"
+
+#: apps/setup/status.py:142
+msgid "no"
+msgstr "non"
+
+#: apps/setup/status.py:168
+msgid "Size"
+msgstr "Taille"
+
+#: apps/setup/status.py:171
+msgid "Write-ahead log"
+msgstr "Journal d'écriture (WAL)"
+
+#: apps/setup/status.py:174
+msgid "The log keeps growing: a long read may be blocking its checkpoint."
+msgstr ""
+"Le journal ne cesse de grossir : une lecture trop longue empêche peut-être "
+"de le replier."
+
+#: apps/setup/status.py:182
+msgid "Journal mode"
+msgstr "Mode de journal"
+
+#: apps/setup/status.py:185
+msgid "Several workers expect the WAL mode."
+msgstr "Plusieurs workers attendent le mode WAL."
+
+#: apps/setup/status.py:195
+msgid "Integrity check"
+msgstr "Vérification d'intégrité"
+
+#: apps/setup/status.py:198
+msgid "Restore the latest backup."
+msgstr "Restaurez la dernière sauvegarde."
+
+#: apps/setup/status.py:238
+msgid "database"
+msgstr "base de données"
+
+#: apps/setup/status.py:241 apps/setup/status.py:250 apps/setup/status.py:256
+msgid "Cache"
+msgstr "Cache"
+
+#: apps/setup/status.py:242
+msgid "no answer"
+msgstr "pas de réponse"
+
+#: apps/setup/status.py:245
+msgid ""
+"The site works without it, but slowly. Check the cache service (CACHE_URL)."
+msgstr ""
+"Le site fonctionne sans lui, mais lentement. Vérifiez le service de cache "
+"(CACHE_URL)."
+
+#: apps/setup/status.py:253
+msgid "The cache answers slowly: is it on the same machine or network?"
+msgstr ""
+"Le cache répond lentement : est-il sur la même machine ou le même réseau ?"
+
+#: apps/setup/status.py:260
+msgid "not set"
+msgstr "non défini"
+
+#: apps/setup/status.py:263
+msgid ""
+"The database is the cache. A Valkey service (see docker-compose.yml) is much "
+"faster when several people read at once."
+msgstr ""
+"La base de données sert de cache. Un service Valkey (voir docker-"
+"compose.yml) est bien plus rapide quand plusieurs personnes lisent en même "
+"temps."
+
+#: apps/setup/status.py:270
+msgid "Cache memory"
+msgstr "Mémoire du cache"
+
+#: apps/setup/status.py:273
+msgid "Cache hits"
+msgstr "Réussites du cache"
+
+#: apps/setup/status.py:276
+msgid "Entries dropped for lack of memory"
+msgstr "Entrées supprimées faute de mémoire"
+
+#: apps/setup/status.py:279
+msgid "Raise CACHE_MEMORY: what is dropped has to be computed again."
+msgstr "Augmentez CACHE_MEMORY : ce qui est supprimé doit être recalculé."
+
+#: apps/setup/status.py:287
+msgid "Workers"
+msgstr "Workers"
+
+#: apps/setup/status.py:288
+msgid "threads"
+msgstr "threads"
+
+#: apps/setup/status.py:290
+msgid "WEB_CONCURRENCY and WEB_THREADS change them."
+msgstr "WEB_CONCURRENCY et WEB_THREADS les modifient."
+
+#: apps/setup/status.py:294
+msgid "Database connections"
+msgstr "Connexions à la base"
+
+#: apps/setup/status.py:295
+msgid "kept open"
+msgstr "gardées ouvertes"
+
+#: apps/setup/status.py:295
+msgid "opened for each request"
+msgstr "ouvertes à chaque requête"
+
+#: apps/setup/status.py:300
+msgid "Pages kept for visitors who are not signed in"
+msgstr "Pages gardées pour les visiteurs non connectés"
+
+#: apps/setup/status.py:301
+msgid "not kept"
+msgstr "non gardées"
+
+#: apps/setup/status.py:305
+msgid "PUBLIC_CACHE_SECONDS=10 lets the gateway absorb a crowd."
+msgstr "PUBLIC_CACHE_SECONDS=10 permet à la passerelle d'absorber une foule."
+
+#: apps/setup/status.py:308
+msgid "Pages known to the navigation"
+msgstr "Pages connues de la navigation"
+
+#: apps/setup/status.py:318
+msgid "Rebuilding the access map and the navigation"
+msgstr "Reconstruction de la carte des accès et de la navigation"
+
+#: apps/setup/status.py:321
+msgid "A very large wiki: give it more CPU."
+msgstr "Un très grand wiki : donnez-lui plus de processeur."
+
+#: apps/setup/status.py:328
+msgid "Uploaded files"
+msgstr "Fichiers envoyés"
+
+#: apps/setup/status.py:332
+msgid "Free disk space"
+msgstr "Espace disque libre"
+
+#: apps/setup/status.py:335
+msgid "The disk is almost full."
+msgstr "Le disque est presque plein."
+
+#: apps/setup/status.py:350
+msgid "Last backup"
+msgstr "Dernière sauvegarde"
+
+#: apps/setup/status.py:351
+msgid "never"
+msgstr "jamais"
+
+#: apps/setup/status.py:353
+msgid ""
+"Download one from this page, or turn on the automatic backup in the settings."
+msgstr ""
+"Téléchargez-en une depuis cette page, ou activez la sauvegarde automatique "
+"dans les réglages."
+
+#: apps/setup/status.py:360
+msgid "Copy kept on the server"
+msgstr "Copie gardée sur le serveur"
+
+#: apps/setup/status.py:361
+msgid "Last download"
+msgstr "Dernier téléchargement"
+
+#: apps/setup/status.py:369
+#, python-format
+msgid "every day, %(count)s kept"
+msgstr "chaque jour, %(count)s gardées"
+
+#: apps/setup/status.py:373
+msgid ""
+"The latest copy is older than two days: look at the logs of the application."
+msgstr ""
+"La dernière copie date de plus de deux jours : regardez les journaux de "
+"l'application."
+
+#: apps/setup/status.py:383 apps/setup/status.py:390 apps/setup/status.py:398
+msgid "Search index"
+msgstr "Index de recherche"
+
+#: apps/setup/status.py:384
+msgid "unreadable"
+msgstr "illisible"
+
+#: apps/setup/status.py:386
+msgid "Rebuild it: manage.py rebuild_index"
+msgstr "Reconstruisez-le : manage.py rebuild_index"
+
+#: apps/setup/status.py:394
+msgid ""
+"Some pages are missing from the search. Rebuild it: manage.py rebuild_index"
+msgstr ""
+"Des pages manquent dans la recherche. Reconstruisez l'index : manage.py "
+"rebuild_index"
+
+#: apps/setup/status.py:406
+msgid "E-mail"
+msgstr "E-mail"
+
+#: apps/setup/status.py:407
+msgid "console (nothing is sent)"
+msgstr "console (rien n'est envoyé)"
+
+#: apps/setup/status.py:413
+msgid "configured"
+msgstr "configuré"
+
+#: apps/setup/status.py:413
+msgid "not configured"
+msgstr "non configuré"
+
+#: apps/setup/status.py:416
+msgid "Valid invitations"
+msgstr "Invitations valides"
+
+#: apps/setup/status.py:421 apps/setup/status.py:438
+msgid "Fixed by the environment"
+msgstr "Fixé par l'environnement"
+
+#: apps/setup/status.py:421
+msgid "nothing"
+msgstr "rien"
+
+#: apps/setup/status.py:430
+msgid "Software"
+msgstr "Logiciel"
+
+#: apps/setup/status.py:432
+msgid "Database"
+msgstr "Base de données"
+
+#: apps/setup/status.py:433
+msgid "Files"
+msgstr "Fichiers"
+
+#: apps/setup/status.py:436
+msgid "Performance"
+msgstr "Performance"
+
+#: apps/setup/status.py:437
+msgid "Sign-in and e-mail"
+msgstr "Connexion et e-mail"
+
+#: apps/setup/templates/admin/instance_preview_panel.html:33
+msgid "Page shown"
+msgstr "Page affichée"
+
+#: apps/setup/templates/admin/instance_preview_panel.html:38
+msgid "Mode"
+msgstr "Mode"
+
+#: apps/setup/templates/admin/instance_preview_panel.html:39
+msgid "Dark"
+msgstr "Sombre"
+
+#: apps/setup/templates/admin/instance_preview_panel.html:40
+msgid "Light"
+msgstr "Clair"
+
+#: apps/setup/templates/admin/instance_preview_panel.html:46
+#: apps/setup/templates/admin/instance_preview_panel.html:47
+msgid "Full screen"
+msgstr "Plein écran"
+
+#: apps/setup/templates/admin/instance_preview_panel.html:53
+#: apps/setup/templates/admin/instance_preview_panel.html:54
+msgid "Close the preview"
+msgstr "Fermer l'aperçu"
+
+#: apps/setup/templates/admin/instance_preview_panel.html:61
+msgid "Preview of the site"
+msgstr "Aperçu du site"
+
+#: apps/setup/templates/admin/instance_status.html:8
+msgid "To look at"
+msgstr "À regarder"
+
+#: apps/setup/templates/admin/instance_status.html:19
+msgid "Nothing to report."
+msgstr "Rien à signaler."
+
+#: apps/setup/templates/admin/instance_status.html:41
+msgid "Check the database integrity"
+msgstr "Vérifier l'intégrité de la base"
+
+#: apps/setup/templates/admin/instance_status.html:46
+msgid "Download a backup"
+msgstr "Télécharger une sauvegarde"
+
+#: apps/setup/templates/setup/preview_page.html:9
+#: apps/setup/templates/setup/preview_page.html:65
+msgid "World"
+msgstr "Monde"
+
+#: apps/setup/templates/setup/preview_page.html:17
+msgid "A sample page"
+msgstr "Une page d'exemple"
+
+#: apps/setup/templates/setup/preview_page.html:21
+msgid "Geography"
+msgstr "Géographie"
+
+#: apps/setup/templates/setup/preview_page.html:22
+msgid "History"
+msgstr "Histoire"
+
+#: apps/setup/templates/setup/preview_page.html:27
+msgid "A paragraph of text, with"
+msgstr "Un paragraphe de texte, avec"
+
+#: apps/setup/templates/setup/preview_page.html:27
+msgid "bold"
+msgstr "du gras"
+
+#: apps/setup/templates/setup/preview_page.html:27
+msgid "italic"
+msgstr "de l'italique"
+
+#: apps/setup/templates/setup/preview_page.html:28
+msgid "a link to another page"
+msgstr "un lien vers une autre page"
+
+#: apps/setup/templates/setup/preview_page.html:28
+msgid "and"
+msgstr "et"
+
+#: apps/setup/templates/setup/preview_page.html:29
+msgid "an external link"
+msgstr "un lien externe"
+
+#: apps/setup/templates/setup/preview_page.html:31
+msgid "A second-level title"
+msgstr "Un titre de deuxième niveau"
+
+#: apps/setup/templates/setup/preview_page.html:33
+msgid "A quotation, as a character would say it."
+msgstr "Une citation, comme la dirait un personnage."
+
+#: apps/setup/templates/setup/preview_page.html:36
+msgid "A list item"
+msgstr "Un élément de liste"
+
+#: apps/setup/templates/setup/preview_page.html:37
+msgid "Another list item"
+msgstr "Un autre élément de liste"
+
+#: apps/setup/templates/setup/preview_page.html:41
+msgid "What only the game master knows."
+msgstr "Ce que seul le MJ sait."
+
+#: apps/setup/templates/setup/preview_page.html:46
+msgid "Types of page"
+msgstr "Types de page"
+
+#: apps/setup/templates/setup/preview_page.html:57
+msgid "A card"
+msgstr "Une carte"
+
+#: apps/setup/templates/setup/preview_page.html:58
+msgid "Primary button"
+msgstr "Bouton principal"
+
+#: apps/setup/templates/setup/preview_page.html:59
+msgid "Light button"
+msgstr "Bouton clair"
+
+#: apps/setup/templates/setup/widgets/font_card.html:20
+#, python-format
+msgid "Delete the font %(name)s"
+msgstr "Supprimer la police %(name)s"
+
+#: apps/setup/templates/setup/widgets/font_card.html:21
+msgid "Delete this font"
+msgstr "Supprimer cette police"
+
+#: apps/setup/templates/setup/widgets/font_picker.html:14
+msgid "Add a font"
+msgstr "Ajouter une police"
+
+#: apps/setup/themes.py:44
+msgid "Classic"
+msgstr "Classique"
+
+#: apps/setup/themes.py:45
+msgid "Neutral, any setting"
+msgstr "Neutre, tout univers"
+
+#: apps/setup/themes.py:50
+msgid "Parchment"
+msgstr "Parchemin"
+
+#: apps/setup/themes.py:51
+msgid "Fantasy, history"
+msgstr "Fantasy, histoire"
+
+#: apps/setup/themes.py:65
+msgid "Forest"
+msgstr "Forêt"
+
+#: apps/setup/themes.py:66
+msgid "Fantasy, nature"
+msgstr "Fantasy, nature"
+
+#: apps/setup/themes.py:79
+msgid "Arcane"
+msgstr "Arcane"
+
+#: apps/setup/themes.py:80
+msgid "Magic, mystery"
+msgstr "Magie, mystère"
+
+#: apps/setup/themes.py:94
+msgid "Neon"
+msgstr "Néon"
+
+#: apps/setup/themes.py:95
+msgid "Cyberpunk, near future"
+msgstr "Cyberpunk, futur proche"
+
+#: apps/setup/themes.py:109
+msgid "Chrome"
+msgstr "Chrome"
+
+#: apps/setup/themes.py:110
+msgid "Science fiction, space"
+msgstr "Science-fiction, espace"
+
+#: apps/setup/themes.py:125
+msgid "Brass"
+msgstr "Laiton"
+
+#: apps/setup/themes.py:126
+msgid "Steampunk, industrial"
+msgstr "Steampunk, industriel"
+
+#: apps/setup/themes.py:140
+msgid "Blood"
+msgstr "Sang"
+
+#: apps/setup/themes.py:141
+msgid "Horror, gothic"
+msgstr "Horreur, gothique"
+
+#: apps/setup/themes.py:155
+msgid "Dust"
+msgstr "Poussière"
+
+#: apps/setup/themes.py:156
+msgid "Western, post-apocalypse"
+msgstr "Western, post-apocalyptique"
+
+#: apps/setup/theming.py:381
+msgid "dark"
+msgstr "sombre"
+
+#: apps/setup/theming.py:381
+msgid "light"
+msgstr "clair"
+
+#: apps/setup/theming.py:385
+#, python-format
+msgid "The secondary colour is hard to see on the %(mode)s background."
+msgstr "La couleur secondaire se voit mal sur le fond %(mode)s."
+
+#: apps/setup/theming.py:393
+#, python-format
+msgid "The accent colour is hard to see on the %(mode)s background."
+msgstr "La couleur d'accent se voit mal sur le fond %(mode)s."
+
+#: apps/timeline/admin.py:52
+msgid "Start Year"
+msgstr "Année de début"
+
+#: apps/timeline/admin.py:54
+msgid "Start Month"
+msgstr "Mois de début"
+
+#: apps/timeline/admin.py:57
+msgid "Start Day"
+msgstr "Jour de début"
+
+#: apps/timeline/admin.py:60
+msgid "End Year"
+msgstr "Année de fin"
+
+#: apps/timeline/admin.py:62
+msgid "End Month"
+msgstr "Mois de fin"
+
+#: apps/timeline/admin.py:66
+msgid "End Day"
+msgstr "Jour de fin"
+
+#: apps/timeline/admin.py:139
+msgid "Please choose a calendar."
+msgstr "Veuillez choisir un calendrier."
+
+#: apps/timeline/admin.py:155
+msgid "The start month does not belong to this calendar."
+msgstr "Le mois de début n'appartient pas à ce calendrier."
+
+#: apps/timeline/admin.py:158
+msgid "The end month does not belong to this calendar."
+msgstr "Le mois de fin n'appartient pas à ce calendrier."
+
+#: apps/timeline/admin.py:162
+msgid "The start date is required."
+msgstr "La date de début est requise."
+
+#: apps/timeline/admin.py:164
+msgid "Start day out of range for this month."
+msgstr "Le jour de début est hors de portée pour ce mois."
+
+#: apps/timeline/admin.py:171
+msgid "For the end date, provide year + month + day or leave all empty."
+msgstr ""
+"Pour la date de fin, fournissez année + mois + jour ou laissez tout vide."
+
+#: apps/timeline/admin.py:175
+msgid "End day out of range for this month."
+msgstr "Le jour de fin est hors de portée pour ce mois."
+
+#: apps/timeline/admin.py:303 apps/timeline/models.py:241
+msgid "Span"
+msgstr "Durée"
+
+#: apps/timeline/models.py:17
+msgid "Ex: ['Sol', 'Lun', ...']"
+msgstr "Ex : ['Sol', 'Lun', ...']"
+
+#: apps/timeline/models.py:18 apps/timeline/templates/calendar_overview.html:58
+msgid "Weekdays"
+msgstr "Jours de la semaine"
+
+#: apps/timeline/models.py:22
+msgid "Allow years < 0 (before the Era)"
+msgstr "Autoriser les années < 0 (avant l'Ère)"
+
+#: apps/timeline/models.py:23
+msgid "Allow negative years"
+msgstr "Autoriser les années négatives"
+
+#: apps/timeline/models.py:28
+msgid "Ex: 'AE' / 'A.E.' / 'Ancient Era'"
+msgstr "Ex : 'EA' / 'E.A.' / 'Ère Ancienne'"
+
+#: apps/timeline/models.py:29
+msgid "Epoch label"
+msgstr "Libellé de l'ère de référence"
+
+#: apps/timeline/models.py:37 quillkeep/settings/unfold.py:176
+msgid "Calendars"
+msgstr "Calendriers"
+
+#: apps/timeline/models.py:79
+msgid "Length (days)"
+msgstr "Durée (jours)"
+
+#: apps/timeline/models.py:82
+msgid "Intercalary month/day (always present)"
+msgstr "Mois/jour intercalaire (toujours présent)"
+
+#: apps/timeline/models.py:83
+msgid "Intercalary"
+msgstr "Intercalaire"
+
+#: apps/timeline/models.py:90
+msgid "Calendar month"
+msgstr "Mois du calendrier"
+
+#: apps/timeline/models.py:91
+msgid "Calendar months"
+msgstr "Mois du calendrier"
+
+#: apps/timeline/models.py:109
+msgid "0 allowed, negative if before the Era if desired"
+msgstr "0 autorisé, négatif si avant l'Ère si désiré"
+
+#: apps/timeline/models.py:110
+msgid "Year"
+msgstr "Année"
+
+#: apps/timeline/models.py:113
+msgid "Month"
+msgstr "Mois"
+
+#: apps/timeline/models.py:115
+msgid "Day"
+msgstr "Jour"
+
+#: apps/timeline/models.py:118
+msgid "Ordinal"
+msgstr "Ordinal"
+
+#: apps/timeline/models.py:125
+msgid ""
+"If checked: the date is considered approximate (display ~), but the ordinal "
+"is still calculated precisely."
+msgstr ""
+"Si coché : la date est considérée comme approximative (affichage ~), mais "
+"l'ordinal est toujours calculé précisément."
+
+#: apps/timeline/models.py:128
+msgid "Vague"
+msgstr "Imprécis"
+
+#: apps/timeline/models.py:135
+msgid "Calendar instant"
+msgstr "Instant du calendrier"
+
+#: apps/timeline/models.py:136
+msgid "Calendar instants"
+msgstr "Instants du calendrier"
+
+#: apps/timeline/models.py:152
+msgid "The month does not belong to the calendar."
+msgstr "Le mois n'appartient pas au calendrier."
+
+#: apps/timeline/models.py:154
+msgid "Day out of range for this month."
+msgstr "Jour hors de portée pour ce mois."
+
+#: apps/timeline/models.py:181 apps/timeline/models.py:325
+msgid "Start"
+msgstr "Début"
+
+#: apps/timeline/models.py:189 apps/timeline/models.py:334
+msgid "End"
+msgstr "Fin"
+
+#: apps/timeline/models.py:193 apps/timeline/models.py:345
+msgid "Start ordinal"
+msgstr "Ordinal de début"
+
+#: apps/timeline/models.py:200 apps/timeline/models.py:353
+msgid "End ordinal"
+msgstr "Ordinal de fin"
+
+#: apps/timeline/models.py:207
+msgid "Calendar span"
+msgstr "Période du calendrier"
+
+#: apps/timeline/models.py:208
+msgid "Calendar spans"
+msgstr "Périodes du calendrier"
+
+#: apps/timeline/models.py:213
+msgid "Start does not belong to the calendar."
+msgstr "Le début n'appartient pas au calendrier."
+
+#: apps/timeline/models.py:215
+msgid "End does not belong to the calendar."
+msgstr "La fin n'appartient pas au calendrier."
+
+#: apps/timeline/models.py:217
+msgid "End < Start."
+msgstr "La fin est antérieure au début."
+
+#: apps/timeline/models.py:247
+msgid "Description (Markdown)"
+msgstr "Description (Markdown)"
+
+#: apps/timeline/models.py:268
+msgid "Calendar entry"
+msgstr "Entrée du calendrier"
+
+#: apps/timeline/models.py:269 quillkeep/settings/unfold.py:183
+msgid "Calendar entries"
+msgstr "Entrées du calendrier"
+
+#: apps/timeline/models.py:284
+msgid "Entry"
+msgstr "Entrée"
+
+#: apps/timeline/models.py:290
+msgid "At least one of title, page, or session must be provided."
+msgstr "Au moins un des éléments titre, page ou session doit être fourni."
+
+#: apps/timeline/models.py:294
+msgid "The linked page must be of type 'Event'."
+msgstr "La page liée doit être de type 'Événement'."
+
+#: apps/timeline/models.py:297
+msgid "The span does not belong to the calendar."
+msgstr "La durée n'appartient pas au calendrier."
+
+#: apps/timeline/models.py:309
+msgid "Abbreviation"
+msgstr "Abréviation"
+
+#: apps/timeline/models.py:324
+msgid "Can be empty for an era with an undefined start."
+msgstr "Peut être vide pour une ère avec un début indéfini."
+
+#: apps/timeline/models.py:333
+msgid "Empty if the era is ongoing."
+msgstr "Vide si l'ère est en cours."
+
+#: apps/timeline/models.py:344
+msgid "Null if undefined start"
+msgstr "Nul si début indéfini"
+
+#: apps/timeline/models.py:352
+msgid "Null if undefined end"
+msgstr "Nul si fin indéfinie"
+
+#: apps/timeline/models.py:360
+msgid "Era"
+msgstr "Ère"
+
+#: apps/timeline/models.py:361
+#: apps/timeline/templates/calendar_overview.html:98
+#: quillkeep/settings/unfold.py:190
+msgid "Eras"
+msgstr "Ères"
+
+#: apps/timeline/models.py:375
+msgid "An era must have at least one bound (start or end)."
+msgstr "Une ère doit avoir au moins une limite (début ou fin)."
+
+#: apps/timeline/models.py:380
+msgid "The start instant does not belong to the calendar."
+msgstr "L'instant de début n'appartient pas au calendrier."
+
+#: apps/timeline/models.py:383
+msgid "The end instant does not belong to the calendar."
+msgstr "L'instant de fin n'appartient pas au calendrier."
+
+#: apps/timeline/models.py:387
+msgid "End of era < start of era."
+msgstr "La fin de l'ère est antérieure au début de l'ère."
+
+#: apps/timeline/models.py:427 apps/timeline/models.py:440
+msgid "Season"
+msgstr "Saison"
+
+#: apps/timeline/models.py:428
+#: apps/timeline/templates/calendar_overview.html:70
+#: quillkeep/settings/unfold.py:197
+msgid "Seasons"
+msgstr "Saisons"
+
+#: apps/timeline/models.py:442
+msgid "Start month"
+msgstr "Mois de début"
+
+#: apps/timeline/models.py:443
+msgid "Start day"
+msgstr "Jour de début"
+
+#: apps/timeline/models.py:444
+msgid "End month"
+msgstr "Mois de fin"
+
+#: apps/timeline/models.py:445
+msgid "End day"
+msgstr "Jour de fin"
+
+#: apps/timeline/models.py:451
+msgid "Season segment"
+msgstr "Segment de saison"
+
+#: apps/timeline/models.py:452
+msgid "Season segments"
+msgstr "Segments de saison"
+
+#: apps/timeline/templates/calendar.html:10
+msgid "No calendar has been defined, please create one."
+msgstr "Aucun calendrier n'a été défini, veuillez en créer un."
+
+#: apps/timeline/templates/calendar.html:17
+msgid "See the calendar overview"
+msgstr "Voir l'aperçu du calendrier"
+
+#: apps/timeline/templates/calendar.html:75
+msgid "No entries."
+msgstr "Aucune entrée."
+
+#: apps/timeline/templates/calendar.html:79
+msgid "Compact timeline"
+msgstr "Chronologie compacte"
+
+#: apps/timeline/templates/calendar.html:115
+msgid "Nothing to display for now."
+msgstr "Rien à afficher pour le moment."
+
+#: apps/timeline/templates/calendar_overview.html:4
+#: apps/timeline/templates/calendar_overview.html:9
+msgid "Overview"
+msgstr "Aperçu"
+
+#: apps/timeline/templates/calendar_overview.html:13
+msgid "Current date"
+msgstr "Date actuelle"
+
+#: apps/timeline/templates/calendar_overview.html:20
+msgid "Determined as the"
+msgstr "Déterminé comme le"
+
+#: apps/timeline/templates/calendar_overview.html:20
+msgid "last recorded date"
+msgstr "dernière date enregistrée"
+
+#: apps/timeline/templates/calendar_overview.html:20
+msgid "among the calendar entries."
+msgstr "parmi les entrées du calendrier."
+
+#: apps/timeline/templates/calendar_overview.html:23
+msgid "No date recorded yet."
+msgstr "Aucune date enregistrée pour le moment."
+
+#: apps/timeline/templates/calendar_overview.html:28
+msgid "Structure"
+msgstr "Structure"
+
+#: apps/timeline/templates/calendar_overview.html:31
+msgid "days per week"
+msgstr "jours par semaine"
+
+#: apps/timeline/templates/calendar_overview.html:33
+msgid "months"
+msgstr "mois"
+
+#: apps/timeline/templates/calendar_overview.html:33
+msgid "days per year"
+msgstr "jours par an"
+
+#: apps/timeline/templates/calendar_overview.html:37
+msgid "Months"
+msgstr "Mois"
+
+#: apps/timeline/templates/calendar_overview.html:46
+msgid "days"
+msgstr "jours"
+
+#: apps/timeline/templates/calendar_overview.html:48
+msgid "intercalary"
+msgstr "intercalaire"
+
+#: apps/timeline/templates/calendar_overview.html:54
+msgid "Intercalary means that a month is added to adjust the calendar."
+msgstr ""
+"Intercalaire signifie qu'un mois est ajouté pour ajuster le calendrier."
+
+#: apps/timeline/templates/calendar_overview.html:93
+msgid "No seasons defined."
+msgstr "Aucune saison définie."
+
+#: apps/timeline/templates/calendar_overview.html:144
+msgid "No eras defined."
+msgstr "Aucune ère définie."
+
+#: apps/timeline/views.py:45
+msgid "No calendar has been defined yet."
+msgstr "Aucun calendrier n'a encore été défini."
+
+#: quillkeep/settings/unfold.py:263
+msgid "Social accounts"
+msgstr "Comptes sociaux"
+
+#: templates/400.html:3 templates/400.html:5
+msgid "Invalid request"
+msgstr "Requête invalide"
+
+#: templates/400.html:6
+msgid "The server could not understand this request."
+msgstr "Le serveur n'a pas compris cette requête."
+
+#: templates/403.html:3 templates/403.html:5
+msgid "Access denied"
+msgstr "Accès refusé"
+
+#: templates/403.html:6
+msgid "You do not have permission to see this page or to do this."
+msgstr ""
+"Vous n'avez pas l'autorisation de voir cette page ou d'effectuer cette "
+"action."
+
+#: templates/403.html:10 templates/account/invitation_invalid.html:8
+#: templates/account/login.html:10 templates/account/login.html:69
+#: templates/account/signup.html:74 templates/account/signup_closed.html:19
+#: templates/base.html:145
+msgid "Login"
+msgstr "Connexion"
+
+#: templates/403.html:11 templates/403_csrf.html:11 templates/500.html:10
+#: templates/account/invitation_invalid.html:9 templates/errors/layout.html:111
+#: templates/socialaccount/authentication_error.html:9
+msgid "Back to home"
+msgstr "Retour à l'accueil"
+
+#: templates/403_csrf.html:3 templates/403_csrf.html:5
+msgid "Form expired"
+msgstr "Formulaire expiré"
+
+#: templates/403_csrf.html:7
+msgid ""
+"For your security, this form could not be sent. Go back, reload the page and "
+"try again. Cookies must be enabled."
+msgstr ""
+"Par sécurité, ce formulaire n'a pas pu être envoyé. Revenez en arrière, "
+"rechargez la page et réessayez. Les cookies doivent être activés."
+
+#: templates/403_csrf.html:10
+msgid "Go back"
+msgstr "Revenir en arrière"
+
+#: templates/404.html:6
+msgid "This page does not exist, or is no longer there."
+msgstr "Cette page n'existe pas, ou n'existe plus."
+
+#: templates/405.html:3 templates/405.html:5
+msgid "Method not allowed"
+msgstr "Méthode non autorisée"
+
+#: templates/405.html:6
+msgid "This address does not accept this kind of request."
+msgstr "Cette adresse n'accepte pas ce type de requête."
+
+#: templates/429.html:3 templates/429.html:5
+msgid "Too many attempts"
+msgstr "Trop de tentatives"
+
+#: templates/429.html:6
+msgid "You have sent too many requests. Wait a few minutes, then try again."
+msgstr ""
+"Vous avez envoyé trop de requêtes. Attendez quelques minutes, puis réessayez."
+
+#: templates/500.html:3
+msgid "Server error"
+msgstr "Erreur du serveur"
+
+#: templates/500.html:5
+msgid "Something went wrong"
+msgstr "Quelque chose s'est mal passé"
+
+#: templates/500.html:6
+msgid "The server met an unexpected error. Try again in a moment."
+msgstr ""
+"Le serveur a rencontré une erreur inattendue. Réessayez dans un instant."
+
+#: templates/500.html:9
+msgid "Try again"
+msgstr "Réessayer"
+
+#: templates/account/invitation_invalid.html:3
+#: templates/account/invitation_invalid.html:5
+msgid "Invitation not valid"
+msgstr "Invitation non valable"
+
+#: templates/account/invitation_invalid.html:6
+msgid ""
+"This invitation link has expired, has already been used, or does not exist. "
+"Ask for a new one."
+msgstr ""
+"Ce lien d'invitation a expiré, a déjà été utilisé ou n'existe pas. Demandez-"
+"en un nouveau."
+
+#: templates/account/login.html:27
+msgid "Login to"
+msgstr "Connexion à"
+
+#: templates/account/login.html:59
+msgid "Forgot your password?"
+msgstr "Mot de passe oublié ?"
+
+#: templates/account/login.html:78
+msgid "Login with Discord"
+msgstr "Se connecter avec Discord"
+
+#: templates/account/login.html:85
+msgid "No account yet?"
+msgstr "Pas encore de compte ?"
+
+#: templates/account/login.html:88 templates/account/signup.html:9
+#: templates/account/signup.html:56
+msgid "Sign up"
+msgstr "S'inscrire"
+
+#: templates/account/signup.html:26
+msgid "Sign up to"
+msgstr "Inscription à"
+
+#: templates/account/signup.html:65
+msgid "Sign up with Discord"
+msgstr "S'inscrire avec Discord"
+
+#: templates/account/signup.html:71
+msgid "Already have an account?"
+msgstr "Vous avez déjà un compte ?"
+
+#: templates/account/signup_closed.html:4
+#: templates/account/signup_closed.html:8
+msgid "Sign up closed"
+msgstr "Inscriptions fermées"
+
+#: templates/account/signup_closed.html:12
+msgid ""
+"Accounts are created from an invitation link. Ask the administrators of this "
+"wiki for one."
+msgstr ""
+"Les comptes se créent depuis un lien d'invitation. Demandez-en un aux "
+"administrateurs de ce wiki."
+
+#: templates/account/signup_closed.html:14
+msgid ""
+"Sorry, creating an account is not possible on this wiki. Ask its "
+"administrators for one."
+msgstr ""
+"Désolé, la création de compte n'est pas possible sur ce wiki. Demandez-en un "
+"aux administrateurs."
+
+#: templates/allauth/layouts/manage.html:8
+msgid "Change password"
+msgstr "Changer le mot de passe"
+
+#: templates/allauth/layouts/manage.html:12
+msgid "Email addresses"
+msgstr "Adresses e-mail"
+
+#: templates/allauth/layouts/manage.html:16
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+#: templates/base.html:9
+msgid "Fantasy, Wiki, Role-playing games, Campaigns, Calendar, RPG, TTRPG"
+msgstr "Fantasy, Wiki, Jeux de rôle, Campagnes, Calendrier, RPG, TTRPG"
+
+#: templates/base.html:57
+#, python-format
+msgid "%(name)s logo"
+msgstr "Logo de %(name)s"
+
+#: templates/base.html:59
+msgid "Home"
+msgstr "Accueil"
+
+#: templates/base.html:93
+msgid " unread notification(s)"
+msgstr " notification(s) non lue(s)"
+
+#: templates/base.html:101
+msgid "Toggle theme"
+msgstr "Changer le thème"
+
+#: templates/base.html:113
+msgid "Change language"
+msgstr "Changer de langue"
+
+#: templates/base.html:139
+msgid "Logout"
+msgstr "Déconnexion"
+
+#: templates/base.html:179
+msgid "Powered by"
+msgstr "Propulsé par"
+
+#: templates/partials/translation_notice.html:8
+#, python-format
+msgid "Not available in %(language)s yet: shown in %(main)s."
+msgstr "Pas encore disponible en %(language)s : affiché en %(main)s."
+
+#: templates/setup/configure.html:3 templates/setup/configure.html:4
+msgid "Set up your wiki"
+msgstr "Configurez votre wiki"
+
+#: templates/setup/configure.html:5
+msgid "Step 2 of 3"
+msgstr "Étape 2 sur 3"
+
+#: templates/setup/configure.html:15
+msgid "Administrator account"
+msgstr "Compte administrateur"
+
+#: templates/setup/configure.html:22
+msgid "Your wiki"
+msgstr "Votre wiki"
+
+#: templates/setup/configure.html:42
+msgid ""
+"You can change all of this later in the administration, under Instance "
+"settings."
+msgstr ""
+"Vous pourrez tout modifier plus tard dans l'administration, sous Réglages de "
+"l'instance."
+
+#: templates/setup/configure.html:46
+msgid "Create my wiki"
+msgstr "Créer mon wiki"
+
+#: templates/setup/discord.html:5
+msgid "Step 3 of 3"
+msgstr "Étape 3 sur 3"
+
+#: templates/setup/discord.html:8
+msgid ""
+"Your wiki is ready. You can also let people sign in with Discord: this is "
+"optional and can be set up later in the administration."
+msgstr ""
+"Votre wiki est prêt. Vous pouvez aussi permettre la connexion avec Discord : "
+"c'est facultatif et réglable plus tard dans l'administration."
+
+#: templates/setup/discord.html:12
+msgid ""
+"The Discord application is partly or fully set by environment variables."
+msgstr ""
+"L'application Discord est définie, en tout ou partie, par des variables "
+"d'environnement."
+
+#: templates/setup/discord.html:14
+msgid ""
+"Create an application in the Discord developer portal and register this "
+"redirect URL:"
+msgstr ""
+"Créez une application dans le portail développeur de Discord et déclarez-y "
+"cette URL de redirection :"
+
+#: templates/setup/discord.html:24
+msgid "Save and finish"
+msgstr "Enregistrer et terminer"
+
+#: templates/setup/discord.html:31
+msgid "Skip this step"
+msgstr "Passer cette étape"
+
+#: templates/setup/layout.html:9
+msgid "Setup"
+msgstr "Installation"
+
+#: templates/setup/welcome.html:3
+msgid "Welcome"
+msgstr "Bienvenue"
+
+#: templates/setup/welcome.html:4
+#, python-format
+msgid "Welcome to %(PROJECT_NAME)s"
+msgstr "Bienvenue dans %(PROJECT_NAME)s"
+
+#: templates/setup/welcome.html:5
+msgid "Step 1 of 3"
+msgstr "Étape 1 sur 3"
+
+#: templates/setup/welcome.html:8
+msgid ""
+"This wiki is not set up yet. To make sure you are the person who runs this "
+"server, enter the setup token."
+msgstr ""
+"Ce wiki n'est pas encore configuré. Pour vérifier que vous administrez ce "
+"serveur, saisissez le jeton d'installation."
+
+#: templates/setup/welcome.html:12
+msgid "The token is the value of the SETUP_TOKEN environment variable."
+msgstr "Le jeton est la valeur de la variable d'environnement SETUP_TOKEN."
+
+#: templates/setup/welcome.html:14
+msgid ""
+"The token is printed in the server logs when the application starts, for "
+"instance with:"
+msgstr ""
+"Le jeton est affiché dans les journaux du serveur au démarrage de "
+"l'application, par exemple avec :"
+
+#: templates/setup/welcome.html:19
+#, python-format
+msgid "It is also stored in the file %(token_path)s."
+msgstr "Il est aussi enregistré dans le fichier %(token_path)s."
+
+#: templates/setup/welcome.html:28
+msgid "Continue"
+msgstr "Continuer"
+
+#: templates/socialaccount/authentication_error.html:3
+#: templates/socialaccount/authentication_error.html:5
+msgid "Third-party login failure"
+msgstr "Échec de la connexion tierce partie"
+
+#: templates/socialaccount/authentication_error.html:6
+msgid ""
+"An error occured during the attempt to log in with your external account."
+msgstr ""
+"Une erreur s'est produite lors de la tentative de connexion avec votre "
+"compte externe."
+
+#: templates/socialaccount/authentication_error.html:8
+msgid "Back to login page"
+msgstr "Retour à la page de connexion"
+
+#: templates/unfold/helpers/history.html:14
+msgid "Recent actions"
+msgstr "Actions récentes"
+
+#: templates/unfold/helpers/history.html:42
+msgid "Unknown content"
+msgstr "Contenu inconnu"

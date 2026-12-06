@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load markdown_extras nav_sidebar static i18n %}
+{% block title %}{{ campaign.title }}{% endblock %}
+{% block breadcrumbs %}
+    {% trans "Campaign" %} - {{ campaign.title }}
+{% endblock %}
+{% block supplementary %}
+    {% include "partials/markdown_supplementary.html" %}
+{% endblock supplementary %}
+{% block content %}
+    <section class="space-y-8">
+        {% include "partials/translation_notice.html" with obj=campaign %}
+        <header class="space-y-2">
+            <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{{ campaign.title }}</h1>
+            {% if campaign.description %}
+                <div class="prose prose-zinc max-w-none"{% if campaign.translation_missing %} lang="{{ instance.default_language }}"{% endif %}>{{ campaign.description|linebreaks }}</div>
+            {% endif %}
+        </header>
+        <section class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">{% trans "Sessions" %}</h2>
+            {% if sessions %}
+                <ul class="card list-clean list-divider overflow-hidden">
+                    {% for s in sessions %}
+                        <li class="p-4 flex items-start justify-between gap-3">
+                            <div>
+                                <a href="{{ s.get_absolute_url }}"
+                                   class="font-medium text-[var(--text)] hover:underline">
+                                    {% if s.number %}
+                                        {% trans "Session" %} {{ s.number }} -
+                                    {% endif %}
+                                    {{ s.title }}
+                                </a>
+                                {% if s.date %}<div class="muted text-sm mt-0.5">{{ s.date|date:"Y-m-d" }}</div>{% endif %}
+                            </div>
+                            <a href="{{ s.get_absolute_url }}"
+                               class="btn btn-outline btn-sm whitespace-nowrap">{% trans "Open" %}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-[var(--neutral-600)]">{% trans "No sessions yet." %}</p>
+            {% endif %}
+        </section>
+    </section>
+{% endblock %}
+{% block sidebar %}
+    {% sidebar_nav current_page=None %}
+{% endblock %}

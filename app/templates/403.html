@@ -1,0 +1,15 @@
+{% extends "errors/layout.html" %}
+{% load i18n %}
+{% block title %}{% trans "Access denied" %}{% endblock %}
+{% block code %}403{% endblock %}
+{% block heading %}{% trans "Access denied" %}{% endblock %}
+{% block message %}{% trans "You do not have permission to see this page or to do this." %}{% endblock %}
+{% block actions %}
+    {% if user and not user.is_authenticated %}
+        <a class="button"
+           href="{% url 'account_login' %}?next={{ request.path|urlencode }}">{% trans "Login" %}</a>
+        <a class="button secondary" href="/">{% trans "Back to home" %}</a>
+    {% else %}
+        {{ block.super }}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,115 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+First release.
+
+### Added
+
+**Content**
+
+- Pages written in Markdown, in a tree (drag and drop in the admin), with tags, relations between
+  pages, mentions (`!page:`) and links with previews, images sent from the editor, and a cover image.
+- **GM notes**: `:::gm` ... `:::` blocks, shown only to game masters (a *Player / Game master* role on
+  accounts, superusers included) in a box of their own. They are removed on the server for everyone
+  else, and kept out of search, link previews and map popups.
+- **Maps** from your own images, with markers (icons, links to pages) and the `!map:` shortcode.
+- **A calendar** with your own months, weekdays, eras and seasons, and dated events.
+- **Campaigns** and sessions that point at the pages they involve.
+- **Visibility** per page, navigation group and campaign, for users and groups; public or private
+  wikis (`PUBLIC_READ=false`).
+- **Full-text search** on SQLite FTS5, inside the database: accents are ignored ("epee" finds
+  "épée"), a word is found by its beginning, matches are highlighted, and there is no separate
+  index to back up (`manage.py rebuild_index` rebuilds it).
+- Notifications of changes, with a count of the unread ones.
+- Interface in French and English; the admin names and the scripts of the editor are translatable.
+- **Multilingual module** (off by default, `ENABLE_MULTILINGUAL`): every text of the wiki can be
+  translated from the administration, addresses start with the language, a notice tells when a
+  translation is missing, and search follows the language. Without it the wiki has the one language
+  of the setup, chosen from the browser, then the server, then English.
+
+**Setting up and running**
+
+- First-start setup in three steps (`/setup/`: token, account and wiki, optional Discord), protected
+  by a token printed in the server logs, and `manage.py bootstrap_instance` to set an instance up from
+  `ADMIN_*` without a browser. `manage.py seed_demo` builds a small demo world with a home page, a
+  map and a few dated events.
+- *Instance settings* in the admin: name, tagline, description, logo, favicon, default language,
+  footer text, public or private wiki, registration mode, Discord application, and the look of the
+  site. Environment variables override them (`.env.example`, including `SITE_URL`, `DATA_DIR`,
+  `EMAIL_URL`).
+- *Instance status* in the admin: version, database, uploads, disk, search index, e-mail, settings
+  forced by the environment, performance (cache, workers, page cache), the last backup and warnings.
+- **Online backup**, without stopping the site: a *Download a backup* button in *Instance status*
+  (the archive is streamed to the browser, nothing is kept on the server; a dedicated permission),
+  `manage.py backup` and an optional daily copy with rotation (`AUTO_BACKUP`, `BACKUP_KEEP`), and
+  `manage.py restore`.
+- Local sign-in (username or e-mail and password), optional Discord sign-in, and three registration
+  modes: closed, open (`REGISTRATION_MODE=open`) or **by invitation** (links made in the admin, valid 7
+  days and usable once). "Forgot your password?" when `EMAIL_URL` points to an SMTP server,
+  `EMAIL_VERIFICATION` (`optional` or `mandatory`), and every page of django-allauth in the look of
+  the site.
+- Campaigns, the calendar and the maps are optional modules, chosen during the setup, in *Instance
+  settings* or with `ENABLE_CAMPAIGNS` / `ENABLE_CALENDAR` / `ENABLE_MAPS`. Turning one off hides it
+  and keeps its data.
+- **Look of the site**: nine themes (classic, parchment, forest, arcane, neon, chrome, brass, blood,
+  dust) in light and dark, with a theme picker and a **live preview** that follows each change
+  without saving or reloading; secondary, header and footer colours; fonts served by the instance
+  itself (nothing is loaded from third parties); background textures or image, corner and card
+  styles, a banner on the home page; a colour and an icon per type of page. Settable from the
+  environment (`SITE_THEME`...).
+- One Docker Compose project per wiki: no fixed container, volume or network names, one `data` volume
+  per instance, an image that runs unprivileged, a gateway (nginx) and a shared cache (Valkey), a
+  `/healthz` endpoint and a container health check. SQLite only, in WAL mode.
+- Error pages (400, 401, 403, 404, 405, expired form, 429, 500) in the look of the sign-in pages, and
+  pages served by the gateway while the application restarts (502/503/504) or an upload is too big
+  (413). The gateway reads `NGINX_RESOLVER` and `NGINX_UPSTREAM`, so it also runs outside Docker's
+  own network.
+- Licensed under the AGPL-3.0-or-later.
+
+### Performance
+
+A wiki of 5 000 pages shows a page in 6 to 9 ms (7 to 12 SQL queries, the same number whatever the
+size of the wiki), and the gateway serves the pages of visitors who are not signed in from its cache
+(about 0.3 ms). Measured on a laptop with `scripts/perf/profile_views.py`; see
+[docs/performance.md](docs/performance.md).
+
+- Who may see which page is computed once for the whole wiki, in 9 queries, and kept in the shared
+  cache (`pages.access`).
+- The navigation sends the roots of each group and the branch that leads to the page being read.
+- Rendered Markdown, the settings of the instance, the navigation and the count of unread
+  notifications are kept in the shared cache; a mention of a page costs no query of its own;
+  notifications are created in one statement.
+- **Valkey** (a cache in memory, shared by the workers) is part of the compose file; `CACHE_URL` points
+  to it. Without it the database is the cache; if it stops answering, the site goes on, slower.
+- Gunicorn runs several workers with threads (`WEB_CONCURRENCY`, `WEB_THREADS`), loads the
+  application once, and the SQLite connections stay open.
+- The gateway keeps the pages of visitors who are not signed in for a few seconds
+  (`PUBLIC_CACHE_SECONDS`), compresses text, and tells browsers to keep the files of the build for a
+  year. The language menu is a link, not a form, so that these pages are the same for everybody.
+- Links to pages carry the language (`/fr/page/`). The map library (150 KB) is only loaded by the
+  pages that have a map.
+- `manage.py seed_perf` (development only) builds a big wiki; `scripts/perf/` has the profile of the
+  views and a k6 load test.
+
+### Security
+
+- The HTML of the Markdown is sanitised (bleach); the popup of a map marker escapes its title and
+  description, and links only `http(s)` addresses.
+- Images sent from the Markdown editor are checked by their content (PNG, JPEG, WebP or GIF, 20 MB at
+  most), not by their name.
+- nginx serves `/media/` and `/static/` with `X-Content-Type-Options: nosniff`, and `/media/` with a
+  restrictive `Content-Security-Policy`.
+- A production instance refuses a `SECRET_KEY` shorter than 32 characters or a placeholder. The
+  sign-in rate limit is shared by all the workers.
+- The product follows the LTS of Django (5.2); `scripts/audit-dependencies.sh` and the *Audit*
+  workflow check the dependencies for known vulnerabilities on every push and every week.
+
+### Known issues
+
+- The history of the admin quick search (Ctrl+K) is kept by the browser: an entry for something that
+  was deleted answers with a 404 page.

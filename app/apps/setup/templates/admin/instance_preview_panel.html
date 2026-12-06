@@ -1,0 +1,62 @@
+{% load i18n %}
+{% comment %}
+    Live preview of the look of the site (Unfold's change_form_before_template of the Instance settings
+    form). A tab on the right edge opens it as a half-width panel, which can go full screen.
+    Driven by frontend/admin/theme-preview.js, which moves both into <body> (they are position: fixed):
+    no field of the form lives in here, nothing it holds is submitted.
+{% endcomment %}
+<button type="button"
+        class="wf-preview-tab"
+        data-preview-open
+        aria-controls="wf-preview"
+        aria-expanded="false">
+    <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+    <span>{% trans "Preview" %}</span>
+</button>
+<section class="wf-preview"
+         id="wf-preview"
+         data-theme-preview
+         data-state="closed"
+         tabindex="-1"
+         aria-label="{% trans "Preview" %}"
+         data-page-url="{% url 'admin:setup_instancesettings_preview_page' %}"
+         data-font-upload-url="{% url 'admin:setup_instancesettings_font_upload' %}"
+         data-font-delete-url="{% url 'admin:setup_instancesettings_font_delete' 0 %}"
+         data-css-url="{% url 'admin:setup_instancesettings_preview_css' %}"
+         data-default-site-name="{{ preview_project_name }}"
+         data-default-logo="{{ preview_default_logo }}"
+         data-has-background="{% if preview_has_background %}1{% endif %}"
+         data-has-banner-image="{% if preview_has_banner_image %}1{% endif %}">
+    <header class="wf-preview__bar">
+        <strong class="wf-preview__title">{% trans "Preview" %}</strong>
+        <label class="wf-preview__field">
+            <span class="sr-only">{% trans "Page shown" %}</span>
+            <select data-preview-target class="wf-preview__select">
+                {% for value, label in preview_targets %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+        </label>
+        <span class="wf-preview__modes" role="group" aria-label="{% trans "Mode" %}">
+            <button type="button" class="wf-btn" data-preview-mode="dark">{% trans "Dark" %}</button>
+            <button type="button" class="wf-btn" data-preview-mode="light">{% trans "Light" %}</button>
+        </span>
+        <span class="wf-preview__status" role="status" aria-live="polite" data-preview-status></span>
+        <button type="button"
+                class="wf-btn wf-btn--icon"
+                data-preview-full
+                aria-label="{% trans "Full screen" %}"
+                title="{% trans "Full screen" %}">
+            <span class="material-symbols-outlined" aria-hidden="true">open_in_full</span>
+        </button>
+        <button type="button"
+                class="wf-btn wf-btn--icon"
+                data-preview-close
+                aria-label="{% trans "Close the preview" %}"
+                title="{% trans "Close the preview" %}">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+    </header>
+    <ul class="wf-preview__issues" data-preview-issues hidden></ul>
+    <iframe class="wf-preview__frame"
+            data-preview-frame
+            title="{% trans "Preview of the site" %}"></iframe>
+</section>

@@ -1,0 +1,2 @@
+/* Entry point of the login page stylesheet, loaded by a render-blocking <link> (see app.css). */
+@import "../styles/auth.css";

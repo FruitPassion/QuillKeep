@@ -1,0 +1,14 @@
+/*
+ * Entry point of the admin stylesheet (django-unfold), loaded by a blocking <link> in
+ * templates/admin/base_site.html, after Unfold's own styles.
+ */
+@import "easymde/dist/easymde.min.css";
+@import "leaflet/dist/leaflet.css";
+@import "@fortawesome/fontawesome-free/css/all.css";
+@import "rpg-awesome/css/rpg-awesome.min.css";
+@import "../../static/css/pages/wikilinks.css";
+@import "../admin/admin.css";
+@import "../admin/markdown.css";
+@import "../admin/map.css";
+@import "../styles/theme-picker.css";
+@import "../styles/fonts.css";

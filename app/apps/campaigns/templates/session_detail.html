@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load markdown_extras nav_sidebar page_types static i18n %}
+{% block title %}
+    {% if session.number %}
+        {% trans "Session" %} {{ session.number }} -
+    {% endif %}
+    {{ session.title }}
+{% endblock %}
+{% block breadcrumbs %}
+    <a href="{{ campaign.get_absolute_url }}">{% trans "Campaign" %}</a> -
+    {% if session.number %}
+        {% trans "Session" %} {{ session.number }} -
+    {% endif %}
+    {{ session.title }}
+{% endblock %}
+{% block supplementary %}
+    {% include "partials/markdown_supplementary.html" %}
+{% endblock supplementary %}
+{% block content %}
+    <section class="space-y-6">
+        {% include "partials/translation_notice.html" with obj=session %}
+        <header class="space-y-1">
+            <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">
+                {% if session.number %}
+                    {% trans "Session" %} {{ session.number }} -
+                {% endif %}
+                {{ session.title }}
+            </h1>
+            {% if session.date %}<div class="muted">{{ session.date|date:"Y-m-d" }}</div>{% endif %}
+        </header>
+        {% if session.content_md %}
+            <article class="prose prose-zinc max-w-none page-content"{% if session.translation_missing %} lang="{{ instance.default_language }}"{% endif %}>{{ session.content_md|markdownify:request|safe }}</article>
+        {% endif %}
+        {% if entities %}
+            <section class="space-y-3">
+                <h2 class="text-2xl font-semibold tracking-tight">{% trans "Involved entities" %}</h2>
+                <ul class="card list-clean list-divider overflow-hidden">
+                    {% for p in entities %}
+                        <li class="p-4 flex items-center justify-between gap-3">
+                            <a href="{{ p.get_absolute_url }}"
+                               class="font-medium text-[var(--text)] hover:underline">{{ p.title }}</a>
+                            <span class="type-badge {% type_class p.type %}">{{ p.get_type_display }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+        {% if session_entries %}
+            <section class="cal-links section space-y-4 mt-10 pt-6 border-t border-[var(--neutral-200)]">
+                <h2 class="text-2xl font-semibold tracking-tight">{% trans "In the calendar" %}</h2>
+                <ul class="cal-link-list card list-clean list-divider overflow-hidden">
+                    {% for e in session_entries %}
+                        {% with s=e.span.start eend=e.span.end %}
+                            <li class="p-4">
+                                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="cal-pill">{{ e.calendar.name }}</span>
+                                        <span class="cal-date">
+                                            {{ s.day }} {{ s.month.name }} {{ s.year }}
+                                            {% if e.calendar.epoch_label %}{{ e.calendar.epoch_label }}{% endif %}
+                                            {% if e.era_label %}
+                                                · <span class="era-badge"
+       {% if e.era.color %}style="border-color:{{ e.era.color }};color:{{ e.era.color }}"{% endif %}>{{ e.era_label }}</span>
+                                            {% endif %}
+                                            {% if e.season %}
+                                                · <span class="season-badge"
+       {% if e.season.color %}style="background:{{ e.season.color }}22;border-color:{{ e.season.color }}"{% endif %}>
+                                                {% if e.season.icon %}<i class="{{ e.season.icon }}"></i>{% endif %}
+                                                {{ e.season.name }}
+                                            </span>
+                                        {% endif %}
+                                        {% if e.span.end != e.span.start %}- {{ e.span.end.day }} {{ e.span.end.month.name }} {{ e.span.end.year }}{% endif %}
+                                    </span>
+                                </div>
+                                <a class="cal-see btn btn-outline btn-sm whitespace-nowrap"
+                                   href="{% url 'calendar' %}">{% trans "see the calendar" %}</a>
+                            </div>
+                        </li>
+                    {% endwith %}
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+    <p>
+        <a href="{{ campaign.get_absolute_url }}"
+           class="inline-flex items-center gap-2 text-[var(--neutral-700)] hover:underline">
+            <i class="fa-solid fa-arrow-left-long"></i>
+            {% trans "Back to campaign" %}
+        </a>
+    </p>
+</section>
+{% endblock %}
+{% block sidebar %}
+    {% sidebar_nav current_page=None %}
+{% endblock %}

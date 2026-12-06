@@ -1,0 +1,88 @@
+{% extends "admin/base_site.html" %}
+{% load i18n mptt_tags %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+    <div class="wf-tree"
+         data-page-tree
+         data-move-url="{{ move_url }}"
+         data-csrf="{{ csrf_token }}">
+        <div class="wf-tree__toolbar">
+            <input type="search"
+                   class="wf-input"
+                   data-tree-filter
+                   placeholder="{% trans "Filter pages…" %}"
+                   aria-label="{% trans "Filter pages" %}">
+            <button type="button" class="wf-btn" data-tree-expand>{% trans "Expand all" %}</button>
+            <button type="button" class="wf-btn" data-tree-collapse>{% trans "Collapse all" %}</button>
+            <a class="wf-btn" href="{{ list_url }}">{% trans "List view" %}</a>
+            <a class="wf-btn wf-btn--primary" href="{{ add_url }}">{% trans "Add a page" %}</a>
+            <span class="wf-tree__status"
+                  data-tree-status
+                  role="status"
+                  aria-live="polite"></span>
+        </div>
+        <div class="wf-tree__head" aria-hidden="true">
+            <span class="wf-tree__col wf-tree__col--status">{% trans "Published" %}</span>
+            <span class="wf-tree__col wf-tree__col--group">{% trans "Navigation group" %}</span>
+            <span class="wf-tree__col wf-tree__col--vis">{% trans "Visibility" %}</span>
+            <span class="wf-tree__col wf-tree__col--type">{% trans "Type" %}</span>
+            <span class="wf-tree__col wf-tree__col--actions"></span>
+        </div>
+        <ul class="wf-tree__list" data-parent="">
+            {% recursetree pages %}
+            <li class="wf-tree__node"
+                data-id="{{ node.pk }}"
+                data-title="{{ node.title }}">
+                <div class="wf-tree__row">
+                    <span class="wf-tree__handle material-symbols-outlined"
+                          title="{% trans "Drag to move" %}">drag_indicator</span>
+                    <button type="button"
+                            class="wf-tree__toggle"
+                            aria-expanded="true"
+                            aria-label="{% trans "Expand / collapse" %}">
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                    {% if node.icon %}<i class="{{ node.icon }}" aria-hidden="true"></i>{% endif %}
+                    <a class="wf-tree__title"
+                       href="{% url 'admin:pages_page_change' node.pk %}">{{ node.title }}</a>
+                    <span class="wf-tree__path">{{ node.public_path }}</span>
+                    {% if not node.show_in_nav %}
+                        <span class="wf-tree__badge">{% trans "Not in menu" %}</span>
+                    {% endif %}
+                    <div class="wf-tree__meta">
+                        <span class="wf-tree__col wf-tree__col--status">
+                            {% if node.is_published %}
+                                <span class="material-symbols-outlined wf-tree__ok"
+                                      title="{% trans "Published" %}">check_circle</span>
+                            {% else %}
+                                <span class="wf-tree__badge wf-tree__badge--off">{% trans "Draft" %}</span>
+                            {% endif %}
+                        </span>
+                        <span class="wf-tree__col wf-tree__col--group">
+                            {% if node.nav_group %}
+                                <span class="wf-tree__swatch" style="background:{{ node.nav_group.color }}"></span>
+                                {{ node.nav_group.name }}
+                            {% endif %}
+                        </span>
+                        <span class="wf-tree__col wf-tree__col--vis">{{ node.get_visibility_display }}</span>
+                        <span class="wf-tree__col wf-tree__col--type">
+                            {% with type_label=node.get_type_display %}{% if type_label %}<span class="wf-tree__badge">{{ type_label }}</span>{% endif %}{% endwith %}
+                        </span>
+                        <span class="wf-tree__col wf-tree__col--actions wf-tree__actions">
+                            <a href="{% url 'admin:pages_page_add' %}?parent={{ node.pk }}"
+                               title="{% trans "Add a child page" %}"><span class="material-symbols-outlined">add</span></a>
+                            <a href="{{ node.public_path }}"
+                               target="_blank"
+                               rel="noopener"
+                               title="{% trans "View on site" %}"><span class="material-symbols-outlined">open_in_new</span></a>
+                        </span>
+                    </div>
+                </div>
+                <ul class="wf-tree__list" data-parent="{{ node.pk }}">
+                    {{ children }}
+                </ul>
+            </li>
+{% endrecursetree %}
+</ul>
+</div>
+{% endblock %}

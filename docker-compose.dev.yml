@@ -1,0 +1,60 @@
+# Development: Django runserver and the Vite dev server (HMR), behind an HTTPS nginx on
+# https://localhost (self-signed certificate). The sources are bind-mounted.
+#
+#   docker compose -f docker-compose.dev.yml up --build
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: ./app/Dockerfile
+    # The image runs unprivileged by default; the bind-mounted sources and data are the
+    # developer's, so run as root here to be able to write in them.
+    user: root
+    environment:
+      - DJANGO_SETTINGS_MODULE=quillkeep.settings.dev
+      # Without a value, the data directory is app/data (bind-mounted with the sources).
+      - DATA_DIR=/usr/src/app/data
+    env_file:
+      - path: .env
+        required: false
+    expose:
+      - "8000"
+    volumes:
+      - ./app:/usr/src/app
+    restart: unless-stopped
+  vite:
+    image: node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+    working_dir: /usr/src/app
+    command: sh -c "npm ci && npm run dev"
+    environment:
+      # Listen on all interfaces so the browser can reach the dev server (HMR) on :3036
+      - VITE_RUBY_HOST=0.0.0.0
+    ports:
+      - 3036:3036
+    volumes:
+      - ./app:/usr/src/app
+      # Keep the container's own (musl) node_modules, separate from the host's
+      - vite-node-modules:/usr/src/app/node_modules
+    restart: unless-stopped
+  gateway:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile.dev
+    volumes:
+      - certs:/app/certs
+      - private:/app/private
+      - ./app/static:/usr/src/app/static
+      - ./app/staticfiles:/usr/src/app/staticfiles
+      - ./app/data:/usr/src/app/data:ro
+      - ./nginx/nginx.dev.conf:/etc/nginx/conf.d/default.conf
+    ports:
+      - 443:443
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  certs:
+  private:
+  vite-node-modules:

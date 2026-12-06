@@ -1,0 +1,36 @@
+{% load dict_utils %}
+<div class="wf-themes" role="radiogroup">
+    {% for group, options, index in widget.optgroups %}
+        {% for option in options %}
+            {% with theme=widget.themes|get_item:option.value %}
+                <label class="wf-theme" data-accent="{{ theme.accent }}">
+                    <input type="radio"
+                           name="{{ option.name }}"
+                           value="{{ option.value }}"
+                           {% if option.selected %}checked{% endif %}
+                           {% if widget.attrs.disabled %}disabled{% endif %}>
+                    <span class="wf-theme__minis">
+                        <span class="wf-mini"
+                              style="--m-page:{{ theme.dark.page }};--m-card:{{ theme.dark.card }};--m-text:{{ theme.dark.text }};--m-header:{{ theme.dark.header }};--m-header-text:{{ theme.dark.header_text }};--m-accent:{{ theme.dark.accent }};--m-button-text:{{ theme.dark.button_text }};--m-second:{{ theme.dark.secondary }}">
+                            <span class="wf-mini__bar"><i></i><i></i></span>
+                            <span class="wf-mini__body">
+                                <span class="wf-mini__card"><b></b><s></s></span>
+                                <span class="wf-mini__button"></span>
+                            </span>
+                        </span>
+                        <span class="wf-mini"
+                              style="--m-page:{{ theme.light.page }};--m-card:{{ theme.light.card }};--m-text:{{ theme.light.text }};--m-header:{{ theme.light.header }};--m-header-text:{{ theme.light.header_text }};--m-accent:{{ theme.light.accent }};--m-button-text:{{ theme.light.button_text }};--m-second:{{ theme.light.secondary }}">
+                            <span class="wf-mini__bar"><i></i><i></i></span>
+                            <span class="wf-mini__body">
+                                <span class="wf-mini__card"><b></b><s></s></span>
+                                <span class="wf-mini__button"></span>
+                            </span>
+                        </span>
+                    </span>
+                    <span class="wf-theme__name">{{ option.label }}</span>
+                    <span class="wf-theme__genres">{{ theme.genres }}</span>
+                </label>
+            {% endwith %}
+        {% endfor %}
+    {% endfor %}
+</div>

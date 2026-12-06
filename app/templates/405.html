@@ -1,0 +1,6 @@
+{% extends "errors/layout.html" %}
+{% load i18n %}
+{% block title %}{% trans "Method not allowed" %}{% endblock %}
+{% block code %}405{% endblock %}
+{% block heading %}{% trans "Method not allowed" %}{% endblock %}
+{% block message %}{% trans "This address does not accept this kind of request." %}{% endblock %}

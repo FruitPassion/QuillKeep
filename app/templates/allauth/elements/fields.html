@@ -1,0 +1,27 @@
+{% load form_styles %}
+{% with form=attrs.form %}
+    {% if form.non_field_errors %}
+        <ul class="space-y-1">
+            {% for error in form.non_field_errors %}<li class="text-sm text-red-600 dark:text-red-400">{{ error }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+    {% for field in form %}
+        {% if field.is_hidden %}
+            {{ field }}
+        {% else %}
+            <div class="space-y-1.5">
+                {% if field.widget_type == "checkbox" %}
+                    <label class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                        {{ field }} {{ field.label }}
+                    </label>
+                {% else %}
+                    <label for="{{ field.id_for_label }}"
+                           class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ field.label }}</label>
+                    {{ field|styled }}
+                {% endif %}
+                {% if field.help_text %}<div class="field-help text-xs text-zinc-500 dark:text-zinc-400">{{ field.help_text|safe }}</div>{% endif %}
+                {% for error in field.errors %}<p class="text-xs text-red-600 dark:text-red-400">{{ error }}</p>{% endfor %}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endwith %}

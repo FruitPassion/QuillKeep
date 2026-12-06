@@ -1,0 +1,11 @@
+/* Leaflet editor of the Map admin (#map-editor, see map_preview in maps/admin.py). */
+#map-editor {
+    width: 100%;
+    height: 500px;
+    border: 1px solid var(--color-base-300);
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+html.dark #map-editor {
+    border-color: var(--color-base-600);
+}

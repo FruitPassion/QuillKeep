@@ -1,0 +1,6 @@
+{% extends "errors/layout.html" %}
+{% load i18n %}
+{% block title %}{% trans "Invalid request" %}{% endblock %}
+{% block code %}400{% endblock %}
+{% block heading %}{% trans "Invalid request" %}{% endblock %}
+{% block message %}{% trans "The server could not understand this request." %}{% endblock %}

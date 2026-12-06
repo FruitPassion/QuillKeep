@@ -1,0 +1,17 @@
+/* Fonts of the instance (setup/fonts.py). Served from the instance itself; the browser only
+   downloads the ones a page uses. Variable fonts carry every weight in one file. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/lora/wght.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
+@import "@fontsource-variable/cormorant-garamond/wght.css";
+@import "@fontsource-variable/playfair-display/wght.css";
+@import "@fontsource-variable/cinzel/wght.css";
+@import "@fontsource-variable/oswald/wght.css";
+@import "@fontsource-variable/orbitron/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "@fontsource/rajdhani/latin-400.css";
+@import "@fontsource/rajdhani/latin-600.css";
+@import "@fontsource/rajdhani/latin-700.css";
+@import "@fontsource/rajdhani/latin-ext-400.css";
+@import "@fontsource/special-elite/latin-400.css";
+@import "@fontsource/special-elite/latin-ext-400.css";

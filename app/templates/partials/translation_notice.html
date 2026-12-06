@@ -1,0 +1,10 @@
+{% load i18n %}
+{% if obj.translation_missing %}
+    {% get_current_language as language_code %}
+    {% get_language_info for language_code as current %}
+    {% get_language_info for instance.default_language as main %}
+    <p class="translation-notice mb-4 p-3 rounded-md border border-[var(--neutral-200)] text-sm text-[var(--neutral-700)]"
+       role="note">
+        {% blocktrans with language=current.name_translated main=main.name_translated %}Not available in {{ language }} yet: shown in {{ main }}.{% endblocktrans %}
+    </p>
+{% endif %}

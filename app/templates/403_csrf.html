@@ -1,0 +1,12 @@
+{% extends "errors/layout.html" %}
+{% load i18n %}
+{% block title %}{% trans "Form expired" %}{% endblock %}
+{% block code %}403{% endblock %}
+{% block heading %}{% trans "Form expired" %}{% endblock %}
+{% block message %}
+    {% trans "For your security, this form could not be sent. Go back, reload the page and try again. Cookies must be enabled." %}
+{% endblock %}
+{% block actions %}
+    <button type="button" class="button" onclick="history.back()">{% trans "Go back" %}</button>
+    <a class="button secondary" href="/">{% trans "Back to home" %}</a>
+{% endblock %}

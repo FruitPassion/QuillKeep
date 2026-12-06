@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load nav_sidebar i18n %}
+{% block title %}
+    {% trans "Search" %}
+{% endblock %}
+{% block breadcrumbs %}
+    {% trans "Search" %}
+{% endblock %}
+{% block content %}
+    <section class="section space-y-5">
+        <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Search" %}</h1>
+        <form method="get"
+              action="{% url 'search' %}"
+              role="search"
+              class="flex items-center gap-2">
+            <input type="text"
+                   name="q"
+                   value="{{ q }}"
+                   placeholder="{% trans "Search…" %}"
+                   class="w-full md:w-[520px] rounded-md border border-[var(--neutral-300)] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <button class="btn btn-primary">
+                <i class="fa-solid fa-magnifying-glass"></i> {% trans "Search" %}
+            </button>
+        </form>
+        {% if results %}
+            <ul class="card list-clean list-divider overflow-hidden search-results">
+                {% for r in results %}
+                    <li class="p-4">
+                        <a href="{{ r.page.get_absolute_url }}"
+                           class="font-medium text-[var(--text)] hover:underline text-lg">{{ r.page.title }}</a>
+                        {% if r.snippet %}<div class="mt-1 text-sm text-[var(--neutral-600)]">{{ r.snippet }}</div>{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% elif q %}
+            <p class="text-[var(--neutral-600)]">{% trans "No results." %}</p>
+        {% endif %}
+    </section>
+{% endblock %}

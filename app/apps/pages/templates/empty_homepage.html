@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load markdown_extras nav_sidebar i18n %}
+{% block title %}
+    {% trans "Pages" %}
+{% endblock %}
+{% block content %}
+    <section class="space-y-8">
+        <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Pages" %}</h1>
+        <p class="text-[var(--neutral-600)]">{% trans "No pages have been created yet, please create one." %}</p>
+    </section>
+{% endblock %}

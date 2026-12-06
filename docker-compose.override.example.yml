@@ -1,0 +1,23 @@
+# Behind an existing reverse proxy (Traefik here): copy to docker-compose.override.yml,
+# which Compose merges automatically. Set SITE_URL to the public https:// address.
+#
+# The `ports:` of the gateway are reset so that nothing is published on the host.
+
+services:
+  gateway:
+    ports: !reset []
+    networks:
+      - default
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${PROXY_NETWORK:-proxy-network}
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME:-wiki}.rule=Host(`${SITE_HOST:?set SITE_HOST}`)
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME:-wiki}.entrypoints=websecure
+      - traefik.http.routers.${COMPOSE_PROJECT_NAME:-wiki}.tls=true
+      - traefik.http.services.${COMPOSE_PROJECT_NAME:-wiki}.loadbalancer.server.port=80
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy-network}

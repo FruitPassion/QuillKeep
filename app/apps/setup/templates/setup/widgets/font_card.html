@@ -1,0 +1,27 @@
+{% load i18n %}
+{% comment %}
+    One card of a font picker (setup.widgets.FontPicker). Also rendered by the upload view
+    (setup.font_views), which sends it to the page: keep both in this one file.
+{% endcomment %}
+<label class="wf-font{% if font.custom %} wf-font--custom{% endif %}"{% if font.custom %} data-font-key="{{ value }}"{% endif %}>
+    <input type="radio"
+           name="{{ name }}"
+           value="{{ value }}"
+           {% if selected %}checked{% endif %}
+           {% if disabled %}disabled{% endif %}>
+    {% if font %}
+        <span class="wf-font__sample" style="font-family: {{ font.stack }}">Aa</span>
+        <span class="wf-font__name">{{ label }}</span>
+        <span class="wf-font__kind">{{ font.kind }}</span>
+        {% if font.custom and not disabled %}
+            <button type="button"
+                    class="wf-font__delete"
+                    data-font-delete="{{ font.pk }}"
+                    aria-label="{% blocktrans with name=label %}Delete the font {{ name }}{% endblocktrans %}"
+                    title="{% trans "Delete this font" %}">&times;</button>
+        {% endif %}
+    {% else %}
+        <span class="wf-font__sample">&#8635;</span>
+        <span class="wf-font__name">{{ label }}</span>
+    {% endif %}
+</label>

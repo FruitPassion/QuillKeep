@@ -1,0 +1,42 @@
+{% load allauth %}
+{{ attrs.errors }}
+<div class="space-y-1.5">
+    {% if attrs.type == "checkbox" or attrs.type == "radio" %}
+        <label class="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
+            <input {% if attrs.disabled %}disabled{% endif %}
+                   {% if attrs.checked %}checked{% endif %}
+                   {% if attrs.name %}name="{{ attrs.name }}"{% endif %}
+                   {% if attrs.id %}id="{{ attrs.id }}"{% endif %}
+                   {% if attrs.value is not None %}value="{{ attrs.value }}"{% endif %}
+                   type="{{ attrs.type }}">
+            <span>{% slot label %}{% endslot %}</span>
+        </label>
+    {% else %}
+        <label for="{{ attrs.id }}"
+               class="block text-sm font-medium text-zinc-700 dark:text-zinc-300">{% slot label %}{% endslot %}</label>
+        {% if attrs.type == "textarea" %}
+            <textarea class="field-control h-auto py-2"
+                      {% if attrs.required %}required{% endif %}
+                      {% if attrs.rows %}rows="{{ attrs.rows }}"{% endif %}
+                      {% if attrs.name %}name="{{ attrs.name }}"{% endif %}
+                      {% if attrs.id %}id="{{ attrs.id }}"{% endif %}>{% slot value %}{% endslot %}</textarea>
+        {% else %}
+            <input class="field-control"
+                   {% if attrs.required %}required{% endif %}
+                   {% if attrs.disabled %}disabled{% endif %}
+                   {% if attrs.readonly %}readonly{% endif %}
+                   {% if attrs.name %}name="{{ attrs.name }}"{% endif %}
+                   {% if attrs.id %}id="{{ attrs.id }}"{% endif %}
+                   {% if attrs.placeholder %}placeholder="{{ attrs.placeholder }}"{% endif %}
+                   {% if attrs.autocomplete %}autocomplete="{{ attrs.autocomplete }}"{% endif %}
+                   {% if attrs.value is not None %}value="{{ attrs.value }}"{% endif %}
+                   type="{{ attrs.type }}">
+        {% endif %}
+    {% endif %}
+    {% if slots.help_text %}
+        <div class="field-help text-xs text-zinc-500 dark:text-zinc-400">
+            {% slot help_text %}
+            {% endslot %}
+        </div>
+    {% endif %}
+</div>

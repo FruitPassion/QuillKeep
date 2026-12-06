@@ -1,0 +1,97 @@
+# Template: the nginx image fills the ${NGINX_*} variables in when it starts (see Dockerfile).
+#
+# Look the application up again regularly: a recreated container may get another address, and an
+# address resolved once at start would then answer 502 until nginx restarts. NGINX_RESOLVER is the
+# DNS server of the container network (Docker's own by default).
+resolver ${NGINX_RESOLVER} valid=10s ipv6=off;
+
+# Behind a TLS-terminating reverse proxy, keep the scheme it announces; otherwise use our own.
+map $http_x_forwarded_proto $forwarded_proto {
+    default $scheme;
+    https   https;
+    http    http;
+}
+
+server {
+    listen 80;
+    client_max_body_size 20M;
+
+    # Errors produced by nginx itself (application stopped or restarting, upload too big).
+    # The error responses of the application go through untouched.
+    error_page 413 /_errors/413.html;
+    error_page 502 503 504 /_errors/unavailable.html;
+
+    location /_errors/ {
+        internal;
+        client_max_body_size 0;  # the rejected upload must not be rejected again here
+        alias /usr/share/nginx/errors/;
+    }
+
+    location / {
+        set $application http://${NGINX_UPSTREAM};  # a variable, so that the resolver is used
+        proxy_pass $application;
+
+        # A page the application marks as the same for everybody (header X-Accel-Expires, only
+        # sent to visitors who are not signed in) is kept a few seconds: ten thousand readers of
+        # one page cost the application one request per period. Whoever has a session cookie is
+        # neither served from nor added to the cache.
+        proxy_cache pages;
+        proxy_cache_key "$forwarded_proto$host$request_uri";
+        proxy_cache_bypass $cookie_sessionid;
+        proxy_no_cache $cookie_sessionid;
+        # One request refreshes a page that expires while the others get the old copy; a page that
+        # is not in the cache yet is asked once, not once per reader.
+        proxy_cache_lock on;
+        proxy_cache_lock_timeout 5s;
+        proxy_cache_background_update on;
+        # While the application restarts, the pages that were kept are still served.
+        proxy_cache_use_stale updating error timeout http_502 http_503 http_504;
+        # The answer varies with the cookie for the application's own bookkeeping, not for the
+        # page: those who have a session cookie never come here.
+        proxy_ignore_headers Vary;
+        add_header X-Cache $upstream_cache_status always;
+
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        # $http_host keeps the port (http://localhost:8080): Django builds its links from it.
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-Proto $forwarded_proto;
+        proxy_redirect off;
+        # Show the error page quickly when the application container is down.
+        proxy_connect_timeout 5s;
+        # The application gives up on a request after 30 s: do not wait longer than it does.
+        proxy_read_timeout 30s;
+        proxy_send_timeout 30s;
+    }
+
+    # What the front-end build produces has the hash of its content in its name: it never changes,
+    # so a browser keeps it for good and does not even ask again.
+    location /static/assets/ {
+        alias /usr/src/app/staticfiles/assets/;
+        gzip_static on;
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    # The other static files keep their name: an hour, then the browser asks if it changed (304).
+    location /static/ {
+        alias /usr/src/app/staticfiles/;
+        gzip_static on;
+        expires 1h;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    # Uploads live in the instance data volume (mounted read-only here). What is sent there is
+    # checked, but it is served from the origin of the site: should a file ever be opened as a
+    # page, the browser must neither guess another type nor run anything in it.
+    location /media/ {
+        alias /data/media/;
+        # A day, then the browser asks if it changed. The names of what is uploaded are not
+        # changed when a file is replaced, so not longer.
+        expires 1d;
+        add_header Cache-Control "public, max-age=86400";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox" always;
+    }
+}

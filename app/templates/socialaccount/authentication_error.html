@@ -1,0 +1,10 @@
+{% extends "errors/layout.html" %}
+{% load i18n %}
+{% block title %}{% trans "Third-party login failure" %}{% endblock %}
+{% block code %}401{% endblock %}
+{% block heading %}{% trans "Third-party login failure" %}{% endblock %}
+{% block message %}{% trans "An error occured during the attempt to log in with your external account." %}{% endblock %}
+{% block actions %}
+    <a class="button" href="{% url 'account_login' %}">{% trans "Back to login page" %}</a>
+    <a class="button secondary" href="/">{% trans "Back to home" %}</a>
+{% endblock %}

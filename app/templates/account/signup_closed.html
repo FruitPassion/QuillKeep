@@ -1,0 +1,21 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n allauth %}
+{% block head_title %}
+    {% trans "Sign up closed" %}
+{% endblock head_title %}
+{% block content %}
+    {% element h1 %}
+        {% trans "Sign up closed" %}
+    {% endelement %}
+    {% element p %}
+        {% if instance.registration_mode == "invite" %}
+            {% trans "Accounts are created from an invitation link. Ask the administrators of this wiki for one." %}
+        {% else %}
+            {% trans "Sorry, creating an account is not possible on this wiki. Ask its administrators for one." %}
+        {% endif %}
+    {% endelement %}
+    {% url 'account_login' as login_url %}
+    {% element button href=login_url tags="outline" %}
+        {% trans "Login" %}
+    {% endelement %}
+{% endblock content %}

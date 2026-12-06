@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SETTINGS_MODULE: quillkeep.settings.dev
+      DATA_DIR: ${{ runner.temp }}/data
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install gettext (compiles the translations)
+        run: |
+          SUDO=""; command -v sudo >/dev/null && SUDO="sudo"
+          $SUDO apt-get update && $SUDO apt-get install -y --no-install-recommends gettext
+
+      - name: Install dependencies
+        run: |
+          pip install poetry
+          poetry install --no-interaction --no-root
+
+      - name: Lint
+        run: |
+          poetry run ruff check .
+          poetry run ruff format --check .
+
+      - name: Migrations are up to date
+        run: poetry run python app/manage.py makemigrations --check --dry-run
+
+      - name: Translations compile
+        run: poetry run python app/manage.py compilemessages
+
+      - name: Tests
+        # A deprecation warning is an error here: what Django (or a library) announces for its next
+        # versions must be dealt with before it breaks the upgrade to the next LTS.
+        working-directory: app
+        run: poetry run python -W error::DeprecationWarning -W error::PendingDeprecationWarning manage.py test -t apps apps
+
+      - name: Deployment checks (HTTPS instance)
+        # This job does not build the front-end (the `frontend` and `image` jobs do): an empty Vite
+        # manifest stands in for it, so that django-vite does not warn about a missing file.
+        env:
+          DJANGO_SETTINGS_MODULE: quillkeep.settings.prod
+          SITE_URL: https://ci.example.org
+          SECRET_KEY: ci-only-secret-key-that-is-long-enough-to-pass-the-check-0123456789
+        run: |
+          mkdir -p app/public/static/.vite
+          echo '{}' > app/public/static/.vite/manifest.json
+          poetry run python app/manage.py check --deploy --fail-level WARNING
+
+  django-next:
+    # The tests on the next Django (6.x; the LTS 6.2 is due in April 2027), while the project is
+    # locked on the 5.2 LTS. It informs and never blocks: it becomes a required check when the
+    # project moves to the 6.2 LTS (see MAINTAINING.md).
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      DJANGO_SETTINGS_MODULE: quillkeep.settings.dev
+      DATA_DIR: ${{ runner.temp }}/data
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install gettext (compiles the translations)
+        run: |
+          SUDO=""; command -v sudo >/dev/null && SUDO="sudo"
+          $SUDO apt-get update && $SUDO apt-get install -y --no-install-recommends gettext
+
+      - name: Install dependencies, then the next Django over the locked one
+        run: |
+          pip install poetry
+          poetry install --no-interaction --no-root
+          poetry run python -m pip install --quiet "django>=6,<7"
+          poetry run python -c "import django; print('Django', django.get_version())"
+
+      - run: poetry run python app/manage.py compilemessages
+
+      - name: Migrations are up to date
+        run: poetry run python app/manage.py makemigrations --check --dry-run
+
+      - name: Tests
+        working-directory: app
+        run: poetry run python manage.py test -t apps apps
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+      - run: npm run build
+      - name: Size of what every page downloads
+        working-directory: .
+        run: python3 scripts/check-bundle-size.py
+
+  image:
+    # The Dockerfile builds (a broken image would otherwise only show at release time).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f app/Dockerfile -t wiki-ci:test .

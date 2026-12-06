@@ -1,0 +1,6 @@
+{% if form.non_field_errors %}
+    <ul class="space-y-1">
+        {% for error in form.non_field_errors %}<li class="text-sm text-red-600 dark:text-red-400">{{ error }}</li>{% endfor %}
+    </ul>
+{% endif %}
+{% for field in form %}{% include "setup/_field.html" %}{% endfor %}

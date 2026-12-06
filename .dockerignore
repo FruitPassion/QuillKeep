@@ -1,0 +1,19 @@
+# Never ship an instance's data or secrets in an image.
+**/.env
+**/.env.*
+!**/.env.example
+app/data
+app/media
+**/*.sqlite3
+**/secret_key
+**/setup_token
+
+.git
+.gitea
+.venv
+venv
+**/__pycache__
+app/node_modules
+app/public
+app/staticfiles
+docker-compose*.yml

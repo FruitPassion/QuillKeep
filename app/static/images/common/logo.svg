@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Open book">
+  <path d="M32 15C26 10.5 15 10 7 13.5V50c8-3.2 19-2.8 25 1.5z" fill="#7c8cf8"/>
+  <path d="M32 15c6-4.5 17-5 25-1.5V50c-8-3.2-19-2.8-25 1.5z" fill="#a5b0fb"/>
+  <path d="M32 15v36.5" stroke="#4a55c9" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

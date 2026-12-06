@@ -1,0 +1,15 @@
+{% extends "errors/layout.html" %}
+{% load i18n %}
+{% block title %}{% trans "Page not found" %}{% endblock %}
+{% block code %}404{% endblock %}
+{% block heading %}{% trans "Page not found" %}{% endblock %}
+{% block message %}{% trans "This page does not exist, or is no longer there." %}{% endblock %}
+{% block extra %}
+    <form action="{% url 'search' %}" method="get" role="search">
+        <input type="search"
+               name="q"
+               aria-label="{% trans "Search" %}"
+               placeholder="{% trans "Search…" %}">
+        <button type="submit" class="button secondary">{% trans "Search" %}</button>
+    </form>
+{% endblock %}

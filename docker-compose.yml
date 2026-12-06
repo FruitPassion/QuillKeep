@@ -1,0 +1,76 @@
+# One instance = one compose project. Run several wikis side by side with different
+# project names, ports and env files (ENV_FILE is passed to the container, --env-file feeds
+# the ${...} of this file):
+#
+#   ENV_FILE=world-a.env docker compose -p world-a --env-file world-a.env up -d
+#   ENV_FILE=world-b.env docker compose -p world-b --env-file world-b.env up -d
+#
+# Or one directory per instance, each with its own `.env`: the directory name is the project.
+#
+# Everything an instance owns (database, uploads, search index, generated secrets) is in
+# its own `data` volume. See .env.example for the settings.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: ./app/Dockerfile
+    # WIKI_IMAGE: use a published image instead of building (docker compose pull).
+    image: ${WIKI_IMAGE:-quillkeep:local}
+    env_file:
+      - path: ${ENV_FILE:-.env}
+        required: false
+    environment:
+      SITE_URL: ${SITE_URL:-http://localhost:${HTTP_PORT:-8080}}
+      # The shared cache below. Empty = the database as a cache (slower, nothing else to run).
+      CACHE_URL: ${CACHE_URL-redis://cache:6379/0}
+    expose:
+      - "8000"
+    volumes:
+      - data:/data
+      - static:/usr/src/app/staticfiles
+    restart: unless-stopped
+
+  # Valkey (the free fork of Redis): the memory the workers share (access lists, rendered pages,
+  # sessions). Nothing is kept on disk: it only holds what can be computed again, and the site
+  # works without it, just slower.
+  cache:
+    image: valkey/valkey:9-alpine@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66
+    command:
+      - valkey-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - ${CACHE_MEMORY:-128mb}
+      - --maxmemory-policy
+      - allkeys-lru
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      # Where nginx looks the application up (see nginx/nginx.conf.template).
+      NGINX_RESOLVER: ${NGINX_RESOLVER:-127.0.0.11}
+      NGINX_UPSTREAM: ${NGINX_UPSTREAM:-web:8000}
+    volumes:
+      - static:/usr/src/app/staticfiles:ro
+      - data:/data:ro
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    restart: unless-stopped
+
+volumes:
+  data:
+  static:

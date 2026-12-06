@@ -1,0 +1,10 @@
+{% extends "errors/layout.html" %}
+{% load i18n %}
+{% block title %}{% trans "Invitation not valid" %}{% endblock %}
+{% block code %}{% endblock %}
+{% block heading %}{% trans "Invitation not valid" %}{% endblock %}
+{% block message %}{% trans "This invitation link has expired, has already been used, or does not exist. Ask for a new one." %}{% endblock %}
+{% block actions %}
+    <a class="button" href="{% url 'account_login' %}">{% trans "Login" %}</a>
+    <a class="button secondary" href="/">{% trans "Back to home" %}</a>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load nav_sidebar i18n %}
+{% block title %}
+    {% trans "Calendar" %} - {% trans "Overview" %}
+{% endblock %}
+{% block content %}
+    <section class="space-y-8">
+        <header>
+            <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Calendar" %} - {% trans "Overview" %}</h1>
+        </header>
+        <!-- Current date -->
+        <section class="calovw-card card p-5 space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">{% trans "Current date" %}</h2>
+            {% if current_date %}
+                <p class="current-date text-lg font-medium">
+                    {{ current_date }}
+                    {% if current_season %}· <span class="season text-[var(--neutral-700)]">{{ current_season }}</span>{% endif %}
+                </p>
+                <p class="muted text-sm">
+                    {% trans "Determined as the" %} <em>{% trans "last recorded date" %}</em> {% trans "among the calendar entries." %}
+                </p>
+            {% else %}
+                <p class="text-[var(--neutral-600)]">{% trans "No date recorded yet." %}</p>
+            {% endif %}
+        </section>
+        <!-- Structure -->
+        <section class="calovw-card card p-5 space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">{% trans "Structure" %}</h2>
+            <p class="text-[var(--neutral-700)]">
+                {% if weekdays_count %}
+                    <strong>{{ weekdays_count }}</strong> {% trans "days per week" %},
+                {% endif %}
+                <strong>{{ months_count }}</strong> {% trans "months" %}, <strong>{{ year_len }}</strong> {% trans "days per year" %}.
+            </p>
+            <hr>
+            {% if months %}
+                <h3 class="text-xl font-semibold tracking-tight">{% trans "Months" %}</h3>
+                <ul class="calovw-months list-clean">
+                    {% for m in months %}
+                        <li class="flex items-center justify-between gap-3 py-2 border-t border-[var(--neutral-200)] first:border-0">
+                            <div class="flex items-center gap-3">
+                                <span class="m-order text-sm font-mono text-[var(--neutral-500)] w-6">{{ forloop.counter }}.</span>
+                                <span class="m-name font-medium text-[var(--text)]">{{ m.name }}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="m-len text-sm text-[var(--neutral-600)]">{{ m.length_days }} {% trans "days" %}</span>
+                                {% if m.is_intercalary %}
+                                    <span class="badge-soft">{% trans "intercalary" %}</span>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <small class="muted text-sm">{% trans "Intercalary means that a month is added to adjust the calendar." %}</small>
+            {% endif %}
+            {% if weekdays %}
+                <hr>
+                <h3 class="text-xl font-semibold tracking-tight">{% trans "Weekdays" %}</h3>
+                <ul class="calovw-weekdays list-clean flex flex-wrap gap-3">
+                    {% for wd in weekdays %}
+                        <li class="flex items-center gap-3 p-2 rounded-sm border border-[var(--neutral-200)] bg-[var(--bg)] shadow-xs">
+                            <span class="wd-name font-medium text-[var(--text)]">{{ wd }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+        <!-- Seasons -->
+        <section class="calovw-card card p-5 space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">{% trans "Seasons" %}</h2>
+            {% if seasons %}
+                <ul class="calovw-seasons grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {% for s in seasons %}
+                        <li class="p-4 rounded-xl border border-[var(--neutral-200)] bg-[var(--bg)] shadow-xs hover:shadow-md transition">
+                            <div class="flex items-center gap-2">
+                                <span class="season-pill w-full"
+                                      {% if s.color %}style="--season-color: {{ s.color }};"{% endif %}>
+                                    {% if s.icon %}<span class="text-lg {{ s.icon }}"></span>{% endif %}
+                                    <span class="season-name">{{ s.name }}</span>
+                                </span>
+                            </div>
+                            {% if s.segments %}
+                                <div class="season-segs mt-4 flex flex-wrap gap-2">
+                                    {% for seg in s.segments %}
+                                        <span class="seg px-2 py-1 rounded-md bg-[var(--neutral-50)] border border-[var(--neutral-200)] text-[var(--neutral-700)] text-sm">{{ seg }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-[var(--neutral-600)]">{% trans "No seasons defined." %}</p>
+            {% endif %}
+        </section>
+        <!-- Eras -->
+        <section class="calovw-card card p-5 space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">{% trans "Eras" %}</h2>
+            {% if eras %}
+                <ul class="calovw-eras list-clean divide-y divide-[var(--neutral-200)]">
+                    {% for e in eras %}
+                        <li class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2">
+                            <!-- Main column: badge + name + range -->
+                            <div class="flex flex-wrap items-center gap-2">
+                                <!-- Badge -->
+                                <span class="era-badge px-2 py-0.5 rounded-sm text-white text-sm font-medium"
+                                      {% if e.color %} style="background-color: {{ e.color }};" {% else %} style="background-color: var(--neutral-500);" {% endif %}>
+                                    {{ e.abbrev|default:e.name }}
+                                </span>
+                                <!-- Full name -->
+                                {% if e.abbrev %}<span class="text-sm text-[var(--neutral-600)]">({{ e.name }})</span>{% endif %}
+                                <!-- Period -->
+                                <span class="era-range text-sm text-[var(--neutral-700)] italic">
+                                    {% if not e.start and e.end and e.end.is_vague %}
+                                        Until {{ e.end }}
+                                    {% elif e.start and not e.end %}
+                                        From {{ e.start }} until now
+                                    {% else %}
+                                        {% if e.start %}
+                                            {% if e.start.is_vague %}
+                                                Ago
+                                            {% else %}
+                                                Since
+                                            {% endif %}
+                                            {{ e.start }}
+                                        {% else %}
+                                            … <!-- undefined start -->
+                                        {% endif %}
+                                        to
+                                        {{ e.end }}
+                                    {% endif %}
+                                </span>
+                            </div>
+                            <!-- Description -->
+                            {% if e.description %}
+                                <p class="text-sm text-[var(--neutral-600)] mt-1 sm:mt-0 sm:text-right leading-snug">
+                                    {{ e.description|linebreaksbr }}
+                                </p>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-[var(--neutral-600)]">{% trans "No eras defined." %}</p>
+            {% endif %}
+        </section>
+    </section>
+{% endblock %}
+{% block sidebar %}
+    {% sidebar_nav current_page=None %}
+{% endblock %}

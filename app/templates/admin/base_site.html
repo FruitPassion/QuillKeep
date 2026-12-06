@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% load django_vite %}
+{# Same name as the template it extends (django-unfold's): Django resolves the extension to the next match. #}
+{% block extrahead %}
+    {{ block.super }}
+    {# Admin assets (EasyMDE, Leaflet, Font Awesome, SortableJS...): a blocking <link> and a module, see frontend/application/admin.*. #}
+    {# Translations for the scripts below (gettext, interpolate). #}
+    <script src="{% url 'js-catalog' %}"></script>
+    {% vite_hmr_client %}
+    <link rel="stylesheet" href="{% vite_asset_url 'application/admin.css' %}">
+    {% vite_asset 'application/admin.js' %}
+{% endblock %}

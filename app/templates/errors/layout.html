@@ -1,0 +1,117 @@
+{% load i18n %}{% get_current_language as CURRENT_LANGUAGE %}<!DOCTYPE html>
+{% comment %}
+    Layout of the error pages. Deliberately self-contained: inline styles, no static file, no build,
+    no database. These pages must show when something is broken, and Django renders 500.html with
+    no context at all. "instance" (name, logo, colour) is used when the context provides it.
+{% endcomment %}
+<html lang="{{ CURRENT_LANGUAGE }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="robots" content="noindex">
+        <title>{% block title %}{% endblock %}{% if instance %} - {{ instance.site_name }}{% endif %}</title>
+        {% if instance %}<link rel="icon" href="{{ instance.favicon_url }}">{% endif %}
+        <style>
+            :root {
+                color-scheme: light dark;
+                --accent: {{ instance.primary_color|default:"#4f46e5" }};
+                --page: #f4f4f5;
+                --card: #ffffff;
+                --border: #e4e4e7;
+                --text: #18181b;
+                --muted: #52525b;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --page: #0c0c0e;
+                    --card: #18181b;
+                    --border: #27272a;
+                    --text: #f4f4f5;
+                    --muted: #a1a1aa;
+                }
+            }
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1.5rem 1rem;
+                background: var(--page);
+                color: var(--text);
+                font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+            }
+            main {
+                width: 100%;
+                max-width: 28rem;
+                padding: 2.5rem 2rem;
+                text-align: center;
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 1rem;
+                box-shadow: 0 10px 30px rgb(0 0 0 / .08);
+            }
+            .logo { display: block; width: 4rem; height: 4rem; margin: 0 auto 1rem; object-fit: contain; }
+            .code { margin: 0; font-size: 3.5rem; font-weight: 700; line-height: 1.1; color: var(--accent); }
+            h1 { margin: .5rem 0; font-size: 1.5rem; line-height: 1.3; }
+            .message { margin: 0; color: var(--muted); }
+            form { display: flex; gap: .5rem; margin-top: 1.5rem; }
+            input {
+                flex: 1;
+                min-width: 0;
+                height: 2.75rem;
+                padding: 0 .875rem;
+                font: inherit;
+                color: var(--text);
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: .5rem;
+            }
+            .actions { display: flex; flex-direction: column; gap: .75rem; margin-top: 1.75rem; }
+            .button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 2.75rem;
+                padding: 0 1.25rem;
+                font: inherit;
+                font-weight: 500;
+                text-decoration: none;
+                color: #fff;
+                background: var(--accent);
+                border: 1px solid var(--accent);
+                border-radius: .5rem;
+                cursor: pointer;
+            }
+            .button:hover { filter: brightness(1.1); }
+            .button.secondary { color: var(--text); background: transparent; border-color: var(--border); }
+            :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+            .site { margin: 1.5rem 0 0; font-size: .8125rem; color: var(--muted); }
+        </style>
+    </head>
+    <body>
+        <main>
+            {% if instance %}
+                <img class="logo" src="{{ instance.logo_url }}" alt="">
+            {% else %}
+                {# Same drawing as static/images/common/logo.svg, inlined so that nothing has to load. #}
+                <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32 15C26 10.5 15 10 7 13.5V50c8-3.2 19-2.8 25 1.5z" fill="#7c8cf8"/>
+                    <path d="M32 15c6-4.5 17-5 25-1.5V50c-8-3.2-19-2.8-25 1.5z" fill="#a5b0fb"/>
+                    <path d="M32 15v36.5" stroke="#4a55c9" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>
+            {% endif %}
+            <p class="code">{% block code %}{% endblock %}</p>
+            <h1>{% block heading %}{% endblock %}</h1>
+            <p class="message">{% block message %}{% endblock %}</p>
+            {% block extra %}{% endblock %}
+            <div class="actions">
+                {% block actions %}
+                    <a class="button" href="/">{% trans "Back to home" %}</a>
+                {% endblock %}
+            </div>
+            {% if instance %}<p class="site">{{ instance.site_name }}</p>{% endif %}
+        </main>
+    </body>
+</html>

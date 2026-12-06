@@ -1,0 +1,316 @@
+import json
+
+from django.contrib import admin
+from django.contrib.admin.models import CHANGE, LogEntry
+from django.db import models, transaction
+from django.http import HttpResponseNotAllowed, JsonResponse
+from django.shortcuts import redirect
+from django.urls import path, reverse
+from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
+from django.views.generic import TemplateView
+from mptt.exceptions import InvalidMove
+from mptt.forms import MPTTAdminForm
+from unfold.admin import ModelAdmin, TabularInline
+from unfold.decorators import action, display
+from unfold.views import UnfoldModelAdminViewMixin
+from unfold.widgets import UnfoldAdminTextareaWidget
+
+from core.admin import LoggedModelAdmin, MarkdownAdminMixin
+from core.widgets import IconPreviewWidget
+from multilingual.admin import TranslationAdminMixin, TranslationInlineMixin
+from notifications.utils import log_change as notify_change
+from pages.models import NavGroup, Page, Relation, Tag
+from pages.reserved import reserved_root_slugs
+
+
+def annotate_paths(pages, ancestors=()):
+    """
+    Set `public_path` (e.g. "/kingdom/history/") on pages given in tree order (tree_id, lft),
+    without one query per page like `Page.get_absolute_url` would do.
+    `ancestors` are the ancestors of the first page when the list is only a subtree.
+    """
+    slugs = {a.level: a.slug for a in ancestors}
+    for page in pages:
+        slugs[page.level] = page.slug
+        page.public_path = (
+            "/" + "/".join(slugs[lvl] for lvl in range(page.level + 1)) + "/"
+        )
+    return pages
+
+
+@admin.register(NavGroup)
+class NavGroupAdmin(TranslationAdminMixin, ModelAdmin):
+    list_display = ("name", "order", "visibility")
+    list_filter = ("visibility",)
+    search_fields = ("name",)
+    filter_horizontal = ("allowed_groups", "allowed_users")
+    fieldsets = (
+        (None, {"fields": ("name", "order", "color")}),
+        (
+            _("Visibility"),
+            {"fields": ("visibility", "allowed_groups", "allowed_users")},
+        ),
+    )
+
+
+class PageAdminForm(MPTTAdminForm):
+    """MPTTAdminForm refuses a parent that is the page itself or one of its descendants."""
+
+    class Meta:
+        model = Page
+        fields = "__all__"  # noqa: S6559
+
+
+class PageTreeView(UnfoldModelAdminViewMixin, TemplateView):
+    """Tree of all pages with drag and drop (see frontend/admin/page-tree.js)."""
+
+    title = _("Pages")
+    permission_required = ("pages.change_page",)
+    template_name = "admin/pages/page_tree.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        pages = Page.objects.select_related("nav_group").order_by("tree_id", "lft")
+        context["pages"] = annotate_paths(list(pages))
+        context["move_url"] = reverse("admin:pages_page_tree_move")
+        context["list_url"] = reverse("admin:pages_page_changelist")
+        context["add_url"] = reverse("admin:pages_page_add")
+        context["opts"] = Page._meta
+        return context
+
+
+class RelationOutInline(TranslationInlineMixin, TabularInline):
+    """Relations going out of the page (the ones listed in "Relations" on the public page)."""
+
+    model = Relation
+    fk_name = "source"
+    fields = ("type", "target", "description")
+    autocomplete_fields = ("target",)
+    extra = 0
+    tab = True
+    formfield_overrides = {
+        models.TextField: {"widget": UnfoldAdminTextareaWidget(attrs={"rows": 2})}
+    }
+    verbose_name = _("Relation")
+    verbose_name_plural = _("Relations")
+
+
+@admin.register(Page)
+class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
+    translation_fieldset_classes = ("tab",)
+    form = PageAdminForm
+    actions_list = ["open_tree"]
+    inlines = [RelationOutInline]
+
+    list_display = (
+        "indented_title",
+        "type",
+        "slug",
+        "is_published",
+        "nav_group",
+        "visibility",
+        "updated_at",
+    )
+    list_display_links = ("indented_title",)
+    list_filter = ("type", "is_published", "nav_group", "visibility", "tags")
+    list_per_page = 500
+    ordering = ("tree_id", "lft")
+    search_fields = ("title", "slug", "content_md")
+    prepopulated_fields = {"slug": ("title",)}
+    filter_horizontal = (
+        "allowed_groups",
+        "allowed_users",
+        "edit_groups",
+        "edit_users",
+        "tags",
+    )
+
+    fieldsets = (
+        (
+            _("Details"),
+            {
+                "fields": (
+                    "title",
+                    "slug",
+                    "nav_group",
+                    "parent",
+                    "type",
+                    "icon",
+                    "cover_image",
+                    "is_published",
+                    "show_in_nav",
+                    "tags",
+                ),
+                "classes": ["tab"],
+            },
+        ),
+        (_("Content (Markdown)"), {"fields": ("content_md",), "classes": ["tab"]}),
+        (
+            _("Visibility"),
+            {
+                "fields": (
+                    "visibility",
+                    "allowed_groups",
+                    "allowed_users",
+                    "edit_groups",
+                    "edit_users",
+                ),
+                "classes": ["tab"],
+            },
+        ),
+        (_("Info"), {"fields": ("created_at", "updated_at"), "classes": ["tab"]}),
+    )
+    readonly_fields = ("created_at", "updated_at")
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name == "icon":
+            kwargs["widget"] = IconPreviewWidget
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+    def get_readonly_fields(self, request, obj=None):
+        ro = list(super().get_readonly_fields(request, obj))
+        if obj and obj.parent_id:
+            ro.append("nav_group")
+        return ro
+
+    @display(description=_("Title"), ordering="lft")
+    def indented_title(self, obj):
+        return format_html(
+            '<span style="padding-left:{}rem">{}</span>', obj.level * 1.25, obj.title
+        )
+
+    # ------------------------------------------------------------------ tree view
+
+    @action(description=_("Page tree"), icon="account_tree")
+    def open_tree(self, request):
+        return redirect(reverse("admin:pages_page_tree"))
+
+    def get_urls(self):
+        custom = [
+            path(
+                "tree/",
+                self.admin_site.admin_view(PageTreeView.as_view(model_admin=self)),
+                name="pages_page_tree",
+            ),
+            path(
+                "tree/move/",
+                self.admin_site.admin_view(self.tree_move_view),
+                name="pages_page_tree_move",
+            ),
+        ]
+        return custom + super().get_urls()
+
+    @staticmethod
+    def _error(message, status=400):
+        # Never a 404 here: LocaleMiddleware turns a 404 on an unprefixed URL into a redirect.
+        return JsonResponse({"ok": False, "error": str(message)}, status=status)
+
+    def tree_move_view(self, request):
+        """
+        Move a page: POST {"node": id, "parent": id|null, "previous": id|null}, "previous" being the
+        sibling after which the page is placed (null: first child of "parent", or first root).
+        Goes through save() and the usual logs, unlike django-mptt's own drag and drop.
+        """
+        if request.method != "POST":
+            return HttpResponseNotAllowed(["POST"])
+        if not self.has_change_permission(request):
+            return self._error(_("Permission denied."), 403)
+        try:
+            payload = json.loads(request.body)
+            node_id = int(payload["node"])
+            parent_id = payload.get("parent")
+            previous_id = payload.get("previous")
+        except (ValueError, KeyError, TypeError):
+            return self._error(_("Invalid request."))
+
+        node = Page.objects.filter(pk=node_id).first()
+        if node is None:
+            return self._error(_("Page not found."))
+        if not self.has_change_permission(request, node):
+            return self._error(_("Permission denied."), 403)
+
+        parent = Page.objects.filter(pk=parent_id).first() if parent_id else None
+        previous = Page.objects.filter(pk=previous_id).first() if previous_id else None
+        if (parent_id and parent is None) or (previous_id and previous is None):
+            return self._error(_("Page not found."))
+        if previous and previous.parent_id != (parent.pk if parent else None):
+            return self._error(_("Invalid request."))
+
+        if parent is None and node.slug in reserved_root_slugs():
+            return self._error(
+                _("This address is taken by the site itself: choose another one.")
+            )
+        if (
+            Page.objects.filter(parent=parent, slug=node.slug)
+            .exclude(pk=node.pk)
+            .exists()
+        ):
+            return self._error(
+                _("A page with the same slug already exists at this level.")
+            )
+
+        try:
+            with transaction.atomic():
+                self._move(node, parent, previous)
+                node.refresh_from_db()
+                root = node.get_root()
+                if node.nav_group_id != root.nav_group_id:
+                    # Same rule as Page.clean(): a page follows the navigation group of its root.
+                    Page.objects.filter(
+                        pk__in=node.get_descendants(include_self=True).values("pk")
+                    ).update(nav_group=root.nav_group)
+                    node.refresh_from_db()
+                node.save()  # signals: wiki links, image usages
+                LogEntry.objects.log_actions(
+                    user_id=request.user.pk,
+                    queryset=[node],
+                    action_flag=CHANGE,
+                    change_message=_("Moved in the page tree."),
+                    single_object=True,
+                )
+                notify_change(
+                    request.user,
+                    node,
+                    "update",
+                    f"{request.user} has moved Page « {node.title} »",
+                )
+        except InvalidMove:
+            return self._error(_("A page cannot be moved inside itself."))
+
+        subtree = list(node.get_descendants(include_self=True))
+        annotate_paths(subtree, ancestors=node.get_ancestors())
+        return JsonResponse(
+            {"ok": True, "paths": {p.pk: p.public_path for p in subtree}}
+        )
+
+    @staticmethod
+    def _move(node, parent, previous):
+        if previous:
+            node.move_to(previous, "right")
+        elif parent:
+            node.move_to(parent, "first-child")
+        else:
+            first_root = (
+                Page.objects.filter(parent__isnull=True)
+                .exclude(pk=node.pk)
+                .order_by("tree_id")
+                .first()
+            )
+            if first_root:
+                node.move_to(first_root, "left")
+
+
+@admin.register(Relation)
+class RelationAdmin(TranslationAdminMixin, ModelAdmin):
+    list_display = ("type", "source", "target")
+    list_filter = ("type",)
+    search_fields = ("source__title", "target__title", "description")
+    autocomplete_fields = ("source", "target")
+
+
+@admin.register(Tag)
+class TagAdmin(TranslationAdminMixin, ModelAdmin):
+    list_display = ("name", "slug")
+    search_fields = ("name", "slug", "description")
+    prepopulated_fields = {"slug": ("name",)}

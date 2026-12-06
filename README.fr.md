@@ -1,0 +1,76 @@
+# Quillkeep
+
+*[English](README.md)*
+
+Un wiki auto-hébergé pour les mondes de jeu de rôle sur table : pages liées, campagnes et séances,
+cartes interactives, calendriers sur mesure et notes visibles du seul MJ. Un déploiement sert un
+wiki, et tout ce qui le concerne (nom, logo, couleurs, qui peut se connecter) est de la
+configuration.
+
+![La page d'accueil d'un wiki](docs/images/home.webp)
+
+## Fonctionnalités
+
+- **Pages** en Markdown, en arborescence, avec étiquettes, relations et liens avec aperçu
+- **Notes du MJ** dans une page, retirées par le serveur pour tous les autres
+- **Cartes** à partir de vos images, avec des marqueurs reliés aux pages
+- **Un calendrier** avec vos mois, jours de semaine, ères et saisons
+- **Campagnes** et séances qui renvoient vers les pages concernées
+- **Visibilité** par page, groupe de navigation et campagne
+- **Recherche plein texte**, interface en français et en anglais ; **contenu en plusieurs langues** (optionnel)
+- **Neuf thèmes** en clair et en sombre, avec aperçu en direct et polices hébergées chez vous
+- **Connexion** par compte local, Discord en option ; inscription ouverte, sur invitation ou fermée
+- **Léger** : SQLite, un projet Docker Compose par wiki, rien chargé chez des tiers
+
+| | |
+|---|---|
+| ![Une carte avec un marqueur ouvert](docs/images/map.webp) | ![Une note visible du seul MJ](docs/images/gm-note.webp) |
+| ![Le calendrier](docs/images/calendar.webp) | ![Les réglages avec l'aperçu en direct](docs/images/appearance.webp) |
+
+## Démarrage rapide
+
+Il faut Docker avec le plugin Compose.
+
+```sh
+cp .env.example .env        # facultatif : chaque réglage a une valeur par défaut
+docker compose up -d --build
+docker compose logs web     # affiche le jeton d'installation
+```
+
+Ouvrez <http://localhost:8080/setup/>, saisissez le jeton, créez le compte administrateur et nommez
+votre wiki. Pour le remplir avec un petit monde de démonstration :
+
+```sh
+docker compose exec web python manage.py seed_demo
+```
+
+## Documentation
+
+La documentation est en anglais : [sommaire](docs/README.md).
+
+- [Installation](docs/installation.md) et [configuration](docs/configuration.md)
+- [Écrire des pages](docs/writing-pages.md), [organiser le wiki](docs/organising.md),
+  [cartes](docs/maps.md), [calendrier](docs/calendar.md), [campagnes](docs/campaigns.md),
+  [apparence](docs/appearance.md)
+- [Comptes et accès](docs/accounts.md)
+- [Exploitation](docs/operations.md) (reverse proxy, sauvegarde, mise à jour) et
+  [performances](docs/performance.md)
+- [Journal des changements](CHANGELOG.md) et [feuille de route](ROADMAP.md) (en anglais)
+
+## Assistance et contributions
+
+- Une question ou une idée : ouvrez une **discussion** sur le dépôt.
+- Quelque chose ne marche pas : ouvrez un **ticket** (le formulaire demande la version, affichée sur
+  la page *État de l'instance* de l'administration).
+- Un problème de sécurité : **n'ouvrez pas de ticket**, voir [SECURITY.md](SECURITY.md).
+- Pour contribuer : [CONTRIBUTING.md](CONTRIBUTING.md) et le [code de conduite](CODE_OF_CONDUCT.md).
+
+## Licence
+
+[GNU Affero General Public License v3.0 ou ultérieure](LICENSE). Si vous exploitez une version
+modifiée pour des tiers, vous devez leur en offrir le code source : le lien « Propulsé par » du pied
+de page renvoie vers l'original, faites-le pointer vers le vôtre (`PROJECT_URL` dans
+`app/quillkeep/settings/base.py`). Les composants
+tiers sont listés dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Copyright (C) 2026 The project contributors.

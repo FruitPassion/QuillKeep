@@ -1,0 +1,47 @@
+{% load i18n django_vite %}
+{% get_current_language as CURRENT_LANGUAGE %}
+{% comment %}
+    Layout of every page of django-allauth that has no template of its own here (password reset,
+    sign out, e-mail confirmation...). Same card as the sign-in page; the pieces inside it come from
+    allauth/elements/. login.html and signup.html are written by hand.
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="robots" content="noindex">
+        <title>{% block head_title %}{% endblock head_title %} - {{ instance.site_name }}</title>
+        <link rel="icon" href="{{ instance.favicon_url }}">
+        <style>
+            /* No white flash in dark mode while the stylesheet loads (zinc-950, same as the page gradient end). */
+            @media (prefers-color-scheme: dark) { html { background: #09090b; } }
+        </style>
+        {% vite_hmr_client %}
+        <link rel="stylesheet" href="{% vite_asset_url 'application/auth.css' %}">
+        {% block extra_head %}{% endblock extra_head %}
+    </head>
+    <body class="min-h-screen bg-gradient-to-b from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-zinc-950 flex items-center justify-center px-4 py-8">
+        <main class="w-full max-w-md p-8 bg-white dark:bg-zinc-900 rounded-2xl shadow-lg border border-zinc-200 dark:border-zinc-800 space-y-6"
+              style="--accent: {{ instance.primary_color }}">
+            <a href="/" class="block">
+                <img src="{{ instance.logo_url }}"
+                     width="64"
+                     height="64"
+                     alt="{{ instance.site_name }}"
+                     class="mx-auto w-16 h-16">
+            </a>
+            {% if messages %}
+                <ul class="space-y-2">
+                    {% for message in messages %}
+                        <li class="text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3 py-2 text-zinc-700 dark:text-zinc-300">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% block body %}
+                {% block content %}{% endblock content %}
+            {% endblock body %}
+        </main>
+        {% block extra_body %}{% endblock extra_body %}
+    </body>
+</html>

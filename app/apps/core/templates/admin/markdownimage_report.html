@@ -1,0 +1,210 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block content %}
+    <div class="wf-report">
+        <div class="wf-report__header">
+            <div>
+                <h1 class="wf-report__title">{{ title }}</h1>
+                <div class="wf-report__sub">
+                    {% trans "Scanned folder" %}: <code>{{ upload_dir }}</code>
+                </div>
+            </div>
+            <div class="wf-report__actions">
+                <a class="wf-btn"
+                   href="{% url 'admin:core_markdownimage_changelist' %}">
+                    <i class="fa-solid fa-arrow-left"></i> {% trans "Back to admin" %}
+                </a>
+                <a class="wf-btn" href="{% url 'admin:report_rescan' %}">
+                    <i class="fa-solid fa-rotate"></i> {% trans "Rescan usages" %}
+                </a>
+            </div>
+        </div>
+        <div class="wf-report__stats">
+            <div class="wf-card">
+                <div class="wf-report__stat-label">{% trans "Images on disk" %}</div>
+                <div class="wf-report__stat-value">{{ counts.disk }}</div>
+            </div>
+            <div class="wf-card">
+                <div class="wf-report__stat-label">{% trans "Images in DB" %}</div>
+                <div class="wf-report__stat-value">{{ counts.db }}</div>
+            </div>
+            <div class="wf-card wf-card--warning">
+                <div class="wf-report__stat-label">{% trans "Orphan images" %}</div>
+                <div class="wf-report__stat-value">{{ counts.fs_orphans }}</div>
+            </div>
+            <div class="wf-card wf-card--danger">
+                <div class="wf-report__stat-label">{% trans "Unused images" %}</div>
+                <div class="wf-report__stat-value">{{ counts.db_unused }}</div>
+            </div>
+        </div>
+        <div class="wf-report__panels">
+            {# -------- FS ORPHANS -------- #}
+            <section class="wf-card">
+                <header class="wf-card__header">
+                    <h2 class="wf-card__title">
+                        <i class="fa-solid fa-file-circle-xmark"></i>
+                        {% trans "Orphan images on disk" %}
+                        <span class="wf-tree__badge">{{ counts.fs_orphans }}</span>
+                    </h2>
+                    <form method="post"
+                          onsubmit="return confirm('{% trans "Delete ALL orphan disk images?" %}');">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_fs_all">
+                        <button type="submit"
+                                class="wf-btn wf-btn--danger"
+                                {% if not fs_orphans %}disabled{% endif %}>
+                            <i class="fa-solid fa-trash-can"></i> {% trans "Delete all" %}
+                        </button>
+                    </form>
+                </header>
+                <p class="wf-report__sub">{% trans "These images are not referenced in the image management engine." %}</p>
+                {% if fs_orphans %}
+                    <form method="post" id="fsForm">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_fs_selected">
+                        <table class="wf-report__table">
+                            <thead>
+                                <tr>
+                                    <th style="width:2.5rem">
+                                        <input type="checkbox" id="fsCheckAll" aria-label="{% trans "Select all" %}">
+                                    </th>
+                                    <th>{% trans "File" %}</th>
+                                    <th>{% trans "Preview" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for f in fs_orphans %}
+                                    <tr>
+                                        <td>
+                                            <input class="fs-check" type="checkbox" name="fs_files" value="{{ f }}">
+                                        </td>
+                                        <td>
+                                            <code>{{ f }}</code>
+                                        </td>
+                                        <td>
+                                            <img src="/media/{{ f }}" alt="{{ f }}">
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <div class="wf-report__footer">
+                            <button type="submit"
+                                    class="wf-btn wf-btn--danger"
+                                    id="fsDeleteBtn"
+                                    disabled
+                                    onclick="return confirm('{% trans "Delete selected files?" %}');">
+                                <i class="fa-solid fa-trash-can"></i> {% trans "Delete selected" %}
+                            </button>
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="wf-report__ok">
+                        <i class="fa-solid fa-circle-check"></i> {% trans "No orphan images on disk." %}
+                    </div>
+                {% endif %}
+            </section>
+            {# -------- DB UNUSED -------- #}
+            <section class="wf-card">
+                <header class="wf-card__header">
+                    <h2 class="wf-card__title">
+                        <i class="fa-solid fa-database"></i>
+                        {% trans "Referenced but unused images" %}
+                        <span class="wf-tree__badge">{{ counts.db_unused }}</span>
+                    </h2>
+                    <form method="post"
+                          onsubmit="return confirm('{% trans "Delete ALL unused DB images?" %}');">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_db_unused_all">
+                        <button type="submit"
+                                class="wf-btn wf-btn--danger"
+                                {% if counts.db_unused == 0 %}disabled{% endif %}>
+                            <i class="fa-solid fa-trash-can"></i> {% trans "Delete all" %}
+                        </button>
+                    </form>
+                </header>
+                <p class="wf-report__sub">{% trans "These images are referenced in the database but are not used by any page." %}</p>
+                {% if db_unused %}
+                    <form method="post" id="dbForm">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_db_unused_selected">
+                        <table class="wf-report__table">
+                            <thead>
+                                <tr>
+                                    <th style="width:2.5rem">
+                                        <input type="checkbox" id="dbCheckAll" aria-label="{% trans "Select all" %}">
+                                    </th>
+                                    <th>{% trans "Image" %}</th>
+                                    <th>{% trans "Preview" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for img in db_unused %}
+                                    <tr>
+                                        <td>
+                                            <input class="db-check"
+                                                   type="checkbox"
+                                                   name="db_unused_ids"
+                                                   value="{{ img.id }}">
+                                        </td>
+                                        <td>
+                                            <strong>#{{ img.id }}</strong>
+                                            <div class="wf-report__sub">
+                                                <code>{{ img.file }}</code>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <img src="/media/{{ img.file }}" alt="{{ img.file }}">
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <div class="wf-report__footer">
+                            <button type="submit"
+                                    class="wf-btn wf-btn--danger"
+                                    id="dbDeleteBtn"
+                                    disabled
+                                    onclick="return confirm('{% trans "Delete selected images? (file + DB)" %}');">
+                                <i class="fa-solid fa-trash-can"></i> {% trans "Delete selected" %}
+                            </button>
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="wf-report__ok">
+                        <i class="fa-solid fa-circle-check"></i> {% trans "No unused DB images." %}
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+    <script>
+(function () {
+  function wire(checkAllId, checkClass, buttonId) {
+    const checkAll = document.getElementById(checkAllId);
+    if (!checkAll) return;
+    const checks = Array.from(document.querySelectorAll("." + checkClass));
+    const btn = document.getElementById(buttonId);
+
+    function refresh() {
+      const any = checks.some(c => c.checked);
+      if (btn) btn.disabled = !any;
+      const all = checks.length && checks.every(c => c.checked);
+      const none = checks.every(c => !c.checked);
+      checkAll.indeterminate = !all && !none;
+      checkAll.checked = all;
+    }
+
+    checkAll.addEventListener("change", () => {
+      checks.forEach(c => c.checked = checkAll.checked);
+      refresh();
+    });
+    checks.forEach(c => c.addEventListener("change", refresh));
+    refresh();
+  }
+
+  wire("fsCheckAll", "fs-check", "fsDeleteBtn");
+  wire("dbCheckAll", "db-check", "dbDeleteBtn");
+})();
+    </script>
+{% endblock %}

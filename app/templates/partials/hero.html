@@ -1,0 +1,16 @@
+{% comment %}
+    Banner of the home page (Instance settings > Banner). The text sits on a dark veil so that it
+    stays readable on any image or colour.
+{% endcomment %}
+{% if instance.show_banner or preview_mode %}
+    <section class="site-hero{% if instance.banner_url %} site-hero--image{% endif %}"
+             data-fit="{{ instance.banner_fit }}"
+             data-position="{{ instance.banner_position }}"
+             {% if not instance.show_banner %}hidden{% endif %}
+             {% if instance.banner_url %}style="background-image: linear-gradient(rgb(0 0 0 / .15), rgb(0 0 0 / .55)), url('{{ instance.banner_url }}')"{% endif %}>
+        <div class="container max-w-7xl site-hero__inner">
+            <h1 class="site-hero__title">{{ instance.site_name }}</h1>
+            {% if instance.tagline %}<p class="site-hero__tagline">{{ instance.tagline }}</p>{% endif %}
+        </div>
+    </section>
+{% endif %}

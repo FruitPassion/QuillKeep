@@ -1,0 +1,24 @@
+{% load allauth %}
+{% comment %} djlint:off {% endcomment %}
+{% comment %}
+    Primary action: filled with the accent colour of the instance (--accent, set on <main> by the layout: an element is rendered without the page context). "secondary", "outline", "link"
+    and "cancel" tags give the quiet variant, "danger" the red one. The full class names are written
+    out on purpose: Tailwind only generates what it finds in the templates.
+{% endcomment %}
+<{% if attrs.href %}a href="{{ attrs.href }}"{% else %}button{% endif %}
+{% if attrs.form %}form="{{ attrs.form }}"{% endif %}
+{% if attrs.id %}id="{{ attrs.id }}"{% endif %}
+{% if attrs.name %}name="{{ attrs.name }}"{% endif %}
+{% if attrs.value %}value="{{ attrs.value }}"{% endif %}
+{% if attrs.type %}type="{{ attrs.type }}"{% endif %}
+{% if "danger" in attrs.tags %}
+class="inline-flex w-full items-center justify-center px-5 py-3 rounded-lg font-medium text-white bg-red-600 hover:bg-red-700 transition-colors"
+{% elif "secondary" in attrs.tags or "outline" in attrs.tags or "link" in attrs.tags or "cancel" in attrs.tags %}
+class="inline-flex w-full items-center justify-center px-5 py-3 rounded-lg font-medium text-zinc-700 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+{% else %}
+class="inline-flex w-full items-center justify-center px-5 py-3 rounded-lg font-medium text-white hover:opacity-90 transition-opacity" style="background: var(--accent)"
+{% endif %}
+>
+{% slot %}
+{% endslot %}
+</{% if attrs.href %}a{% else %}button{% endif %}>

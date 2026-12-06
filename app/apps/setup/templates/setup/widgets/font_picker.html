@@ -1,0 +1,18 @@
+{% load i18n dict_utils %}
+{% if widget.faces %}<style>{{ widget.faces|safe }}</style>{% endif %}
+<div class="wf-fonts" role="radiogroup" data-font-picker="{{ widget.name }}">
+    {% for group, options, index in widget.optgroups %}
+        {% for option in options %}
+            {% with font=widget.fonts|get_item:option.value %}
+                {% include "setup/widgets/font_card.html" with name=option.name value=option.value label=option.label selected=option.selected disabled=widget.attrs.disabled font=font %}
+            {% endwith %}
+        {% endfor %}
+    {% endfor %}
+    {% if widget.can_upload %}
+        <button type="button" class="wf-font wf-font--add" data-font-add>
+            <span class="wf-font__sample" aria-hidden="true">+</span>
+            <span class="wf-font__name">{% trans "Add a font" %}</span>
+            <span class="wf-font__kind">.woff2 .woff .ttf .otf</span>
+        </button>
+    {% endif %}
+</div>

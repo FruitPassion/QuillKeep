@@ -1,0 +1,6 @@
+/*
+ * Entry point of the public site stylesheet, loaded by a render-blocking <link> in templates/base.html
+ * ({% vite_asset_url 'application/app.css' %}) so the page is never painted unstyled. Loading CSS
+ * through JavaScript instead (import in app.js) shows unstyled HTML until the module has run.
+ */
+@import "../styles/app.css";

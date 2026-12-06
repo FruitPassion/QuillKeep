@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load nav_sidebar dict_utils page_types i18n %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block breadcrumbs %}
+    {% for crumb in breadcrumbs %}
+        <a class="text-[var(--neutral-600)] hover:text-[var(--text)]"
+           href="{{ crumb.get_absolute_url }}">{{ crumb.title }}</a>
+        {% if not forloop.last %}<span class="mx-1 text-[var(--neutral-400)]">›</span>{% endif %}
+    {% endfor %}
+{% endblock %}
+{% block hero %}
+    {% if page.slug == "home" and not page.parent_id %}{% include "partials/hero.html" %}{% endif %}
+{% endblock hero %}
+{% block content %}
+    {% if page.cover_image %}
+        <img class="page-cover" src="{{ page.cover_image.url }}" alt="" width="1600" height="533">
+    {% endif %}
+    <section class="folder space-y-4">
+        <h1 class="text-2xl font-semibold tracking-tight">{{ page.title }}</h1>
+        {% if children %}
+            <ul class="child-list grid gap-2">
+                {% for child in children %}
+                    <li>
+                        <a class="block rounded-md border border-[var(--neutral-200)] px-3 py-2 hover:bg-[var(--neutral-50)] hover:border-[var(--neutral-300)] transition {% type_class child.type %}"
+                           href="{{ child.get_absolute_url }}">{{ child.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-[var(--neutral-600)]">{% trans "No sub-pages yet." %}</p>
+        {% endif %}
+    </section>
+{% endblock %}
+{% block sidebar %}
+    {% sidebar_nav current_page=page %}
+{% endblock %}

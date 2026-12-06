@@ -1,0 +1,30 @@
+name: Audit
+
+# Known vulnerabilities in the locked dependencies (scripts/audit-dependencies.sh). Apart from the
+# main CI so that an advisory published tomorrow does not fail every pull request: it runs on the
+# main branch, on pull requests and every week, and Renovate's updates are what closes it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 4 * * 1"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - run: pip install pip-audit
+
+      - run: bash scripts/audit-dependencies.sh

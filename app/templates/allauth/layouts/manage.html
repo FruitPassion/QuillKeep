@@ -1,0 +1,21 @@
+{% extends "allauth/layouts/base.html" %}
+{% load i18n %}
+{% block body %}
+    {% if user.is_authenticated %}
+        <nav class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
+            {% url 'account_change_password' as change_password_url_ %}
+            {% if change_password_url_ %}
+                <a href="{{ change_password_url_ }}" class="underline" style="color: {{ instance.primary_color }}">{% trans "Change password" %}</a>
+            {% endif %}
+            {% url 'account_email' as email_url_ %}
+            {% if email_url_ %}
+                <a href="{{ email_url_ }}" class="underline" style="color: {{ instance.primary_color }}">{% trans "Email addresses" %}</a>
+            {% endif %}
+            {% url 'account_logout' as logout_url_ %}
+            {% if logout_url_ %}
+                <a href="{{ logout_url_ }}" class="underline" style="color: {{ instance.primary_color }}">{% trans "Sign out" %}</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+    {% block content %}{% endblock content %}
+{% endblock body %}

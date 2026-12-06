@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block content %}
+    <div class="wf-report">
+        <h1 class="wf-report__title">{{ title }}</h1>
+        <div class="wf-card wf-card--warning" style="margin-bottom: 1rem;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            {% trans "This operation erases and then rebuilds" %} <code>MarkdownImageUsage</code> {% trans "by scanning all Markdown contents." %}
+        </div>
+        <form method="post"
+              class="wf-report__actions"
+              onsubmit="return confirm('{% trans "Launch rescan now?" %}');">
+            {% csrf_token %}
+            <button class="wf-btn wf-btn--primary" type="submit">
+                <i class="fa-solid fa-rotate"></i> {% trans "Launch rescan" %}
+            </button>
+            <a class="wf-btn" href="{% url 'admin:report' %}">{% trans "Cancel" %}</a>
+        </form>
+    </div>
+{% endblock %}

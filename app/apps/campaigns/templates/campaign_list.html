@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load nav_sidebar i18n %}
+{% block title %}
+    {% trans "Campaigns" %}
+{% endblock %}
+{% block breadcrumbs %}
+    {% trans "Campaigns" %}
+{% endblock %}
+{% block content %}
+    <section class="space-y-6">
+        <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Campaigns" %}</h1>
+        {% if campaigns %}
+            <ul class="card list-clean list-divider overflow-hidden">
+                {% for c in campaigns %}
+                    <li class="p-4">
+                        <a href="{{ c.get_absolute_url }}"
+                           class="font-medium text-[var(--text)] hover:underline text-lg">{{ c.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-[var(--neutral-600)]">{% trans "No visible campaigns." %}</p>
+        {% endif %}
+    </section>
+{% endblock %}
+{% block sidebar %}
+    {% sidebar_nav current_page=None %}
+{% endblock %}

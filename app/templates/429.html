@@ -1,0 +1,6 @@
+{% extends "errors/layout.html" %}
+{% load i18n %}
+{% block title %}{% trans "Too many attempts" %}{% endblock %}
+{% block code %}429{% endblock %}
+{% block heading %}{% trans "Too many attempts" %}{% endblock %}
+{% block message %}{% trans "You have sent too many requests. Wait a few minutes, then try again." %}{% endblock %}

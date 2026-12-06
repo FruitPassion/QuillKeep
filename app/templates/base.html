@@ -1,0 +1,192 @@
+{% load static notifications_tags i18n django_vite %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE }}" {{ instance.html_attrs|safe }}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="description" content="{{ instance.meta_description }}">
+        <meta name="keywords"
+              content="{% trans "Fantasy, Wiki, Role-playing games, Campaigns, Calendar, RPG, TTRPG" %}">
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>
+            {% block title %}{% endblock %}
+        - {{ instance.site_name }}</title>
+        <link rel="icon" href="{{ instance.favicon_url }}">
+        <script>
+            // Before the first paint: the theme of the visitor (stored choice, else the OS) and a
+            // background of the right colour while the stylesheet loads (in dev, Vite injects its
+            // CSS with JS).
+            (function () {
+                try {
+                    var stored = localStorage.getItem('theme');
+                    var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+                    var root = document.documentElement;
+                    root.dataset.theme = dark ? 'dark' : 'light';
+                    root.classList.toggle('dark', dark);
+                    var guard = document.createElement('style');
+                    guard.textContent = 'html{background:' + (dark ? '{{ instance.page_dark }}' : '{{ instance.page_light }}') + '}';
+                    document.head.appendChild(guard);
+                    addEventListener('load', function () { guard.remove(); });
+                } catch (e) {}
+            })();
+        </script>
+        <!-- Vite. The stylesheet (Tailwind, design system, Font Awesome, RPG Awesome, Leaflet) is a blocking
+             <link>, not injected by JS: otherwise (in dev) the page is painted unstyled first. -->
+        {% vite_hmr_client %}
+        <link rel="stylesheet" href="{% vite_asset_url 'application/app.css' %}">
+        {% vite_asset 'application/app.js' %}
+        <link rel="stylesheet" href="{% static 'css/common/tokens.light.css' %}">
+        {# Theme of the instance (accent and secondary scales, greys, bars): after the stylesheets above. #}
+        <style id="site-theme">{{ instance.theme_css|safe }}</style>
+        <script defer src="{% static 'js/common/theme-toggle.js' %}"></script>
+        {% block supplementary %}
+        {% endblock supplementary %}
+    </head>
+    {% comment %}
+        The image goes in an inline style, not in a custom property: a url() in a variable is resolved
+        against the stylesheet that reads it (the Vite server in dev), not against this page.
+    {% endcomment %}
+    <body class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] antialiased"
+          {% if instance.background_url %}style="background-image: linear-gradient(var(--bg-veil-color), var(--bg-veil-color)), url('{{ instance.background_url }}')"{% endif %}>
+        <header class="w-full border-b border-[var(--neutral-200)] bg-[var(--bg-header)] text-[var(--header-fg)]">
+            <div class="container max-w-7xl flex items-center gap-4 py-3">
+                <a href="/" class="inline-flex items-center gap-2">
+                    <img src="{{ instance.logo_url }}"
+                         data-site-logo
+                         alt="{% blocktrans with name=instance.site_name %}{{ name }} logo{% endblocktrans %}"
+                         class="w-auto max-w-[32px] h-auto max-h-[32px]">
+                    <span class="sr-only">{% trans "Home" %}</span>
+                </a>
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs text-[var(--header-muted)] text-sm whitespace-nowrap">
+                    {% block breadcrumbs %}{% endblock %}
+                </nav>
+                <!-- Right block -->
+                <div class="ml-auto flex items-center gap-4">
+                    {% if instance.campaigns_enabled or preview_mode %}
+                        <a href="{% url 'campaign-list' %}"
+                           data-nav="campaigns"
+                           {% if not instance.campaigns_enabled %}hidden{% endif %}
+                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                           aria-label="{% trans "Campaigns" %}">
+                            <i class="fa-solid fa-book"></i>
+                        </a>
+                    {% endif %}
+                    {% if instance.calendar_enabled or preview_mode %}
+                        <a href="{% url 'calendar' %}"
+                           data-nav="calendar"
+                           {% if not instance.calendar_enabled %}hidden{% endif %}
+                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                           aria-label="{% trans "Calendar" %}">
+                            <i class="fa-solid fa-calendar"></i>
+                        </a>
+                    {% endif %}
+                    {% if request.user.is_authenticated %}
+                        <a href="{% url 'my-notifications' %}"
+                           class="relative inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                           aria-label="{% trans "Notifications" %}">
+                            <i class="fa-regular fa-bell text-lg"></i>
+                            {% unread_notifs_count as n %}
+                            {% if n %}
+                                <span class="badge absolute -top-1 -right-1"></span>
+                                <span class="sr-only">{{ n }}{% blocktrans %} unread notification(s){% endblocktrans %}</span>
+                                <span aria-hidden="true" class="absolute -top-1 -right-1 badge">{{ n }}</span>
+                            {% endif %}
+                        </a>
+                    {% endif %}
+                    <button id="theme-toggle"
+                            class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                            type="button"
+                            aria-label="{% trans "Toggle theme" %}">
+                        <span class="light-label hidden dark:inline"><i class="fa-solid fa-moon text-lg"></i></span>
+                        <span class="dark-label inline dark:hidden"><i class="fa-solid fa-sun text-lg"></i></span>
+                    </button>
+                    {# Links, not a form: a form needs a CSRF token, which would make every page different for each visitor (and not shareable by a cache). #}
+                    {% if instance.multilingual_enabled or preview_mode %}
+                    <div class="relative" data-nav="language"{% if not instance.multilingual_enabled %} hidden{% endif %}>
+                        {% get_current_language as LANGUAGE_CODE %}
+                        {% get_available_languages as LANGUAGES %}
+                        <button type="button"
+                                class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                                onclick="this.nextElementSibling.classList.toggle('hidden')"
+                                aria-label="{% trans 'Change language' %}">
+                            <i class="fa-solid fa-globe"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 hidden bg-[var(--bg)] text-[var(--text)] border border-white/10 rounded-lg shadow-lg z-50">
+                            {% for lang in LANGUAGES %}
+                                <a href="{% url 'switch-language' lang.0 %}?next={{ request.get_full_path|urlencode }}"
+                                   rel="nofollow"
+                                   hreflang="{{ lang.0 }}"
+                                   class="block w-full text-left px-4 py-2 text-sm hover:bg-white/10 {% if lang.0 == LANGUAGE_CODE %}opacity-50{% endif %}">
+                                    {{ lang.1 }}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if request.user.is_staff %}
+                        <a href="/admin/"
+                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                           aria-label="{% trans "Administration" %}">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <span class="hidden sm:inline"></span>
+                        </a>
+                    {% endif %}
+                    {% if request.user.is_authenticated %}
+                        <a href="{% url 'account_logout' %}"
+                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                           aria-label="{% trans "Logout" %}">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span class="hidden sm:inline"></span>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'account_login' %}" class="btn btn-light text-sm">
+                            <i class="fa-solid fa-right-to-bracket"></i> {% trans "Login" %}
+                        </a>
+                    {% endif %}
+                    <form action="{% url 'search' %}"
+                          method="get"
+                          role="search"
+                          class="relative">
+                        <input type="search"
+                               name="q"
+                               placeholder="{% trans "Search…" %}"
+                               class="w-44 sm:w-56 rounded-full border border-[var(--header-fg)]/20 bg-[var(--header-fg)]/10 placeholder:text-[var(--header-muted)] text-[var(--header-fg)] px-4 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                        <button class="absolute right-1 top-1/2 -translate-y-1/2 px-2 py-1 rounded-full hover:bg-[var(--header-fg)]/10"
+                                aria-label="{% trans "Search" %}">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </header>
+        {% block hero %}{% endblock %}
+        <!-- Main layout -->
+        <main class="container max-w-7xl grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-7 py-6 flex-1">
+            <div class="layout__content">
+                {% block content %}{% endblock %}
+            </div>
+            <aside class="layout__sidebar space-y-4">
+                {% block sidebar %}{% endblock %}
+            </aside>
+        </main>
+        <!-- Footer -->
+        <footer class="w-full border-t border-[var(--neutral-200)] bg-[var(--bg-footer)] text-[var(--footer-fg)]">
+            <div class="container max-w-7xl py-6 text-sm">
+                {% if instance.footer_text %}<p data-footer-text>{{ instance.footer_text }}</p>{% endif %}
+                <p class="text-[var(--footer-muted)]">
+                    {% trans "Powered by" %}
+                    {% if PROJECT_URL %}
+                        <a href="{{ PROJECT_URL }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="underline decoration-[var(--footer-fg)]/30 hover:decoration-[var(--footer-fg)]">{{ PROJECT_NAME }}</a>
+                    {% else %}
+                        {{ PROJECT_NAME }}
+                    {% endif %}
+                </p>
+            </div>
+        </footer>
+        {% block extra_js %}{% endblock %}
+    </body>
+</html>
