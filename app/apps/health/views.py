@@ -1,11 +1,19 @@
 from django.contrib import admin
+from django.core.exceptions import PermissionDenied
+from django.http import Http404, JsonResponse
+from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.http import require_GET, require_POST
 from django.views.generic import TemplateView
 from unfold.views import UnfoldModelAdminViewMixin
 
+from campaigns.models import Session
+from health import mentions
+from health.models import IgnoredTitle
 from health.wanted import create_url
 from health.wanted import wanted_pages as find_wanted_pages
+from pages import nav
 from pages.models import Page
 from setup.modules import HEALTH, module_required
 from setup.services import get_instance_settings
@@ -59,3 +67,106 @@ class WantedPagesView(UnfoldModelAdminViewMixin, TemplateView):
 def wanted_pages(request):
     view = WantedPagesView.as_view(model_admin=admin.site.get_model_admin(Page))
     return view(request)
+
+
+# ------------------------------------------------------------------ unlinked mentions
+#
+# What the panel of the editor asks (frontend/admin/unlinked-mentions.js).
+
+_KINDS = {"page": Page, "session": Session}
+
+
+def _may_edit(request, model) -> bool:
+    """Whether the user writes these texts (never, while their module is off)."""
+    model_admin = admin.site.get_model_admin(model)
+    return model_admin.has_change_permission(request) or (
+        model_admin.has_add_permission(request)
+    )
+
+
+def _id(value: str) -> int | None:
+    return int(value) if value.isdecimal() else None
+
+
+def _change_url(obj) -> str:
+    opts = obj._meta
+    url = reverse(f"admin:{opts.app_label}_{opts.model_name}_change", args=[obj.pk])
+    return f"{url}#unlinked-mentions"
+
+
+@require_POST
+@module_required(HEALTH)
+def unlinked_mentions(request):
+    """The mentions of the text being typed, by the page they name."""
+    kind = request.POST.get("kind", "")
+    model = _KINDS.get(kind)
+    if model is None:
+        raise Http404
+    if not _may_edit(request, model):
+        raise PermissionDenied
+    source = _id(request.POST.get("id", "")) if model is Page else None
+    text = request.POST.get("text", "").replace("\r\n", "\n")
+
+    found: dict[int, list] = {}
+    for mention in mentions.unlinked_mentions(text, source):
+        found.setdefault(mention.page_id, []).append(
+            {
+                "line": mention.line,
+                "ch": mention.ch,
+                "length": mention.length,
+                "written": mention.written,
+                "replacement": mention.replacement,
+                "before": mention.before,
+                "after": mention.after,
+            }
+        )
+    titles = dict(Page.objects.filter(pk__in=found).values_list("pk", "title"))
+    return JsonResponse(
+        {
+            "pages": [
+                {
+                    "id": pk,
+                    "title": titles[pk],
+                    "path": nav.path_of(pk),
+                    "mentions": rows,
+                }
+                for pk, rows in found.items()
+                if pk in titles
+            ]
+        }
+    )
+
+
+@require_POST
+@module_required(HEALTH)
+def ignore_title(request):
+    if not request.user.has_perm("pages.change_page"):
+        raise PermissionDenied
+    pk = _id(request.POST.get("page", ""))
+    if pk is None:
+        raise Http404
+    IgnoredTitle.objects.get_or_create(page=get_object_or_404(Page, pk=pk))
+    return JsonResponse({"ignored": pk})
+
+
+@require_GET
+@module_required(HEALTH)
+def citing_texts(request, pk: int):
+    """The pages and sessions that name a page without linking to it."""
+    if not request.user.has_perm("pages.change_page"):
+        raise PermissionDenied
+    page = get_object_or_404(Page, pk=pk)
+    sessions = Session.objects.all() if _may_edit(request, Session) else None
+    pages, found_sessions = mentions.citing(page, sessions)
+    return JsonResponse(
+        {
+            "results": [
+                {
+                    "kind": str(obj._meta.verbose_name),
+                    "name": obj.title if isinstance(obj, Page) else str(obj),
+                    "url": _change_url(obj),
+                }
+                for obj in [*pages, *found_sessions]
+            ]
+        }
+    )

@@ -23,7 +23,36 @@ calendar are left out while their module is off.
 
 The list is for staff accounts that may change pages.
 
+## Unlinked mentions
+
+A page title written as plain text, where a link could be: *Drakor* in a paragraph while the page
+*Drakor* exists. Under the editor of a page or of a session, *Unlinked mentions* lists them by the
+page they name, with the line and what surrounds each one.
+
+![The unlinked mentions under the editor](images/unlinked-mentions.webp)
+
+*Link* writes the `[[link]]` there, keeping the text as you wrote it. *Link all* links the first
+mention of each page, and one undo takes it all back. Nothing is changed until you save.
+
+On a page, those who may change it also see how many pages its text names without a link; the count
+leads to the list. *Pages that name it without a link*, below, works the other way round: after
+writing a page, it finds the pages and sessions where its name was already written, and opens their
+editors.
+
+What counts as a mention:
+
+- the title of a page, or one of its former addresses, as whole words; case and accents are ignored;
+- at least four letters or digits: shorter titles are too often words of the language;
+- in the text a reader sees: not in a link, in code, in a heading or in a GM note;
+- a page the text already links to is not listed again: one link is enough.
+
+Translations are not searched, and a name cut over two lines is not found. A title that is also a
+common word can be left out with *Ignore this title*, for the whole wiki; delete it under *Ignored
+titles*, in the admin menu under *Pages*, to report it again.
+
+The mentions are for staff accounts that may change pages (sessions: that may change sessions).
+
 ## Turn it off
 
-`ENABLE_HEALTH=false`, or *Instance settings*. The list leaves the admin and its address answers
-"not found"; missing links stay red in the texts.
+`ENABLE_HEALTH=false`, or *Instance settings*. The lists leave the admin and their addresses answer
+"not found"; missing links stay red in the texts, and the ignored titles are kept.

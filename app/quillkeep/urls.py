@@ -59,6 +59,21 @@ def shared():
             admin.site.admin_view(health_views.wanted_pages),
             name="health-wanted-pages",
         ),
+        path(
+            "admin/health/unlinked-mentions/",
+            admin.site.admin_view(health_views.unlinked_mentions),
+            name="health-unlinked-mentions",
+        ),
+        path(
+            "admin/health/unlinked-mentions/ignore/",
+            admin.site.admin_view(health_views.ignore_title),
+            name="health-ignore-title",
+        ),
+        path(
+            "admin/health/unlinked-mentions/citing/<int:pk>/",
+            admin.site.admin_view(health_views.citing_texts),
+            name="health-citing",
+        ),
         path("admin/login/", redirect_to_allauth_login),
         path("admin/", admin.site.urls),
         path(

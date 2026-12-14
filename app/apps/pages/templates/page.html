@@ -29,6 +29,13 @@
                 {% endfor %}
             </div>
         {% endif %}
+        {% if unlinked_mentions %}
+            <p class="unlinked-mentions muted text-sm not-prose mt-3">
+                <a href="{% url 'admin:pages_page_change' page.pk %}#unlinked-mentions">
+                    {% blocktrans count count=unlinked_mentions %}{{ count }} unlinked mention{% plural %}{{ count }} unlinked mentions{% endblocktrans %}
+                </a>
+            </p>
+        {% endif %}
         <hr class="my-6">
         <div class="page-content"{% if page.translation_missing %} lang="{{ instance.default_language }}"{% endif %}>{% page_markdown page request %}</div>
     </article>

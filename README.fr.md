@@ -25,7 +25,7 @@ configuration.
 
 ## Fonctionnalités
 
-- **Pages** en Markdown, en arborescence, avec étiquettes, relations, et liens `[[Titre]]` avec aperçu et rétroliens, comme dans Obsidian, et un historique pour comparer et restaurer
+- **Pages** en Markdown, en arborescence, avec étiquettes, relations, et liens `[[Titre]]` avec aperçu, rétroliens et mentions sans lien, comme dans Obsidian, et un historique pour comparer et restaurer
 - **Notes du MJ** dans une page, retirées par le serveur pour tous les autres
 - **Cartes** à partir de vos images, avec des marqueurs reliés aux pages
 - **Un graphe des connexions** autour de chaque page et pour tout le wiki, filtrable par relation ou période

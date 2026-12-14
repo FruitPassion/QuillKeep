@@ -35,3 +35,6 @@ links = Version("links:version")
 # What the connection graph is made of, besides the pages themselves: links, relations, tags,
 # dates (see network.graph).
 graph = Version("graph:version")
+
+# The titles whose mentions are not reported (see health.mentions).
+ignored_titles = Version("health:ignored")

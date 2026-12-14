@@ -45,6 +45,9 @@ image.
 
 The older form, `!page:Label:slug`, still works.
 
+A title written without brackets is not a link: the editor lists these
+[unlinked mentions](health.md#unlinked-mentions) and links them for you.
+
 ### Mentioned in
 
 Below a page or a folder, *Mentioned in* lists the pages and the [sessions](campaigns.md) whose

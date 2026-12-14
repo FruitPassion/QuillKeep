@@ -5,15 +5,31 @@ from django.views.decorators.http import require_GET
 from accounts.roles import can_see_gm_notes
 from campaigns.links import sessions_mentioning
 from core.utils.markdown import render_markdown, strip_gm_notes
+from health import mentions
+from multilingual import context as content_language
 from multilingual.decorators import content_language_from_query
 from pages import access
 from pages import search as page_search
 from pages.models import Page, Relation, Tag
 from pages.services import pages_mentioning, resolve_page_by_path_for_user
 from pages.utils import extract_first_image_url, extract_first_paragraph
-from setup.modules import CALENDAR, CAMPAIGNS, is_enabled
+from setup.modules import CALENDAR, CAMPAIGNS, HEALTH, is_enabled
 from timeline.models import CalendarEntry
 from timeline.utils import instant_labels
+
+
+def _unlinked_mentions(page, request) -> int:
+    """How many pages the text names without linking to them, for whoever can link them."""
+    if not (
+        is_enabled(HEALTH, request)
+        and request.user.has_perm("pages.change_page")
+        and page.can_edit(request.user)
+    ):
+        return 0
+    text = page.content_md
+    if content_language.active():  # the editor works on the main language
+        text = Page.objects.values_list("content_md", flat=True).get(pk=page.pk)
+    return mentions.count_for(page, text)
 
 
 @require_GET
@@ -68,6 +84,7 @@ def page_detail(request, path=""):
         "calendar_entries": calendar_entries,
         "backlink_pages": pages_mentioning(page, request.user),
         "backlink_sessions": backlink_sessions,
+        "unlinked_mentions": 0 if is_folder else _unlinked_mentions(page, request),
     }
     template = "folder.html" if is_folder else "page.html"
     return render(request, template, ctx)

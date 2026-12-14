@@ -3,6 +3,7 @@ import re
 import threading
 import xml.etree.ElementTree as etree
 from html import escape
+from html.parser import HTMLParser
 
 import bleach
 from django.core.cache import cache as django_cache
@@ -508,6 +509,67 @@ def links_written_in(md_text: str) -> tuple[list, list]:
     md = _converter(gm_notes=False)
     md.convert(md_text)
     return md.mentions, md.wikilinks
+
+
+# Characters of the private use planes, put around a span to find it again in the HTML.
+_OPENING_MARK, _CLOSING_MARK = 0xF0000, 0x100000
+MAX_MARKED_SPANS = 0xFFFD
+# Where a [[link]] cannot be written, or would not be read as one.
+_NOT_PROSE = {"a", "code", "pre", "h1", "h2", "h3", "h4", "h5", "h6"}
+
+
+class _MarkFinder(HTMLParser):
+    """The marks met in the text of the prose (not in attributes, comments, code or links)."""
+
+    def __init__(self):
+        super().__init__()
+        self.excluded = self.cells = 0
+        self.opened: dict[int, bool] = {}  # index -> is it in a table
+        self.closed: set[int] = set()
+
+    def handle_starttag(self, tag, attrs):
+        self.excluded += tag in _NOT_PROSE
+        self.cells += tag in ("td", "th")
+
+    def handle_endtag(self, tag):
+        self.excluded -= tag in _NOT_PROSE
+        self.cells -= tag in ("td", "th")
+
+    def handle_data(self, data):
+        if self.excluded:
+            return
+        for char in data:
+            code = ord(char)
+            if _OPENING_MARK <= code < _OPENING_MARK + MAX_MARKED_SPANS:
+                self.opened[code - _OPENING_MARK] = self.cells > 0
+            elif _CLOSING_MARK <= code < _CLOSING_MARK + MAX_MARKED_SPANS:
+                self.closed.add(code - _CLOSING_MARK)
+
+
+def spans_in_prose(md_text: str, spans: list[tuple[int, int]]) -> dict[int, bool]:
+    """Which of the ``spans`` (ordered, not overlapping) of a text are prose for a reader without
+    GM rights: ``{index of the span: is it in a table}``.
+
+    Out: what is in a GM note, in code, in a link or in a heading. Said by the converter itself,
+    so that it cannot disagree with what is shown.
+    """
+    spans = spans[:MAX_MARKED_SPANS]
+    if not spans:
+        return {}
+    parts, last = [], 0
+    for index, (start, end) in enumerate(spans):
+        parts += [
+            md_text[last:start],
+            chr(_OPENING_MARK + index),
+            md_text[start:end],
+            chr(_CLOSING_MARK + index),
+        ]
+        last = end
+    parts.append(md_text[last:])
+    finder = _MarkFinder()
+    finder.feed(_converter(gm_notes=False).convert("".join(parts)))
+    finder.close()
+    return {i: cell for i, cell in finder.opened.items() if i in finder.closed}
 
 
 def _render(md_text: str, gm_notes: bool, source: int | None = None) -> str:

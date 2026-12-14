@@ -111,6 +111,7 @@ class RelationOutInline(TranslationInlineMixin, TabularInline):
 @admin.register(Page)
 class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
     translation_fieldset_classes = ("tab",)
+    unlinked_mentions = "page"
     form = PageAdminForm
     actions_list = ["open_tree"]
     inlines = [RelationOutInline]

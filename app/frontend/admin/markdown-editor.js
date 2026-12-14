@@ -138,6 +138,14 @@ function initEditor(textarea) {
 
     completeWikilinks(editor.codemirror);
 
+    // Set by the server on the text of pages and sessions, while the health module is on.
+    const kind = textarea.dataset.unlinkedMentions;
+    if (kind) {
+        import("./unlinked-mentions.js").then(({ initUnlinkedMentions }) =>
+            initUnlinkedMentions(editor, textarea, { kind, csrfToken: getCsrfToken }),
+        );
+    }
+
     // The editor is often created inside a hidden tab / folded inline row (display: none): CodeMirror
     // cannot measure it and draws nothing until the first click. Redraw when it becomes visible.
     const container = editor.codemirror.getWrapperElement();

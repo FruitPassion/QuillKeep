@@ -41,6 +41,7 @@ class SessionAdmin(
     CampaignsModuleAdmin, TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin
 ):
     translation_fieldset_classes = ("tab",)
+    unlinked_mentions = "session"
     list_display = ("__str__", "campaign", "date", "created_by")
     list_filter = ("campaign",)
     search_fields = ("title", "content_md")

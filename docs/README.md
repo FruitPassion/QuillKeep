@@ -12,7 +12,7 @@
 
 - [Writing pages](writing-pages.md): Markdown, links, images, GM notes
 - [Organising the wiki](organising.md): page tree, navigation, tags, relations, visibility
-- [Wiki health](health.md): the pages that are linked to but not written yet
+- [Wiki health](health.md): the pages that are linked to but not written yet, and the names written without a link
 - [Connection graph](graph.md): how pages connect, around each page and for the whole wiki
 - [Maps](maps.md)
 - [Calendar](calendar.md)

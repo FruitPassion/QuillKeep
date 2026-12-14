@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 11:29+0100\n"
+"POT-Creation-Date: 2026-12-14 15:17+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: frontend/admin/dialogs.js:24 frontend/admin/markdown-editor.js:307
+#: frontend/admin/dialogs.js:24 frontend/admin/markdown-editor.js:315
 msgid "Close"
 msgstr "Fermer"
 
@@ -26,7 +26,7 @@ msgstr "Rechercher…"
 msgid "Select an item"
 msgstr "Sélectionner un élément"
 
-#: frontend/admin/dialogs.js:96 frontend/admin/markdown-editor.js:342
+#: frontend/admin/dialogs.js:96 frontend/admin/markdown-editor.js:350
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -58,7 +58,7 @@ msgstr "Erreur lors de l’aperçu."
 msgid "Insert an image (size/position)"
 msgstr "Insérer une image (taille/position)"
 
-#: frontend/admin/markdown-editor.js:102 frontend/admin/markdown-editor.js:168
+#: frontend/admin/markdown-editor.js:102 frontend/admin/markdown-editor.js:176
 msgid "Insert a map"
 msgstr "Insérer une carte"
 
@@ -66,7 +66,7 @@ msgstr "Insérer une carte"
 msgid "GM note (only game masters see it)"
 msgstr "Note du MJ (seuls les MJ la voient)"
 
-#: frontend/admin/markdown-editor.js:114 frontend/admin/markdown-editor.js:180
+#: frontend/admin/markdown-editor.js:114 frontend/admin/markdown-editor.js:188
 msgid "Mention a page"
 msgstr "Mentionner une page"
 
@@ -82,104 +82,104 @@ msgstr "Aperçu complet (serveur)"
 msgid "Full screen"
 msgstr "Plein écran"
 
-#: frontend/admin/markdown-editor.js:157
+#: frontend/admin/markdown-editor.js:165
 msgid "Could not load the list."
 msgstr "Impossible de charger la liste."
 
-#: frontend/admin/markdown-editor.js:162
+#: frontend/admin/markdown-editor.js:170
 msgid "No map available."
 msgstr "Aucune carte disponible."
 
-#: frontend/admin/markdown-editor.js:162
+#: frontend/admin/markdown-editor.js:170
 msgid "No page available."
 msgstr "Aucune page disponible."
 
-#: frontend/admin/markdown-editor.js:169
+#: frontend/admin/markdown-editor.js:177
 msgid "Filter maps…"
 msgstr "Filtrer les cartes…"
 
-#: frontend/admin/markdown-editor.js:181
+#: frontend/admin/markdown-editor.js:189
 msgid "Filter pages…"
 msgstr "Filtrer les pages…"
 
-#: frontend/admin/markdown-editor.js:262 frontend/admin/markdown-editor.js:295
+#: frontend/admin/markdown-editor.js:270 frontend/admin/markdown-editor.js:303
 msgid "GM note"
 msgstr "Note du MJ"
 
-#: frontend/admin/markdown-editor.js:263
+#: frontend/admin/markdown-editor.js:271
 msgid "Text for the game master."
 msgstr "Texte pour le MJ."
 
-#: frontend/admin/markdown-editor.js:280
+#: frontend/admin/markdown-editor.js:288
 msgid "Links to pages"
 msgstr "Liens vers des pages"
 
-#: frontend/admin/markdown-editor.js:281 frontend/admin/markdown-editor.js:282
-#: frontend/admin/markdown-editor.js:283 frontend/admin/markdown-editor.js:284
+#: frontend/admin/markdown-editor.js:289 frontend/admin/markdown-editor.js:290
+#: frontend/admin/markdown-editor.js:291 frontend/admin/markdown-editor.js:292
 msgid "Title"
 msgstr "Titre"
 
-#: frontend/admin/markdown-editor.js:281
+#: frontend/admin/markdown-editor.js:289
 msgid "typing [[ lists the pages"
 msgstr "taper [[ affiche la liste des pages"
 
-#: frontend/admin/markdown-editor.js:282
+#: frontend/admin/markdown-editor.js:290
 msgid "shown text"
 msgstr "texte affiché"
 
-#: frontend/admin/markdown-editor.js:283
+#: frontend/admin/markdown-editor.js:291
 msgid "Heading"
 msgstr "Section"
 
-#: frontend/admin/markdown-editor.js:283
+#: frontend/admin/markdown-editor.js:291
 msgid "a heading of the page"
 msgstr "une section de la page"
 
-#: frontend/admin/markdown-editor.js:284
+#: frontend/admin/markdown-editor.js:292
 msgid "Folder"
 msgstr "Dossier"
 
-#: frontend/admin/markdown-editor.js:284
+#: frontend/admin/markdown-editor.js:292
 msgid "when two pages share a title"
 msgstr "quand deux pages ont le même titre"
 
-#: frontend/admin/markdown-editor.js:285
+#: frontend/admin/markdown-editor.js:293
 msgid "Images (attr_list)"
 msgstr "Images (attr_list)"
 
-#: frontend/admin/markdown-editor.js:287
+#: frontend/admin/markdown-editor.js:295
 msgid "Alignment (text wrapping)"
 msgstr "Alignement (habillage du texte)"
 
-#: frontend/admin/markdown-editor.js:288
+#: frontend/admin/markdown-editor.js:296
 msgid "image on the left, text on the right"
 msgstr "image à gauche, texte à droite"
 
-#: frontend/admin/markdown-editor.js:289
+#: frontend/admin/markdown-editor.js:297
 msgid "image on the right, text on the left"
 msgstr "image à droite, texte à gauche"
 
-#: frontend/admin/markdown-editor.js:290
+#: frontend/admin/markdown-editor.js:298
 msgid "Centering (no wrapping)"
 msgstr "Centrage (pas d’habillage)"
 
-#: frontend/admin/markdown-editor.js:292
+#: frontend/admin/markdown-editor.js:300
 msgid "Width"
 msgstr "Largeur"
 
-#: frontend/admin/markdown-editor.js:294
+#: frontend/admin/markdown-editor.js:302
 msgid "etc. - % through classes"
 msgstr "etc. - % via classes"
 
-#: frontend/admin/markdown-editor.js:296
+#: frontend/admin/markdown-editor.js:304
 msgid "Optional title"
 msgstr "Titre facultatif"
 
-#: frontend/admin/markdown-editor.js:297
+#: frontend/admin/markdown-editor.js:305
 msgid "text, only visible to game masters"
 msgstr "texte, visible des MJ uniquement"
 
-#: frontend/admin/markdown-editor.js:299
+#: frontend/admin/markdown-editor.js:307
 msgid ""
 "The note ends at the line that only holds :::. Without it, the note runs to "
 "the end of the page."
@@ -187,80 +187,80 @@ msgstr ""
 "La note se termine à la ligne qui ne contient que :::. Sans elle, la note va "
 "jusqu'à la fin de la page."
 
-#: frontend/admin/markdown-editor.js:300
+#: frontend/admin/markdown-editor.js:308
 msgid "Examples"
 msgstr "Exemples"
 
-#: frontend/admin/markdown-editor.js:304
+#: frontend/admin/markdown-editor.js:312
 msgid "Help: syntax & attributes"
 msgstr "Aide : syntaxes & attributs"
 
-#: frontend/admin/markdown-editor.js:315
+#: frontend/admin/markdown-editor.js:323
 msgid "Image description"
 msgstr "Description de l'image"
 
-#: frontend/admin/markdown-editor.js:316
+#: frontend/admin/markdown-editor.js:324
 msgid "e.g. 320"
 msgstr "ex : 320"
 
-#: frontend/admin/markdown-editor.js:323
+#: frontend/admin/markdown-editor.js:331
 msgid "Left (text on the right)"
 msgstr "Gauche (texte à droite)"
 
-#: frontend/admin/markdown-editor.js:324
+#: frontend/admin/markdown-editor.js:332
 msgid "Right (text on the left)"
 msgstr "Droite (texte à gauche)"
 
-#: frontend/admin/markdown-editor.js:325
+#: frontend/admin/markdown-editor.js:333
 msgid "Centered (no wrapping)"
 msgstr "Centrée (pas d’habillage)"
 
-#: frontend/admin/markdown-editor.js:334
+#: frontend/admin/markdown-editor.js:342
 msgid "Width (px)"
 msgstr "Largeur (px)"
 
-#: frontend/admin/markdown-editor.js:334
+#: frontend/admin/markdown-editor.js:342
 msgid "…or width (%)"
 msgstr "…ou largeur (%)"
 
-#: frontend/admin/markdown-editor.js:336
+#: frontend/admin/markdown-editor.js:344
 msgid "File"
 msgstr "Fichier"
 
-#: frontend/admin/markdown-editor.js:337
+#: frontend/admin/markdown-editor.js:345
 msgid "Alternative text (alt)"
 msgstr "Texte alternatif (alt)"
 
-#: frontend/admin/markdown-editor.js:339
+#: frontend/admin/markdown-editor.js:347
 msgid "Position"
 msgstr "Position"
 
-#: frontend/admin/markdown-editor.js:343
+#: frontend/admin/markdown-editor.js:351
 msgid "Upload & insert"
 msgstr "Envoyer & insérer"
 
-#: frontend/admin/markdown-editor.js:344
+#: frontend/admin/markdown-editor.js:352
 msgid "Insert an image"
 msgstr "Insérer une image"
 
-#: frontend/admin/markdown-editor.js:349
+#: frontend/admin/markdown-editor.js:357
 msgid "Choose an image file."
 msgstr "Choisissez un fichier image."
 
-#: frontend/admin/markdown-editor.js:354
+#: frontend/admin/markdown-editor.js:362
 msgid "Uploading…"
 msgstr "Envoi…"
 
-#: frontend/admin/markdown-editor.js:370
+#: frontend/admin/markdown-editor.js:378
 msgid "Image upload failed."
 msgstr "Échec de l'envoi de l'image."
 
-#: frontend/admin/markdown-editor.js:394
+#: frontend/admin/markdown-editor.js:402
 #, javascript-format
 msgid "Upload failed (%s)"
 msgstr "Échec de l'envoi (%s)"
 
-#: frontend/admin/markdown-editor.js:398
+#: frontend/admin/markdown-editor.js:406
 msgid "Unexpected upload response (filePath/url missing)."
 msgstr "Réponse d'envoi inattendue (filePath/url manquant)."
 
@@ -301,6 +301,66 @@ msgstr "L'aperçu n'a pas pu être mis à jour."
 #: frontend/admin/theme-preview.js:319
 msgid "Exit full screen"
 msgstr "Quitter le plein écran"
+
+#: frontend/admin/unlinked-mentions.js:37
+#: frontend/admin/unlinked-mentions.js:64
+msgid "Unlinked mentions"
+msgstr "Mentions sans lien"
+
+#: frontend/admin/unlinked-mentions.js:65
+#: frontend/admin/unlinked-mentions.js:171
+msgid "Could not look for mentions."
+msgstr "Impossible de chercher les mentions."
+
+#: frontend/admin/unlinked-mentions.js:92
+msgid "This title could not be ignored."
+msgstr "Impossible d’ignorer ce titre."
+
+#: frontend/admin/unlinked-mentions.js:102
+#, javascript-format
+msgid "Line %s"
+msgstr "Ligne %s"
+
+#: frontend/admin/unlinked-mentions.js:110
+msgid "Link"
+msgstr "Lier"
+
+#: frontend/admin/unlinked-mentions.js:115
+#, javascript-format
+msgid "Unlinked mentions (%s)"
+msgstr "Mentions sans lien (%s)"
+
+#: frontend/admin/unlinked-mentions.js:117
+msgid "No page is named without a link."
+msgstr "Aucune page n’est citée sans lien."
+
+#: frontend/admin/unlinked-mentions.js:120
+msgid "Link all"
+msgstr "Tout lier"
+
+#: frontend/admin/unlinked-mentions.js:127
+msgid "Ignore this title"
+msgstr "Ignorer ce titre"
+
+#: frontend/admin/unlinked-mentions.js:127
+msgid "Never report it again, in any text."
+msgstr "Ne plus le signaler, dans aucun texte."
+
+#: frontend/admin/unlinked-mentions.js:151
+msgid "Search the wiki"
+msgstr "Chercher dans le wiki"
+
+#: frontend/admin/unlinked-mentions.js:153
+msgid "Searching…"
+msgstr "Recherche…"
+
+#: frontend/admin/unlinked-mentions.js:167
+msgid "No text names it without a link."
+msgstr "Aucun texte ne la cite sans lien."
+
+#: frontend/admin/unlinked-mentions.js:175
+msgid "Pages that name it without a link"
+msgstr "Pages qui la citent sans lien"
 
 #: frontend/admin/unsaved-guard.js:28
 msgid "Leave without saving?"

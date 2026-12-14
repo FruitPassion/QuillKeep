@@ -23,7 +23,7 @@ wiki, and everything about it (name, logo, colours, who can sign in) is configur
 
 ## Features
 
-- **Pages** in Markdown, in a tree, with tags, relations, and `[[Title]]` links with previews and backlinks, as in Obsidian, and a history to compare and restore
+- **Pages** in Markdown, in a tree, with tags, relations, and `[[Title]]` links with previews, backlinks and unlinked mentions, as in Obsidian, and a history to compare and restore
 - **GM notes** inside a page, removed on the server for everyone but game masters
 - **Maps** from your own images, with markers linked to pages
 - **A connection graph** around each page and for the whole wiki, filtered by relation or period

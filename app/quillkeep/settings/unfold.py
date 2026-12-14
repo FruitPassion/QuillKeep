@@ -140,6 +140,13 @@ UNFOLD = {
                         module="health",
                         namespace="",
                     ),
+                    _item(
+                        _("Ignored titles"),
+                        "visibility_off",
+                        "health_ignoredtitle_changelist",
+                        "health.view_ignoredtitle",
+                        module="health",
+                    ),
                 ],
             },
             {

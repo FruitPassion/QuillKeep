@@ -21,11 +21,15 @@ from core.widgets import MarkdownEditorWidget
 from multilingual.models import Translation
 from notifications.utils import log_change
 from pages.models import Page, PageRevision
+from setup.modules import HEALTH, is_enabled
 from timeline.models import CalendarEntry
 
 
 class MarkdownAdminMixin:
     """Markdown editor (EasyMDE) on every `*_md` text field of the model."""
+
+    # "page" or "session": the editor of "content_md" lists its unlinked mentions.
+    unlinked_mentions: str | None = None
 
     def formfield_for_dbfield(self, db_field, request, **kwargs):
         if (
@@ -33,6 +37,14 @@ class MarkdownAdminMixin:
             and db_field.get_internal_type() == "TextField"
         ):
             kwargs["widget"] = MarkdownEditorWidget
+            if (
+                self.unlinked_mentions
+                and db_field.name == "content_md"
+                and is_enabled(HEALTH, request)
+            ):
+                kwargs["widget"] = MarkdownEditorWidget(
+                    {"data-unlinked-mentions": self.unlinked_mentions}
+                )
         return super().formfield_for_dbfield(db_field, request, **kwargs)
 
 

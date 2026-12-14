@@ -170,6 +170,21 @@ def find(query: str, limit: int = 200) -> list[int]:
         return [pk for (pk,) in cursor.fetchall()]
 
 
+def find_phrases(phrases: list[list[str]], limit: int = 200) -> list[int]:
+    """The ids of the pages whose text, in the main language, holds one of the phrases (each a
+    list of words), best match first."""
+    expression = " OR ".join(f'"{" ".join(words)}"' for words in phrases if words)
+    if not expression:
+        return []
+    with connection.cursor() as cursor:
+        cursor.execute(
+            f"SELECT page_id FROM {TABLE} WHERE {TABLE} MATCH %s AND lang = %s "
+            "ORDER BY rank LIMIT %s",
+            [f"body : ({expression})", indexed_languages()[0], limit],
+        )
+        return [pk for (pk,) in cursor.fetchall()]
+
+
 def snippets(query: str, ids) -> dict:
     """``{page id: HTML excerpt}`` for those pages only: building an excerpt is the costly part
     of a search, so it is done for what is shown, not for everything found."""
