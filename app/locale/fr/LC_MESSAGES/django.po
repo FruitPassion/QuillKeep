@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:16+0100\n"
+"POT-Creation-Date: 2026-12-14 16:19+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -225,7 +225,7 @@ msgstr "Contenu (Markdown)"
 #: apps/campaigns/templates/campaign_list.html:11 apps/setup/forms.py:121
 #: apps/setup/models.py:286 apps/setup/status.py:148
 #: quillkeep/settings/unfold.py:161 quillkeep/settings/unfold.py:166
-#: templates/base.html:72
+#: templates/partials/nav_links.html:11
 msgid "Campaigns"
 msgstr "Campagnes"
 
@@ -382,7 +382,7 @@ msgstr "Erreurs de suppression dans la base de données : "
 msgid "Rescan usages - Markdown images"
 msgstr "Rescanner les utilisations - Images Markdown"
 
-#: apps/core/admin_site.py:8 templates/base.html:149
+#: apps/core/admin_site.py:8 templates/base.html:95
 msgid "Administration"
 msgstr "Administration"
 
@@ -745,7 +745,7 @@ msgstr "Éditeur de carte"
 #: apps/maps/templates/maps/map_list.html:12 apps/setup/forms.py:133
 #: apps/setup/models.py:300 apps/setup/status.py:150
 #: quillkeep/settings/unfold.py:182 quillkeep/settings/unfold.py:187
-#: templates/base.html:81
+#: templates/partials/nav_links.html:20
 msgid "Maps"
 msgstr "Cartes"
 
@@ -897,7 +897,8 @@ msgstr "Traductions"
 
 #: apps/network/apps.py:8 apps/network/templates/network/graph.html:4
 #: apps/network/templates/network/graph.html:17 apps/setup/forms.py:146
-#: apps/setup/models.py:315 apps/setup/status.py:152 templates/base.html:99
+#: apps/setup/models.py:315 apps/setup/status.py:152
+#: templates/partials/nav_links.html:38
 msgid "Connection graph"
 msgstr "Graphe des connexions"
 
@@ -1098,7 +1099,7 @@ msgstr ""
 
 #: apps/notifications/apps.py:8 apps/notifications/models.py:22
 #: apps/notifications/templates/notifications.html:4
-#: apps/notifications/templates/notifications.html:7 templates/base.html:106
+#: apps/notifications/templates/notifications.html:7 templates/base.html:82
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -1654,12 +1655,12 @@ msgstr "Mises à jour"
 #: apps/pages/templates/search.html:4 apps/pages/templates/search.html:7
 #: apps/pages/templates/search.html:11 apps/pages/templates/search.html:22
 #: apps/setup/status.py:443 templates/404.html:11 templates/404.html:13
-#: templates/base.html:175
+#: templates/base.html:121
 msgid "Search"
 msgstr "Recherche"
 
 #: apps/pages/templates/search.html:19 templates/404.html:12
-#: templates/base.html:172
+#: templates/base.html:118
 msgid "Search…"
 msgstr "Recherche…"
 
@@ -2008,7 +2009,7 @@ msgstr "Les campagnes et leurs séances."
 #: apps/timeline/templates/calendar.html:15
 #: apps/timeline/templates/calendar_overview.html:4
 #: apps/timeline/templates/calendar_overview.html:9
-#: quillkeep/settings/unfold.py:203 templates/base.html:90
+#: quillkeep/settings/unfold.py:203 templates/partials/nav_links.html:29
 msgid "Calendar"
 msgstr "Calendrier"
 
@@ -3330,7 +3331,7 @@ msgstr ""
 #: templates/403.html:10 templates/account/invitation_invalid.html:8
 #: templates/account/login.html:10 templates/account/login.html:69
 #: templates/account/signup.html:74 templates/account/signup_closed.html:19
-#: templates/base.html:163
+#: templates/base.html:109
 msgid "Login"
 msgstr "Connexion"
 
@@ -3477,34 +3478,38 @@ msgstr "Se déconnecter"
 msgid "Fantasy, Wiki, Role-playing games, Campaigns, Calendar, RPG, TTRPG"
 msgstr "Fantasy, Wiki, Jeux de rôle, Campagnes, Calendrier, RPG, TTRPG"
 
-#: templates/base.html:57
+#: templates/base.html:62
+msgid "Menu"
+msgstr "Menu"
+
+#: templates/base.html:68
 #, python-format
 msgid "%(name)s logo"
 msgstr "Logo de %(name)s"
 
-#: templates/base.html:59
+#: templates/base.html:70
 msgid "Home"
 msgstr "Accueil"
 
-#: templates/base.html:111
+#: templates/base.html:87
 msgid " unread notification(s)"
 msgstr " notification(s) non lue(s)"
 
-#: templates/base.html:119
-msgid "Toggle theme"
-msgstr "Changer le thème"
-
-#: templates/base.html:131
-msgid "Change language"
-msgstr "Changer de langue"
-
-#: templates/base.html:157
+#: templates/base.html:103
 msgid "Logout"
 msgstr "Déconnexion"
 
-#: templates/base.html:197
+#: templates/base.html:146
 msgid "Powered by"
 msgstr "Propulsé par"
+
+#: templates/partials/nav_links.html:45
+msgid "Toggle theme"
+msgstr "Changer le thème"
+
+#: templates/partials/nav_links.html:57
+msgid "Change language"
+msgstr "Changer de langue"
 
 #: templates/partials/translation_notice.html:8
 #, python-format

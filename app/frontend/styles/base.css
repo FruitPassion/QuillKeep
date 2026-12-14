@@ -274,6 +274,74 @@
     align-self: start;
 }
 
+@media (min-width: 1024px) {
+    /* It scrolls by itself: its end is reachable however long the article is. */
+    .layout__sidebar {
+        max-height: calc(100vh - 2 * var(--sidebar-top));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+/* =====================
+   Navigation drawer (narrow screens, with scripts: see js/common/nav-drawer.js)
+===================== */
+.nav-toggle,
+.nav-backdrop,
+.drawer-modules {
+    display: none;
+}
+
+.header-modules {
+    display: contents;
+}
+
+@media (max-width: 1023.98px) {
+    .js .nav-toggle {
+        display: inline-flex;
+    }
+
+    .js .layout__sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        align-self: stretch; /* the whole height, however short the list */
+        z-index: 1100; /* above the controls of a map */
+        width: min(85vw, 320px);
+        padding: 1rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--bg);
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease, visibility 0.2s;
+    }
+
+    .js.nav-open {
+        overflow: hidden;
+    }
+
+    .js.nav-open .layout__sidebar {
+        visibility: visible;
+        transform: none;
+        box-shadow: 0 0 2rem rgb(0 0 0 / 0.3);
+    }
+
+    .js.nav-open .nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1099;
+        background: rgb(0 0 0 / 0.45);
+    }
+}
+
+/* No drawer to open: nothing but the links that the header already shows. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+    .js body:not(:has(.layout__sidebar > :not(.drawer-modules))) .nav-toggle {
+        display: none;
+    }
+}
+
 /* ====================
    Header
 ===================== */
@@ -310,6 +378,42 @@ header .ml-auto {
     header form[role="search"] input[type="search"] {
         width: 100%;
         /* override w-44 / sm:w-56 */
+    }
+
+    /* With the drawer, the modules are in it and the header holds on one row: menu, logo,
+       search, account. */
+    .js .header-modules {
+        display: none;
+    }
+
+    .js .drawer-modules {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.5rem;
+        border-radius: var(--radius-md);
+        background: var(--bg-header);
+        color: var(--header-fg);
+    }
+
+    .js .drawer-modules .lang-menu {
+        right: auto;
+        left: 0;
+    }
+
+    .js header .ml-auto {
+        flex: 1;
+        min-width: 0;
+        flex-wrap: nowrap;
+        gap: 0.25rem;
+    }
+
+    .js header form[role="search"] {
+        order: -1;
+        flex: 1;
+        min-width: 0;
+        margin-top: 0;
     }
 }
 

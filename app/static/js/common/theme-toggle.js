@@ -15,10 +15,12 @@
     const stored = localStorage.getItem(STORAGE_KEY);
     applyTheme(stored || (prefersDark.matches ? 'dark' : 'light'));
 
-    document.getElementById('theme-toggle')?.addEventListener('click', function() {
-        const next = root.classList.contains('dark') ? 'light' : 'dark';
-        applyTheme(next);
-        localStorage.setItem(STORAGE_KEY, next);
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+        button.addEventListener('click', function() {
+            const next = root.classList.contains('dark') ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem(STORAGE_KEY, next);
+        });
     });
 
     if (!stored) {

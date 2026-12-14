@@ -1,0 +1,71 @@
+{% load i18n %}
+{% comment %}
+    The modules, the theme and the language: in the header, and again at the top of the drawer,
+    which shows them on a narrow screen.
+{% endcomment %}
+{% if instance.campaigns_enabled or preview_mode %}
+    <a href="{% url 'campaign-list' %}"
+       data-nav="campaigns"
+       {% if not instance.campaigns_enabled %}hidden{% endif %}
+       class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+       aria-label="{% trans "Campaigns" %}">
+        <i class="fa-solid fa-book"></i>
+    </a>
+{% endif %}
+{% if instance.maps_enabled or preview_mode %}
+    <a href="{% url 'map-list' %}"
+       data-nav="maps"
+       {% if not instance.maps_enabled %}hidden{% endif %}
+       class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+       aria-label="{% trans "Maps" %}">
+        <i class="fa-solid fa-map"></i>
+    </a>
+{% endif %}
+{% if instance.calendar_enabled or preview_mode %}
+    <a href="{% url 'calendar' %}"
+       data-nav="calendar"
+       {% if not instance.calendar_enabled %}hidden{% endif %}
+       class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+       aria-label="{% trans "Calendar" %}">
+        <i class="fa-solid fa-calendar"></i>
+    </a>
+{% endif %}
+{% if instance.network_enabled or preview_mode %}
+    <a href="{% url 'graph' %}"
+       data-nav="graph"
+       {% if not instance.network_enabled %}hidden{% endif %}
+       class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+       aria-label="{% trans "Connection graph" %}">
+        <i class="fa-solid fa-circle-nodes"></i>
+    </a>
+{% endif %}
+<button data-theme-toggle
+        class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+        type="button"
+        aria-label="{% trans "Toggle theme" %}">
+    <span class="light-label hidden dark:inline"><i class="fa-solid fa-moon text-lg"></i></span>
+    <span class="dark-label inline dark:hidden"><i class="fa-solid fa-sun text-lg"></i></span>
+</button>
+{# Links, not a form: a form needs a CSRF token, which would make every page different for each visitor (and not shareable by a cache). #}
+{% if instance.multilingual_enabled or preview_mode %}
+<div class="relative" data-nav="language"{% if not instance.multilingual_enabled %} hidden{% endif %}>
+    {% get_current_language as LANGUAGE_CODE %}
+    {% get_available_languages as LANGUAGES %}
+    <button type="button"
+            class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+            onclick="this.nextElementSibling.classList.toggle('hidden')"
+            aria-label="{% trans 'Change language' %}">
+        <i class="fa-solid fa-globe"></i>
+    </button>
+    <div class="lang-menu absolute right-0 mt-2 hidden bg-[var(--bg)] text-[var(--text)] border border-white/10 rounded-lg shadow-lg z-50">
+        {% for lang in LANGUAGES %}
+            <a href="{% url 'switch-language' lang.0 %}?next={{ request.get_full_path|urlencode }}"
+               rel="nofollow"
+               hreflang="{{ lang.0 }}"
+               class="block w-full text-left px-4 py-2 text-sm hover:bg-white/10 {% if lang.0 == LANGUAGE_CODE %}opacity-50{% endif %}">
+                {{ lang.1 }}
+            </a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}

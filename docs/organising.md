@@ -16,6 +16,10 @@ sub-pages.
 group to a root page; its sub-pages follow. A page can be kept out of the menu with *Show in
 navigation*.
 
+On a wide screen the menu stands beside the text and scrolls by itself, opened on the current page.
+On a phone or a tablet it is a drawer, opened by the button at the top left; on a phone it also
+holds the buttons of the campaigns, maps, calendar, graph, theme and language.
+
 ## Page details
 
 - **Type**: character, place, item, organization, event, creature / monster, faction / religion,

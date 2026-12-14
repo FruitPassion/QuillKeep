@@ -139,7 +139,11 @@ export function initThemePreview() {
         if (logo && state.logoUrl) logo.src = state.logoUrl;
         else if (logo && state.logoCleared) logo.src = panel.dataset.defaultLogo;
         for (const [name, nav] of [["campaigns_enabled", "campaigns"], ["calendar_enabled", "calendar"], ["maps_enabled", "maps"], ["network_enabled", "graph"], ["multilingual_enabled", "language"]]) {
-            if (field(name)) doc.querySelector(`[data-nav="${nav}"]`)?.toggleAttribute("hidden", !field(name).checked);
+            if (!field(name)) continue;
+            // In the header and in the drawer.
+            for (const link of doc.querySelectorAll(`[data-nav="${nav}"]`)) {
+                link.toggleAttribute("hidden", !field(name).checked);
+            }
         }
     }
 

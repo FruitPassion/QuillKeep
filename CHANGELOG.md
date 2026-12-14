@@ -45,6 +45,9 @@ All notable changes to this project are documented here. The format follows
 - What the wiki knows about a page is gathered under its text, in small: the map, relations, the
   pages that mention it, sessions, calendar dates and connections. Sessions make one list, past
   twelve mentions the others are folded, and folders show all of it too.
+- On phones and tablets the side menu is a drawer behind a button, instead of a long list under the
+  text, and the header of a phone holds on one row. On a wide screen the menu scrolls by itself,
+  opened on the current page.
 
 - An image removed from a page is no longer deleted while an earlier version of the page shows it:
   it stays on the server, at the same address, until the page is deleted.

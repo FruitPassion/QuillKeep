@@ -17,6 +17,8 @@
             // background of the right colour while the stylesheet loads (in dev, Vite injects its
             // CSS with JS).
             (function () {
+                // What needs scripts to open again (the drawer) is only folded away with them.
+                document.documentElement.classList.add('js');
                 try {
                     var stored = localStorage.getItem('theme');
                     var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -39,6 +41,7 @@
         {# Theme of the instance (accent and secondary scales, greys, bars): after the stylesheets above. #}
         <style id="site-theme">{{ instance.theme_css|safe }}</style>
         <script defer src="{% static 'js/common/theme-toggle.js' %}"></script>
+        <script defer src="{% static 'js/common/nav-drawer.js' %}"></script>
         {% block supplementary %}
         {% endblock supplementary %}
     </head>
@@ -50,6 +53,14 @@
           {% if instance.background_url %}style="background-image: linear-gradient(var(--bg-veil-color), var(--bg-veil-color)), url('{{ instance.background_url }}')"{% endif %}>
         <header class="w-full border-b border-[var(--neutral-200)] bg-[var(--bg-header)] text-[var(--header-fg)]">
             <div class="container max-w-7xl flex items-center gap-4 py-3">
+                <button type="button"
+                        class="nav-toggle items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                        data-nav-toggle
+                        aria-controls="site-nav"
+                        aria-expanded="false"
+                        aria-label="{% trans "Menu" %}">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
                 <a href="/" class="inline-flex items-center gap-2">
                     <img src="{{ instance.logo_url }}"
                          data-site-logo
@@ -63,42 +74,7 @@
                 </nav>
                 <!-- Right block -->
                 <div class="ml-auto flex items-center gap-4">
-                    {% if instance.campaigns_enabled or preview_mode %}
-                        <a href="{% url 'campaign-list' %}"
-                           data-nav="campaigns"
-                           {% if not instance.campaigns_enabled %}hidden{% endif %}
-                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
-                           aria-label="{% trans "Campaigns" %}">
-                            <i class="fa-solid fa-book"></i>
-                        </a>
-                    {% endif %}
-                    {% if instance.maps_enabled or preview_mode %}
-                        <a href="{% url 'map-list' %}"
-                           data-nav="maps"
-                           {% if not instance.maps_enabled %}hidden{% endif %}
-                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
-                           aria-label="{% trans "Maps" %}">
-                            <i class="fa-solid fa-map"></i>
-                        </a>
-                    {% endif %}
-                    {% if instance.calendar_enabled or preview_mode %}
-                        <a href="{% url 'calendar' %}"
-                           data-nav="calendar"
-                           {% if not instance.calendar_enabled %}hidden{% endif %}
-                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
-                           aria-label="{% trans "Calendar" %}">
-                            <i class="fa-solid fa-calendar"></i>
-                        </a>
-                    {% endif %}
-                    {% if instance.network_enabled or preview_mode %}
-                        <a href="{% url 'graph' %}"
-                           data-nav="graph"
-                           {% if not instance.network_enabled %}hidden{% endif %}
-                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
-                           aria-label="{% trans "Connection graph" %}">
-                            <i class="fa-solid fa-circle-nodes"></i>
-                        </a>
-                    {% endif %}
+                    <div class="header-modules">{% include "partials/nav_links.html" %}</div>
                     {% if request.user.is_authenticated %}
                         <a href="{% url 'my-notifications' %}"
                            class="relative inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
@@ -111,36 +87,6 @@
                                 <span aria-hidden="true" class="absolute -top-1 -right-1 badge">{{ n }}</span>
                             {% endif %}
                         </a>
-                    {% endif %}
-                    <button id="theme-toggle"
-                            class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
-                            type="button"
-                            aria-label="{% trans "Toggle theme" %}">
-                        <span class="light-label hidden dark:inline"><i class="fa-solid fa-moon text-lg"></i></span>
-                        <span class="dark-label inline dark:hidden"><i class="fa-solid fa-sun text-lg"></i></span>
-                    </button>
-                    {# Links, not a form: a form needs a CSRF token, which would make every page different for each visitor (and not shareable by a cache). #}
-                    {% if instance.multilingual_enabled or preview_mode %}
-                    <div class="relative" data-nav="language"{% if not instance.multilingual_enabled %} hidden{% endif %}>
-                        {% get_current_language as LANGUAGE_CODE %}
-                        {% get_available_languages as LANGUAGES %}
-                        <button type="button"
-                                class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
-                                onclick="this.nextElementSibling.classList.toggle('hidden')"
-                                aria-label="{% trans 'Change language' %}">
-                            <i class="fa-solid fa-globe"></i>
-                        </button>
-                        <div class="absolute right-0 mt-2 hidden bg-[var(--bg)] text-[var(--text)] border border-white/10 rounded-lg shadow-lg z-50">
-                            {% for lang in LANGUAGES %}
-                                <a href="{% url 'switch-language' lang.0 %}?next={{ request.get_full_path|urlencode }}"
-                                   rel="nofollow"
-                                   hreflang="{{ lang.0 }}"
-                                   class="block w-full text-left px-4 py-2 text-sm hover:bg-white/10 {% if lang.0 == LANGUAGE_CODE %}opacity-50{% endif %}">
-                                    {{ lang.1 }}
-                                </a>
-                            {% endfor %}
-                        </div>
-                    </div>
                     {% endif %}
                     {% if request.user.is_staff %}
                         <a href="/admin/"
@@ -159,7 +105,7 @@
                         </a>
                     {% else %}
                         <a href="{% url 'account_login' %}" class="btn btn-light text-sm">
-                            <i class="fa-solid fa-right-to-bracket"></i> {% trans "Login" %}
+                            <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> <span class="max-sm:sr-only">{% trans "Login" %}</span>
                         </a>
                     {% endif %}
                     <form action="{% url 'search' %}"
@@ -184,10 +130,13 @@
             <div class="layout__content">
                 {% block content %}{% endblock %}
             </div>
-            <aside class="layout__sidebar space-y-4">
+            {# A column beside the text on a wide screen, a drawer on a narrow one. #}
+            <aside id="site-nav" class="layout__sidebar space-y-4">
+                <div class="drawer-modules">{% include "partials/nav_links.html" %}</div>
                 {% block sidebar %}{% endblock %}
             </aside>
         </main>
+        <div class="nav-backdrop" data-nav-close></div>
         <!-- Footer -->
         <footer class="w-full border-t border-[var(--neutral-200)] bg-[var(--bg-footer)] text-[var(--footer-fg)]">
             <div class="container max-w-7xl py-6 text-sm">

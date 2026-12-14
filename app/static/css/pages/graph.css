@@ -344,7 +344,10 @@
         border-left: 1px solid var(--neutral-200) !important;
     }
 }
-/* The empty sidebar of the layout takes no row under the graph. */
-.layout__content:has([data-graph="global"]) + .layout__sidebar {
-    display: none;
+/* The empty sidebar of the layout takes no column beside the graph. On a narrow screen it is the
+   drawer, which stays. */
+@media (min-width: 64rem) {
+    .layout__content:has([data-graph="global"]) + .layout__sidebar {
+        display: none;
+    }
 }
