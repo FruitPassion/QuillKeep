@@ -60,6 +60,11 @@ def shared():
             name="health-wanted-pages",
         ),
         path(
+            "admin/health/orphan-pages/",
+            admin.site.admin_view(health_views.orphan_pages),
+            name="health-orphan-pages",
+        ),
+        path(
             "admin/health/unlinked-mentions/",
             admin.site.admin_view(health_views.unlinked_mentions),
             name="health-unlinked-mentions",

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:17+0100\n"
+"POT-Creation-Date: 2026-12-14 15:29+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -302,63 +302,63 @@ msgstr "L'aperçu n'a pas pu être mis à jour."
 msgid "Exit full screen"
 msgstr "Quitter le plein écran"
 
-#: frontend/admin/unlinked-mentions.js:37
-#: frontend/admin/unlinked-mentions.js:64
+#: frontend/admin/unlinked-mentions.js:39
+#: frontend/admin/unlinked-mentions.js:66
 msgid "Unlinked mentions"
 msgstr "Mentions sans lien"
 
-#: frontend/admin/unlinked-mentions.js:65
-#: frontend/admin/unlinked-mentions.js:171
+#: frontend/admin/unlinked-mentions.js:67
+#: frontend/admin/unlinked-mentions.js:179
 msgid "Could not look for mentions."
 msgstr "Impossible de chercher les mentions."
 
-#: frontend/admin/unlinked-mentions.js:92
+#: frontend/admin/unlinked-mentions.js:94
 msgid "This title could not be ignored."
 msgstr "Impossible d’ignorer ce titre."
 
-#: frontend/admin/unlinked-mentions.js:102
+#: frontend/admin/unlinked-mentions.js:104
 #, javascript-format
 msgid "Line %s"
 msgstr "Ligne %s"
 
-#: frontend/admin/unlinked-mentions.js:110
+#: frontend/admin/unlinked-mentions.js:112
 msgid "Link"
 msgstr "Lier"
 
-#: frontend/admin/unlinked-mentions.js:115
+#: frontend/admin/unlinked-mentions.js:117
 #, javascript-format
 msgid "Unlinked mentions (%s)"
 msgstr "Mentions sans lien (%s)"
 
-#: frontend/admin/unlinked-mentions.js:117
+#: frontend/admin/unlinked-mentions.js:119
 msgid "No page is named without a link."
 msgstr "Aucune page n’est citée sans lien."
 
-#: frontend/admin/unlinked-mentions.js:120
+#: frontend/admin/unlinked-mentions.js:122
 msgid "Link all"
 msgstr "Tout lier"
 
-#: frontend/admin/unlinked-mentions.js:127
+#: frontend/admin/unlinked-mentions.js:129
 msgid "Ignore this title"
 msgstr "Ignorer ce titre"
 
-#: frontend/admin/unlinked-mentions.js:127
+#: frontend/admin/unlinked-mentions.js:129
 msgid "Never report it again, in any text."
 msgstr "Ne plus le signaler, dans aucun texte."
 
-#: frontend/admin/unlinked-mentions.js:151
+#: frontend/admin/unlinked-mentions.js:159
 msgid "Search the wiki"
 msgstr "Chercher dans le wiki"
 
-#: frontend/admin/unlinked-mentions.js:153
+#: frontend/admin/unlinked-mentions.js:161
 msgid "Searching…"
 msgstr "Recherche…"
 
-#: frontend/admin/unlinked-mentions.js:167
+#: frontend/admin/unlinked-mentions.js:175
 msgid "No text names it without a link."
 msgstr "Aucun texte ne la cite sans lien."
 
-#: frontend/admin/unlinked-mentions.js:175
+#: frontend/admin/unlinked-mentions.js:183
 msgid "Pages that name it without a link"
 msgstr "Pages qui la citent sans lien"
 

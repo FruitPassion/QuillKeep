@@ -1,0 +1,40 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+    {% if rows %}
+        <p class="wf-wanted__intro">
+            {% blocktrans count count=rows|length %}Nothing in the wiki refers to this page.{% plural %}Nothing in the wiki refers to these {{ count }} pages.{% endblocktrans %}
+        </p>
+        <table class="wf-wanted">
+            <thead>
+                <tr>
+                    <th scope="col">{% trans "Title" %}</th>
+                    <th scope="col">{% trans "Address" %}</th>
+                    <th scope="col">{% trans "Type" %}</th>
+                    <th scope="col">{% trans "Updated at" %}</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td>
+                            <a href="{{ row.change_url }}"><strong>{{ row.page.title }}</strong></a>
+                        </td>
+                        <td>
+                            <code>{{ row.path }}</code>
+                        </td>
+                        <td>{{ row.page.get_type_display }}</td>
+                        <td>{{ row.page.updated_at|date:"SHORT_DATE_FORMAT" }}</td>
+                        <td class="wf-wanted__action">
+                            <a class="wf-btn" href="{{ row.change_url }}#citing-mentions">{% trans "Find where it is named" %}</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% trans "Every page is referenced somewhere." %}</p>
+    {% endif %}
+{% endblock %}

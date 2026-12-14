@@ -23,6 +23,33 @@ calendar are left out while their module is off.
 
 The list is for staff accounts that may change pages.
 
+## Orphan pages
+
+A page that nothing refers to is only found by browsing the tree or searching. *Orphan pages*, in
+the admin menu under *Pages*, lists them, in the order of the tree.
+
+![The orphan pages](images/orphan-pages.webp)
+
+A page leaves the list as soon as something refers to it:
+
+- a link in the text of another page;
+- a relation with another page, in either direction;
+- a session that links to it or names it among its entities;
+- a marker of a map;
+- a calendar entry, by its page or by a link in its description.
+
+The sessions, maps and calendar count while their module is on. Links written in a GM note, in code
+or only in a translation do not count, nor those written in a draft.
+
+The home page and the folders (pages without text) are not listed, nor are drafts and the pages
+under them.
+
+*Find where it is named* opens the page's editor and searches for the
+[texts that already name it](#unlinked-mentions) without a link: the quickest way to attach it to
+the rest.
+
+The list is for staff accounts that may change pages.
+
 ## Unlinked mentions
 
 A page title written as plain text, where a link could be: *Drakor* in a paragraph while the page

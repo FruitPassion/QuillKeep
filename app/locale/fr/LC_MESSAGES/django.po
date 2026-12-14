@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:17+0100\n"
+"POT-Creation-Date: 2026-12-14 15:29+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -81,7 +81,7 @@ msgstr "Invitation créée : copiez son lien ci-dessous."
 msgid "Role"
 msgstr "Rôle"
 
-#: apps/accounts/apps.py:8 quillkeep/settings/unfold.py:263
+#: apps/accounts/apps.py:8 quillkeep/settings/unfold.py:271
 msgid "Authentication"
 msgstr "Authentification"
 
@@ -130,7 +130,7 @@ msgstr "Note"
 msgid "Allowed Discord user"
 msgstr "Utilisateur Discord autorisé"
 
-#: apps/accounts/models.py:25 quillkeep/settings/unfold.py:274
+#: apps/accounts/models.py:25 quillkeep/settings/unfold.py:282
 msgid "Allowed Discord users"
 msgstr "Utilisateurs Discord autorisés"
 
@@ -175,7 +175,7 @@ msgstr "Utilisée le"
 msgid "Invitation"
 msgstr "Invitation"
 
-#: apps/accounts/models.py:92 quillkeep/settings/unfold.py:280
+#: apps/accounts/models.py:92 quillkeep/settings/unfold.py:288
 msgid "Invitations"
 msgstr "Invitations"
 
@@ -224,12 +224,13 @@ msgstr "Contenu (Markdown)"
 #: apps/campaigns/templates/campaign_list.html:7
 #: apps/campaigns/templates/campaign_list.html:11 apps/setup/forms.py:121
 #: apps/setup/models.py:278 apps/setup/status.py:148
-#: quillkeep/settings/unfold.py:153 quillkeep/settings/unfold.py:158
+#: quillkeep/settings/unfold.py:161 quillkeep/settings/unfold.py:166
 #: templates/base.html:72
 msgid "Campaigns"
 msgstr "Campagnes"
 
 #: apps/campaigns/models.py:17 apps/campaigns/models.py:102
+#: apps/health/templates/admin/health/orphan_pages.html:12
 #: apps/maps/models.py:13 apps/maps/models.py:87 apps/pages/admin.py:190
 #: apps/pages/history.py:167 apps/pages/models.py:141 apps/pages/models.py:352
 #: apps/timeline/models.py:244
@@ -293,7 +294,7 @@ msgstr "Session"
 
 #: apps/campaigns/models.py:129
 #: apps/campaigns/templates/campaign_detail.html:20 apps/setup/status.py:192
-#: quillkeep/settings/unfold.py:165
+#: quillkeep/settings/unfold.py:173
 msgid "Sessions"
 msgstr "Sessions"
 
@@ -384,7 +385,7 @@ msgstr "Rescanner les utilisations - Images Markdown"
 msgid "Administration"
 msgstr "Administration"
 
-#: apps/core/apps.py:9 quillkeep/settings/unfold.py:230
+#: apps/core/apps.py:9 quillkeep/settings/unfold.py:238
 msgid "Media"
 msgstr "Médias"
 
@@ -406,7 +407,7 @@ msgstr "Envoyée par"
 msgid "Markdown image"
 msgstr "Image Markdown"
 
-#: apps/core/models.py:25 quillkeep/settings/unfold.py:235
+#: apps/core/models.py:25 quillkeep/settings/unfold.py:243
 msgid "Markdown images"
 msgstr "Images Markdown"
 
@@ -597,12 +598,12 @@ msgstr "Ce fichier n'est pas une image PNG, JPEG, WebP ou GIF."
 msgid "Public"
 msgstr "Publique"
 
-#: apps/core/visibility.py:10 quillkeep/settings/unfold.py:271
+#: apps/core/visibility.py:10 quillkeep/settings/unfold.py:279
 msgid "Groups"
 msgstr "Groupes"
 
 #: apps/core/visibility.py:11 apps/setup/status.py:193
-#: quillkeep/settings/unfold.py:268
+#: quillkeep/settings/unfold.py:276
 msgid "Users"
 msgstr "Utilisateurs"
 
@@ -629,9 +630,41 @@ msgstr "Page"
 msgid "Ignored title"
 msgstr "Titre ignoré"
 
-#: apps/health/models.py:17 quillkeep/settings/unfold.py:144
+#: apps/health/models.py:17 quillkeep/settings/unfold.py:152
 msgid "Ignored titles"
 msgstr "Titres ignorés"
+
+#: apps/health/templates/admin/health/orphan_pages.html:7
+#, python-format
+msgid "Nothing in the wiki refers to this page."
+msgid_plural "Nothing in the wiki refers to these %(count)s pages."
+msgstr[0] "Rien dans le wiki ne renvoie à cette page."
+msgstr[1] "Rien dans le wiki ne renvoie à ces %(count)s pages."
+
+#: apps/health/templates/admin/health/orphan_pages.html:13
+#: apps/health/templates/admin/health/wanted_pages.html:13
+msgid "Address"
+msgstr "Adresse"
+
+#: apps/health/templates/admin/health/orphan_pages.html:14
+#: apps/pages/models.py:186 apps/pages/models.py:417
+#: apps/pages/templates/admin/pages/page_tree.html:28
+msgid "Type"
+msgstr "Type"
+
+#: apps/health/templates/admin/health/orphan_pages.html:15
+#: apps/maps/models.py:29 apps/multilingual/models.py:20
+#: apps/pages/models.py:218
+msgid "Updated at"
+msgstr "Modifié le"
+
+#: apps/health/templates/admin/health/orphan_pages.html:31
+msgid "Find where it is named"
+msgstr "Trouver où elle est nommée"
+
+#: apps/health/templates/admin/health/orphan_pages.html:38
+msgid "Every page is referenced somewhere."
+msgstr "Chaque page est référencée quelque part."
 
 #: apps/health/templates/admin/health/wanted_pages.html:6
 msgid ""
@@ -646,10 +679,6 @@ msgstr ""
 #: apps/timeline/models.py:418
 msgid "Name"
 msgstr "Nom"
-
-#: apps/health/templates/admin/health/wanted_pages.html:13
-msgid "Address"
-msgstr "Adresse"
 
 #: apps/health/templates/admin/health/wanted_pages.html:14
 msgid "Linked from"
@@ -671,9 +700,13 @@ msgstr "Créer cette page"
 msgid "Every link leads to a page."
 msgstr "Tous les liens mènent à une page."
 
-#: apps/health/views.py:34 quillkeep/settings/unfold.py:136
+#: apps/health/views.py:35 quillkeep/settings/unfold.py:136
 msgid "Wanted pages"
 msgstr "Pages demandées"
+
+#: apps/health/views.py:74 quillkeep/settings/unfold.py:144
+msgid "Orphan pages"
+msgstr "Pages orphelines"
 
 #: apps/maps/admin.py:73
 msgid "Zoom"
@@ -705,7 +738,7 @@ msgstr "Éditeur de carte"
 
 #: apps/maps/apps.py:8 apps/maps/models.py:36 apps/setup/forms.py:133
 #: apps/setup/models.py:292 apps/setup/status.py:150
-#: quillkeep/settings/unfold.py:174 quillkeep/settings/unfold.py:179
+#: quillkeep/settings/unfold.py:182 quillkeep/settings/unfold.py:187
 msgid "Maps"
 msgstr "Cartes"
 
@@ -743,11 +776,6 @@ msgstr "Zoom maximal"
 msgid "Default zoom"
 msgstr "Zoom par défaut"
 
-#: apps/maps/models.py:29 apps/multilingual/models.py:20
-#: apps/pages/models.py:218
-msgid "Updated at"
-msgstr "Modifié le"
-
 #: apps/maps/models.py:35 apps/maps/models.py:79
 msgid "Map"
 msgstr "Carte"
@@ -769,7 +797,7 @@ msgstr "Icône"
 msgid "Marker icon"
 msgstr "Icône de marqueur"
 
-#: apps/maps/models.py:70 quillkeep/settings/unfold.py:186
+#: apps/maps/models.py:70 quillkeep/settings/unfold.py:194
 msgid "Marker icons"
 msgstr "Icônes de marqueurs"
 
@@ -1317,11 +1345,6 @@ msgstr ""
 "De la liste RPG-Awesome (par exemple, 'ra-dragon') ou FontAwesome (par "
 "exemple, 'fa-solid fa-dragon')"
 
-#: apps/pages/models.py:186 apps/pages/models.py:417
-#: apps/pages/templates/admin/pages/page_tree.html:28
-msgid "Type"
-msgstr "Type"
-
 #: apps/pages/models.py:206
 msgid "Edit groups"
 msgstr "Groupes pouvant modifier"
@@ -1410,7 +1433,7 @@ msgstr "Lien de page"
 msgid "Page links"
 msgstr "Liens de page"
 
-#: apps/pages/services.py:20 apps/pages/services.py:25 templates/404.html:3
+#: apps/pages/services.py:19 apps/pages/services.py:24 templates/404.html:3
 #: templates/404.html:5
 msgid "Page not found"
 msgstr "Page non trouvée"
@@ -1605,7 +1628,7 @@ msgstr "Laissez vide pour conserver le secret actuel."
 msgid "Enter a colour such as #2563eb, or leave empty."
 msgstr "Saisissez une couleur comme #2563eb, ou laissez vide."
 
-#: apps/setup/admin.py:104 quillkeep/settings/unfold.py:255
+#: apps/setup/admin.py:104 quillkeep/settings/unfold.py:263
 msgid "Instance status"
 msgstr "État de l'instance"
 
@@ -1779,7 +1802,7 @@ msgid "Follow the theme"
 msgstr "Suivre le thème"
 
 #: apps/setup/apps.py:8 apps/setup/status.py:439
-#: quillkeep/settings/unfold.py:243
+#: quillkeep/settings/unfold.py:251
 msgid "Instance"
 msgstr "Instance"
 
@@ -1922,7 +1945,7 @@ msgstr "Les campagnes et leurs séances."
 #: apps/timeline/templates/calendar.html:15
 #: apps/timeline/templates/calendar_overview.html:4
 #: apps/timeline/templates/calendar_overview.html:9
-#: quillkeep/settings/unfold.py:195 templates/base.html:81
+#: quillkeep/settings/unfold.py:203 templates/base.html:81
 msgid "Calendar"
 msgstr "Calendrier"
 
@@ -2277,7 +2300,7 @@ msgstr "Installation terminée le"
 
 #: apps/setup/models.py:337 apps/setup/models.py:338 apps/setup/models.py:344
 #: apps/setup/templates/admin/instance_status.html:49
-#: quillkeep/settings/unfold.py:248
+#: quillkeep/settings/unfold.py:256
 msgid "Instance settings"
 msgstr "Réglages de l'instance"
 
@@ -2905,7 +2928,7 @@ msgstr "Ex : 'EA' / 'E.A.' / 'Ère Ancienne'"
 msgid "Epoch label"
 msgstr "Libellé de l'ère de référence"
 
-#: apps/timeline/models.py:37 quillkeep/settings/unfold.py:200
+#: apps/timeline/models.py:37 quillkeep/settings/unfold.py:208
 msgid "Calendars"
 msgstr "Calendriers"
 
@@ -3021,7 +3044,7 @@ msgstr "Description (Markdown)"
 msgid "Calendar entry"
 msgstr "Entrée du calendrier"
 
-#: apps/timeline/models.py:269 quillkeep/settings/unfold.py:207
+#: apps/timeline/models.py:269 quillkeep/settings/unfold.py:215
 msgid "Calendar entries"
 msgstr "Entrées du calendrier"
 
@@ -3063,7 +3086,7 @@ msgstr "Nul si fin indéfinie"
 
 #: apps/timeline/models.py:361
 #: apps/timeline/templates/calendar_overview.html:98
-#: quillkeep/settings/unfold.py:214
+#: quillkeep/settings/unfold.py:222
 msgid "Eras"
 msgstr "Ères"
 
@@ -3089,7 +3112,7 @@ msgstr "Saison"
 
 #: apps/timeline/models.py:428
 #: apps/timeline/templates/calendar_overview.html:70
-#: quillkeep/settings/unfold.py:221
+#: quillkeep/settings/unfold.py:229
 msgid "Seasons"
 msgstr "Saisons"
 
@@ -3207,7 +3230,7 @@ msgstr "Aucune ère définie."
 msgid "No calendar has been defined yet."
 msgstr "Aucun calendrier n'a encore été défini."
 
-#: quillkeep/settings/unfold.py:287
+#: quillkeep/settings/unfold.py:295
 msgid "Social accounts"
 msgstr "Comptes sociaux"
 

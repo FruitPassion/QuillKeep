@@ -141,6 +141,14 @@ UNFOLD = {
                         namespace="",
                     ),
                     _item(
+                        _("Orphan pages"),
+                        "explore_off",
+                        "health-orphan-pages",
+                        "pages.change_page",
+                        module="health",
+                        namespace="",
+                    ),
+                    _item(
                         _("Ignored titles"),
                         "visibility_off",
                         "health_ignoredtitle_changelist",

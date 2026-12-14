@@ -11,6 +11,7 @@ from unfold.views import UnfoldModelAdminViewMixin
 from campaigns.models import Session
 from health import mentions
 from health.models import IgnoredTitle
+from health.orphans import orphan_pages as find_orphan_pages
 from health.wanted import create_url
 from health.wanted import wanted_pages as find_wanted_pages
 from pages import nav
@@ -66,6 +67,33 @@ class WantedPagesView(UnfoldModelAdminViewMixin, TemplateView):
 @module_required(HEALTH)
 def wanted_pages(request):
     view = WantedPagesView.as_view(model_admin=admin.site.get_model_admin(Page))
+    return view(request)
+
+
+class OrphanPagesView(UnfoldModelAdminViewMixin, TemplateView):
+    title = _("Orphan pages")
+    permission_required = ("pages.change_page",)
+    template_name = "admin/health/orphan_pages.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["rows"] = [
+            {
+                "page": page,
+                "path": nav.path_of(page.pk),
+                "change_url": reverse("admin:pages_page_change", args=[page.pk]),
+            }
+            for page in find_orphan_pages(get_instance_settings(self.request))
+        ]
+        # As for the wanted pages: the header names this screen.
+        context["content_title"] = self.title
+        context["model_admin"] = None
+        return context
+
+
+@module_required(HEALTH)
+def orphan_pages(request):
+    view = OrphanPagesView.as_view(model_admin=admin.site.get_model_admin(Page))
     return view(request)
 
 

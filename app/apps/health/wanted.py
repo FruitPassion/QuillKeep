@@ -63,7 +63,7 @@ class _Collector:
                 self.add(Source(model, pk, name), slug, written, label)
 
 
-def _may_link(field_name: str) -> Q:
+def may_link(field_name: str) -> Q:
     """Spares the texts that cannot hold a link."""
     return Q(**{f"{field_name}__contains": "[["}) | Q(
         **{f"{field_name}__contains": "!page:"}
@@ -118,12 +118,12 @@ def wanted_pages(config) -> list[Wanted]:
         collector.add(Source(type(page), page.pk, page.title), slug, written, label)
 
     if config.campaigns_enabled:
-        for session in Session.objects.filter(_may_link("content_md")).order_by("pk"):
+        for session in Session.objects.filter(may_link("content_md")).order_by("pk"):
             collector.read(Session, session.content_md, session.pk, str(session))
 
     if config.calendar_enabled:
         entries = (
-            CalendarEntry.objects.filter(_may_link("description_md"))
+            CalendarEntry.objects.filter(may_link("description_md"))
             .select_related("calendar", "page", "session")
             .order_by("pk")
         )

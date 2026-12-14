@@ -19,6 +19,9 @@ All notable changes to this project are documented here. The format follows
   text, each with a button that turns it into a link, and *Link all*. A page shows its count to
   those who may change it, the editor can list the texts that name a page without linking to it,
   and titles that are common words can be ignored. Part of the *Wiki health* module.
+- *Orphan pages*, in the admin: the pages that nothing refers to (no link, relation, session, map
+  marker or calendar entry), with a button to find the texts that already name each one. Part of the
+  *Wiki health* module.
 - A history of each page, under *History* in the admin: every saved version of its title and text,
   translations included, with who saved it and when. Compare any two versions and restore one. An
   older page gets its first version at its next change.
