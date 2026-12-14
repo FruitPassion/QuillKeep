@@ -81,6 +81,15 @@
                             <i class="fa-solid fa-calendar"></i>
                         </a>
                     {% endif %}
+                    {% if instance.network_enabled or preview_mode %}
+                        <a href="{% url 'graph' %}"
+                           data-nav="graph"
+                           {% if not instance.network_enabled %}hidden{% endif %}
+                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                           aria-label="{% trans "Connection graph" %}">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                        </a>
+                    {% endif %}
                     {% if request.user.is_authenticated %}
                         <a href="{% url 'my-notifications' %}"
                            class="relative inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
@@ -162,7 +171,7 @@
         </header>
         {% block hero %}{% endblock %}
         <!-- Main layout -->
-        <main class="container max-w-7xl grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-7 py-6 flex-1">
+        <main class="container max-w-7xl grid grid-cols-1 {% block columns %}lg:grid-cols-[1fr_320px]{% endblock %} gap-7 py-6 flex-1">
             <div class="layout__content">
                 {% block content %}{% endblock %}
             </div>

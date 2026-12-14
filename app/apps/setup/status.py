@@ -149,6 +149,7 @@ def _instance(section, config):
             (_("Calendar"), config.calendar_enabled),
             (_("Maps"), config.maps_enabled),
             (_("Wiki health"), config.health_enabled),
+            (_("Connection graph"), config.network_enabled),
             (_("Multilingual"), config.multilingual_enabled),
         )
         if on

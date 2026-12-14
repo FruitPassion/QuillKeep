@@ -17,6 +17,7 @@ CALENDAR = "calendar"
 HEALTH = "health"
 MAPS = "maps"
 MULTILINGUAL = "multilingual"
+NETWORK = "network"
 
 # Django app owned by each module: its models, permissions and admin log entries.
 APPS = {
@@ -25,11 +26,17 @@ APPS = {
     HEALTH: "health",
     MAPS: "maps",
     MULTILINGUAL: "multilingual",
+    NETWORK: "network",
 }
 
 
 # First path segment of the public pages of each module (after the language prefix).
-URL_SEGMENTS = {CAMPAIGNS: "campaigns", CALENDAR: "calendar", MAPS: "maps"}
+URL_SEGMENTS = {
+    CAMPAIGNS: "campaigns",
+    CALENDAR: "calendar",
+    MAPS: "maps",
+    NETWORK: "graph",
+}
 
 
 def is_enabled(module: str, request=None) -> bool:

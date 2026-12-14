@@ -103,6 +103,7 @@ def configure(request):
             "calendar_enabled": config.calendar_enabled,
             "maps_enabled": config.maps_enabled,
             "health_enabled": config.health_enabled,
+            "network_enabled": config.network_enabled,
             "multilingual_enabled": config.multilingual_enabled,
         },
         locked=config.locked,
@@ -125,6 +126,7 @@ def configure(request):
             row.calendar_enabled = form.cleaned_data["calendar_enabled"]
             row.maps_enabled = form.cleaned_data["maps_enabled"]
             row.health_enabled = form.cleaned_data["health_enabled"]
+            row.network_enabled = form.cleaned_data["network_enabled"]
             row.multilingual_enabled = form.cleaned_data["multilingual_enabled"]
             row.default_language = request.session.get(LANGUAGE_SESSION_KEY, "")
             row.setup_completed_at = timezone.now()

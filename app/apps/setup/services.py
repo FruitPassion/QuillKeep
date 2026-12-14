@@ -55,6 +55,7 @@ ENV_VARS = {
     "calendar_enabled": "ENABLE_CALENDAR",
     "maps_enabled": "ENABLE_MAPS",
     "health_enabled": "ENABLE_HEALTH",
+    "network_enabled": "ENABLE_NETWORK",
     "auto_backup": "AUTO_BACKUP",
     "multilingual_enabled": "ENABLE_MULTILINGUAL",
     "discord_client_id": "DISCORD_CLIENT_ID",
@@ -79,6 +80,7 @@ class InstanceConfig:
     calendar_enabled: bool = True
     maps_enabled: bool = True
     health_enabled: bool = True
+    network_enabled: bool = True
     auto_backup: bool = False
     multilingual_enabled: bool = False
     theme: str = DEFAULT_THEME
@@ -275,6 +277,7 @@ def _build() -> InstanceConfig:
         calendar_enabled=pick_bool("calendar_enabled"),
         maps_enabled=pick_bool("maps_enabled"),
         health_enabled=pick_bool("health_enabled"),
+        network_enabled=pick_bool("network_enabled"),
         auto_backup=pick_bool("auto_backup", default=False),
         multilingual_enabled=pick_bool("multilingual_enabled", default=False),
         theme=theme.key,

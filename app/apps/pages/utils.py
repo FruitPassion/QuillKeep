@@ -1,5 +1,6 @@
 from django.db.models import Q
 
+from core import versions
 from core.utils.markdown import links_written_in, strip_gm_notes
 from pages import wikilinks
 from pages.models import Page, PageLink
@@ -40,6 +41,7 @@ def rebuild_page_links_for(page: Page):
         )
         for pk, slug, title, label in links_in(page.content_md, page.pk)
     )
+    versions.graph.bump()  # bulk_create sends no signal
 
 
 def links_about(page: Page) -> Q:

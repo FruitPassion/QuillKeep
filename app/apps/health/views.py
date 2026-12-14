@@ -1,11 +1,10 @@
-from urllib.parse import urlencode
-
 from django.contrib import admin
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 from unfold.views import UnfoldModelAdminViewMixin
 
+from health.wanted import create_url
 from health.wanted import wanted_pages as find_wanted_pages
 from pages.models import Page
 from setup.modules import HEALTH, module_required
@@ -23,16 +22,6 @@ def _admin_url(user, source) -> str | None:
     return reverse(f"admin:{opts.app_label}_{opts.model_name}_change", args=[source.pk])
 
 
-def _create_url(wanted) -> str:
-    """The form of a new page, filled in with what the links say of it."""
-    values = {"title": wanted.title[:200]}
-    if wanted.slug:
-        values["slug"] = wanted.slug[:200]
-    if wanted.parent:
-        values["parent"] = wanted.parent
-    return f"{reverse('admin:pages_page_add')}?{urlencode(values)}"
-
-
 class WantedPagesView(UnfoldModelAdminViewMixin, TemplateView):
     title = _("Wanted pages")
     permission_required = ("pages.change_page",)
@@ -46,7 +35,9 @@ class WantedPagesView(UnfoldModelAdminViewMixin, TemplateView):
             {
                 "title": wanted.title,
                 "slug": wanted.slug,
-                "create_url": _create_url(wanted) if may_add else None,
+                "create_url": create_url(wanted.title, wanted.slug, wanted.parent)
+                if may_add
+                else None,
                 "sources": [
                     {
                         "kind": source.model._meta.verbose_name,

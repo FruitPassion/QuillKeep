@@ -8,7 +8,16 @@ to the plain ones: a root page with such a slug could never be reached.
 from django.conf import settings
 
 # First segment of the routes that do not belong to the pages (see quillkeep.urls.shared).
-FIXED_SEGMENTS = {"admin", "accounts", "setup", "maps", "i18n", "api", "healthz"}
+FIXED_SEGMENTS = {
+    "admin",
+    "accounts",
+    "setup",
+    "maps",
+    "i18n",
+    "api",
+    "healthz",
+    "graph",
+}
 
 
 def reserved_root_slugs() -> set[str]:

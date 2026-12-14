@@ -26,6 +26,7 @@ wiki, and everything about it (name, logo, colours, who can sign in) is configur
 - **Pages** in Markdown, in a tree, with tags, relations, and `[[Title]]` links with previews and backlinks, as in Obsidian, and a history to compare and restore
 - **GM notes** inside a page, removed on the server for everyone but game masters
 - **Maps** from your own images, with markers linked to pages
+- **A connection graph** around each page and for the whole wiki, filtered by relation or period
 - **A calendar** with your months, weekdays, eras and seasons
 - **Campaigns** and sessions that point at the pages they involve
 - **Visibility** per page, navigation group and campaign

@@ -19,12 +19,16 @@
     "@fontsource/rajdhani": "5.3.1",
     "@fontsource/special-elite": "5.3.1",
     "@fortawesome/fontawesome-free": "7.3.1",
+    "@sigma/node-border": "^4.0.0",
     "codemirror": "5.65.21",
     "easymde": "2.21.0",
+    "graphology": "^0.26.0",
+    "graphology-layout-forceatlas2": "^0.10.1",
     "leaflet": "1.9.4",
     "photoswipe": "^5.4.4",
     "photoswipe-dynamic-caption-plugin": "^1.2.7",
     "rpg-awesome": "0.2.0",
+    "sigma": "^4.1.0",
     "sortablejs": "1.15.7"
   },
   "devDependencies": {

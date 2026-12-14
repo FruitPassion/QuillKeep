@@ -142,6 +142,13 @@ class ConfigureForm(BaseUserCreationForm):
         help_text=_("Lists the pages that are linked to but not written yet."),
     )
 
+    network_enabled = forms.BooleanField(
+        label=_("Connection graph"),
+        required=False,
+        initial=True,
+        help_text=_("Shows how pages connect through their links and relations."),
+    )
+
     multilingual_enabled = forms.BooleanField(
         label=_("Multilingual"),
         required=False,
@@ -169,6 +176,7 @@ class ConfigureForm(BaseUserCreationForm):
         "calendar_enabled",
         "maps_enabled",
         "health_enabled",
+        "network_enabled",
         "multilingual_enabled",
     )
 
@@ -184,6 +192,7 @@ class ConfigureForm(BaseUserCreationForm):
         "calendar_enabled",
         "maps_enabled",
         "health_enabled",
+        "network_enabled",
         "multilingual_enabled",
     )
 

@@ -5,3 +5,20 @@
 if (document.querySelector('div.map-embed[data-map]')) {
     import('../shims/leaflet-global.js').then(() => import('../../static/js/common/maps-init.js'));
 }
+
+// The graph library is only downloaded by the pages that draw a graph, and the one below the text
+// of a page only once the reader scrolls near it.
+for (const section of document.querySelectorAll('[data-graph]')) {
+    const load = () => import('../graph/graph.js').then(({mount}) => mount(section));
+    if (section.dataset.graph === 'global') {
+        load();
+        continue;
+    }
+    const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            load();
+        }
+    }, {rootMargin: '200px'});
+    observer.observe(section);
+}

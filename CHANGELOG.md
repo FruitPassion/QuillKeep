@@ -18,6 +18,11 @@ All notable changes to this project are documented here. The format follows
 - A history of each page, under *History* in the admin: every saved version of its title and text,
   translations included, with who saved it and when. Compare any two versions and restore one. An
   older page gets its first version at its next change.
+- A connection graph of how pages connect, through `[[links]]` and relations: around each page, and
+  for the whole wiki, filterable by kind of connection, type of page, folder, tag and period, with a
+  search, a full screen, a list view and filters that can be shared by their address. Pages that are
+  named but not written show as red rings. It is a new module, on by default
+  (`ENABLE_NETWORK`), and it shows each reader only what they may read.
 
 ### Changed
 
@@ -36,6 +41,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Upgrade notes
 
+- `graph` is now an address of the site: a top-level page with that address must be given another
+  one, or it can no longer be opened.
 - Run `python manage.py rebuild_page_links` once, so that the `[[links]]` already written in your
   pages and sessions are recorded.
 

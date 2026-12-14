@@ -13,6 +13,7 @@ the following components under their own licenses.
 | [EasyMDE](https://github.com/Ionaru/easy-markdown-editor) | MIT |
 | [PhotoSwipe](https://photoswipe.com/) and its dynamic caption plugin | MIT |
 | [SortableJS](https://sortablejs.github.io/Sortable/) | MIT |
+| [sigma.js](https://www.sigmajs.org/) and its node border program, [graphology](https://graphology.github.io/) and its ForceAtlas2 layout | MIT |
 | [Tailwind CSS](https://tailwindcss.com/), [Vite](https://vite.dev/), vite-plugin-rails (build only) | MIT |
 
 The exact versions and licenses are in `app/package-lock.json`.

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 13:11+0100\n"
+"POT-Creation-Date: 2026-12-14 14:06+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -14,15 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: apps/accounts/adapters.py:86
+#: apps/accounts/adapters.py:87
 msgid "Only Discord login allowed."
 msgstr "Seule la connexion Discord est autorisée."
 
-#: apps/accounts/adapters.py:95
+#: apps/accounts/adapters.py:96
 msgid "Access restricted: your Discord account is not allowed."
 msgstr "Accès restreint : votre compte Discord n'est pas autorisé."
 
-#: apps/accounts/adapters.py:106 apps/accounts/adapters.py:115
+#: apps/accounts/adapters.py:107 apps/accounts/adapters.py:116
 msgid "This Discord account is already associated with another user."
 msgstr "Ce compte Discord est déjà associé à un autre utilisateur."
 
@@ -292,7 +292,7 @@ msgid "Session"
 msgstr "Session"
 
 #: apps/campaigns/models.py:129
-#: apps/campaigns/templates/campaign_detail.html:20 apps/setup/status.py:191
+#: apps/campaigns/templates/campaign_detail.html:20 apps/setup/status.py:192
 #: quillkeep/settings/unfold.py:158
 msgid "Sessions"
 msgstr "Sessions"
@@ -380,7 +380,7 @@ msgstr "Erreurs de suppression dans la base de données : "
 msgid "Rescan usages - Markdown images"
 msgstr "Rescanner les utilisations - Images Markdown"
 
-#: apps/core/admin_site.py:8 templates/base.html:131
+#: apps/core/admin_site.py:8 templates/base.html:140
 msgid "Administration"
 msgstr "Administration"
 
@@ -390,7 +390,7 @@ msgstr "Médias"
 
 #: apps/core/models.py:12
 #: apps/core/templates/admin/markdownimage_report.html:71
-#: apps/setup/status.py:170
+#: apps/setup/status.py:171
 msgid "File"
 msgstr "Fichier"
 
@@ -548,7 +548,7 @@ msgstr "Annuler"
 #: apps/core/templates/empty_homepage.html:8 apps/pages/admin.py:77
 #: apps/pages/apps.py:8 apps/pages/models.py:230
 #: apps/pages/templates/empty_homepage.html:4
-#: apps/pages/templates/empty_homepage.html:8 apps/setup/status.py:190
+#: apps/pages/templates/empty_homepage.html:8 apps/setup/status.py:191
 #: quillkeep/settings/unfold.py:112 quillkeep/settings/unfold.py:117
 msgid "Pages"
 msgstr "Pages"
@@ -601,7 +601,7 @@ msgstr "Publique"
 msgid "Groups"
 msgstr "Groupes"
 
-#: apps/core/visibility.py:11 apps/setup/status.py:192
+#: apps/core/visibility.py:11 apps/setup/status.py:193
 #: quillkeep/settings/unfold.py:261
 msgid "Users"
 msgstr "Utilisateurs"
@@ -627,7 +627,7 @@ msgstr ""
 
 #: apps/health/templates/admin/health/wanted_pages.html:12
 #: apps/maps/models.py:57 apps/pages/models.py:25 apps/pages/models.py:51
-#: apps/setup/models.py:356 apps/setup/status.py:120 apps/timeline/models.py:12
+#: apps/setup/models.py:364 apps/setup/status.py:120 apps/timeline/models.py:12
 #: apps/timeline/models.py:78 apps/timeline/models.py:307
 #: apps/timeline/models.py:418
 msgid "Name"
@@ -649,6 +649,7 @@ msgstr[0] "%(count)s texte"
 msgstr[1] "%(count)s textes"
 
 #: apps/health/templates/admin/health/wanted_pages.html:48
+#: apps/network/templates/network/_canvas.html:81
 msgid "Create this page"
 msgstr "Créer cette page"
 
@@ -656,7 +657,7 @@ msgstr "Créer cette page"
 msgid "Every link leads to a page."
 msgstr "Tous les liens mènent à une page."
 
-#: apps/health/views.py:37 quillkeep/settings/unfold.py:136
+#: apps/health/views.py:26 quillkeep/settings/unfold.py:136
 msgid "Wanted pages"
 msgstr "Pages demandées"
 
@@ -809,8 +810,8 @@ msgstr "Ouvrir le lien"
 msgid "Translation: %(language)s"
 msgstr "Traduction : %(language)s"
 
-#: apps/multilingual/apps.py:8 apps/setup/forms.py:146 apps/setup/models.py:307
-#: apps/setup/status.py:152
+#: apps/multilingual/apps.py:8 apps/setup/forms.py:153 apps/setup/models.py:315
+#: apps/setup/status.py:153
 msgid "Multilingual"
 msgstr "Multilingue"
 
@@ -830,9 +831,199 @@ msgstr "Traduction"
 msgid "Translations"
 msgstr "Traductions"
 
+#: apps/network/apps.py:8 apps/network/templates/network/graph.html:4
+#: apps/network/templates/network/graph.html:17 apps/setup/forms.py:146
+#: apps/setup/models.py:307 apps/setup/status.py:152 templates/base.html:90
+msgid "Connection graph"
+msgstr "Graphe des connexions"
+
+#: apps/network/graph.py:29
+msgid "Links in texts"
+msgstr "Liens dans les textes"
+
+#: apps/network/graph.py:30
+msgid "Family"
+msgstr "Famille"
+
+#: apps/network/graph.py:31
+msgid "Hierarchy and membership"
+msgstr "Hiérarchie et appartenance"
+
+#: apps/network/graph.py:32
+msgid "Alliances"
+msgstr "Alliances"
+
+#: apps/network/graph.py:33
+msgid "Rivalries"
+msgstr "Rivalités"
+
+#: apps/network/graph.py:34
+msgid "Other relations"
+msgstr "Autres relations"
+
+#: apps/network/templates/network/_canvas.html:4
+msgid "Hold Ctrl and scroll to zoom"
+msgstr "Maintenez Ctrl et faites défiler pour zoomer"
+
+#: apps/network/templates/network/_canvas.html:5
+msgid "Hold ⌘ and scroll to zoom"
+msgstr "Maintenez ⌘ et faites défiler pour zoomer"
+
+#: apps/network/templates/network/_canvas.html:6
+msgid "Use two fingers to move the graph"
+msgstr "Utilisez deux doigts pour déplacer le graphe"
+
+#: apps/network/templates/network/_canvas.html:10
+#, python-brace-format
+msgid "Connection graph. Pages: {pages}, connections: {connections}."
+msgstr "Graphe des connexions. Pages : {pages}, connexions : {connections}."
+
+#: apps/network/templates/network/_canvas.html:13
+msgid "not written yet"
+msgstr "pas encore écrite"
+
+#: apps/network/templates/network/_canvas.html:14
+#, python-brace-format
+msgid "{family}: {names}"
+msgstr "{family} : {names}"
+
+#: apps/network/templates/network/_canvas.html:20
+#: apps/network/templates/network/_canvas.html:21
+msgid "Zoom in"
+msgstr "Zoomer"
+
+#: apps/network/templates/network/_canvas.html:27
+#: apps/network/templates/network/_canvas.html:28
+msgid "Zoom out"
+msgstr "Dézoomer"
+
+#: apps/network/templates/network/_canvas.html:34
+#: apps/network/templates/network/_canvas.html:35
+msgid "Recentre"
+msgstr "Recentrer"
+
+#: apps/network/templates/network/_canvas.html:42
+#: apps/network/templates/network/_canvas.html:43
+msgid "Show as a list"
+msgstr "Afficher en liste"
+
+#: apps/network/templates/network/_canvas.html:49
+#: apps/network/templates/network/_canvas.html:51
+#: apps/network/templates/network/_canvas.html:52
+#: apps/setup/templates/admin/instance_preview_panel.html:46
+#: apps/setup/templates/admin/instance_preview_panel.html:47
+msgid "Full screen"
+msgstr "Plein écran"
+
+#: apps/network/templates/network/_canvas.html:50
+msgid "Leave full screen"
+msgstr "Quitter le plein écran"
+
+#: apps/network/templates/network/_canvas.html:60
+#: apps/network/templates/network/_canvas.html:61
+msgid "Find a page"
+msgstr "Trouver une page"
+
+#: apps/network/templates/network/_canvas.html:66
+msgid "Nothing matches these filters."
+msgstr "Rien ne correspond à ces filtres."
+
+#: apps/network/templates/network/_canvas.html:67
+msgid "The graph could not be drawn."
+msgstr "Le graphe n’a pas pu être dessiné."
+
+#: apps/network/templates/network/_canvas.html:68
+msgid "Loading the graph…"
+msgstr "Chargement du graphe…"
+
+#: apps/network/templates/network/_canvas.html:73
+msgid "Close"
+msgstr "Fermer"
+
+#: apps/network/templates/network/_canvas.html:78
+msgid "Nobody has written this page yet."
+msgstr "Personne n’a encore écrit cette page."
+
+#: apps/network/templates/network/_canvas.html:80
+msgid "Open the page"
+msgstr "Ouvrir la page"
+
+#: apps/network/templates/network/_canvas.html:86
+#: apps/network/templates/network/graph.html:29
+msgid "Unwritten pages"
+msgstr "Pages non écrites"
+
+#: apps/network/templates/network/_canvas.html:87
+msgid "This page"
+msgstr "Cette page"
+
+#: apps/network/templates/network/_canvas.html:89
+msgid "Only the closest pages are shown."
+msgstr "Seules les pages les plus proches sont affichées."
+
+#: apps/network/templates/network/_local.html:9
+#: apps/network/templates/network/graph.html:20
+msgid "Connections"
+msgstr "Connexions"
+
+#: apps/network/templates/network/_local.html:13
+msgid "Neighbours"
+msgstr "Voisins"
+
+#: apps/network/templates/network/_local.html:17
+msgid "Two steps"
+msgstr "À deux pas"
+
+#: apps/network/templates/network/graph.html:34
+msgid "Type of page"
+msgstr "Type de page"
+
+#: apps/network/templates/network/graph.html:35
+#: apps/network/templates/network/graph.html:39
+#: apps/network/templates/network/graph.html:43
+#: apps/network/templates/network/graph.html:52
+msgid "All"
+msgstr "Tout"
+
+#: apps/network/templates/network/graph.html:38
+msgid "Folder"
+msgstr "Dossier"
+
+#: apps/network/templates/network/graph.html:42 apps/pages/models.py:35
+#: apps/pages/templates/tag_detail.html:4
+#: apps/pages/templates/tag_detail.html:12
+msgid "Tag"
+msgstr "Étiquette"
+
+#: apps/network/templates/network/graph.html:47
+msgid "Period"
+msgstr "Période"
+
+#: apps/network/templates/network/graph.html:50 apps/timeline/models.py:360
+msgid "Era"
+msgstr "Ère"
+
+#: apps/network/templates/network/graph.html:61
+msgid "From year"
+msgstr "De l’année"
+
+#: apps/network/templates/network/graph.html:65
+msgid "To year"
+msgstr "À l’année"
+
+#: apps/network/templates/network/graph.html:72
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: apps/network/templates/network/graph.html:78
+msgid "A period keeps the events dated in it and the pages connected to them."
+msgstr ""
+"Une période garde les évènements qui y sont datés et les pages qui leur sont "
+"reliées."
+
 #: apps/notifications/apps.py:8 apps/notifications/models.py:22
 #: apps/notifications/templates/notifications.html:4
-#: apps/notifications/templates/notifications.html:7 templates/base.html:88
+#: apps/notifications/templates/notifications.html:7 templates/base.html:97
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -1013,11 +1204,6 @@ msgstr "Reconstruction des liens pour {total} séances..."
 #: apps/pages/management/commands/rebuild_page_links.py:33
 msgid "Done."
 msgstr "Terminé."
-
-#: apps/pages/models.py:35 apps/pages/templates/tag_detail.html:4
-#: apps/pages/templates/tag_detail.html:12
-msgid "Tag"
-msgstr "Étiquette"
 
 #: apps/pages/models.py:36 apps/pages/models.py:221
 #: apps/pages/templates/tag_detail.html:7
@@ -1283,7 +1469,9 @@ msgstr "Versions plus anciennes"
 
 #: apps/pages/templates/admin/pages/page/object_history.html:81
 msgid "No version yet: the history starts with the next change of this page."
-msgstr "Aucune version pour l’instant : l’historique commence à la prochaine modification de cette page."
+msgstr ""
+"Aucune version pour l’instant : l’historique commence à la prochaine "
+"modification de cette page."
 
 #: apps/pages/templates/admin/pages/page/object_history.html:85
 msgid "Actions"
@@ -1363,13 +1551,13 @@ msgstr "Mentionné dans"
 
 #: apps/pages/templates/search.html:4 apps/pages/templates/search.html:7
 #: apps/pages/templates/search.html:11 apps/pages/templates/search.html:22
-#: apps/setup/status.py:442 templates/404.html:11 templates/404.html:13
-#: templates/base.html:157
+#: apps/setup/status.py:443 templates/404.html:11 templates/404.html:13
+#: templates/base.html:166
 msgid "Search"
 msgstr "Recherche"
 
 #: apps/pages/templates/search.html:19 templates/404.html:12
-#: templates/base.html:154
+#: templates/base.html:163
 msgid "Search…"
 msgstr "Recherche…"
 
@@ -1389,7 +1577,7 @@ msgstr "Aucune page visible avec cette étiquette."
 msgid "No tags."
 msgstr "Aucune étiquette."
 
-#: apps/setup/admin.py:58 apps/setup/forms.py:227 apps/setup/models.py:265
+#: apps/setup/admin.py:58 apps/setup/forms.py:236 apps/setup/models.py:265
 msgid "Discord client secret"
 msgstr "Secret client Discord"
 
@@ -1429,21 +1617,21 @@ msgstr ""
 "Personnages, lieux, objets… chaque type a une couleur sur son badge et dans "
 "la navigation. Laissez vide pour la couleur automatique."
 
-#: apps/setup/admin.py:181 apps/setup/status.py:156
+#: apps/setup/admin.py:181 apps/setup/status.py:157
 #: templates/setup/configure.html:35
 msgid "Modules"
 msgstr "Modules"
 
-#: apps/setup/admin.py:193 apps/setup/status.py:441
+#: apps/setup/admin.py:194 apps/setup/status.py:442
 msgid "Backup"
 msgstr "Sauvegarde"
 
-#: apps/setup/admin.py:197 templates/setup/discord.html:3
+#: apps/setup/admin.py:198 templates/setup/discord.html:3
 #: templates/setup/discord.html:4
 msgid "Discord sign-in"
 msgstr "Connexion Discord"
 
-#: apps/setup/admin.py:200
+#: apps/setup/admin.py:201
 msgid ""
 "Optional. Create an application in the Discord developer portal and give it "
 "the redirect URL below."
@@ -1451,11 +1639,11 @@ msgstr ""
 "Facultatif. Créez une application dans le portail développeur de Discord et "
 "indiquez-lui l'URL de redirection ci-dessous."
 
-#: apps/setup/admin.py:221
+#: apps/setup/admin.py:222
 msgid "Redirect URL"
 msgstr "URL de redirection"
 
-#: apps/setup/admin.py:272
+#: apps/setup/admin.py:273
 msgid ""
 "The site language has changed, but the texts already written are not "
 "converted: the existing translations stay as they are, so check that the "
@@ -1465,7 +1653,7 @@ msgstr ""
 "convertis : les traductions existantes restent telles quelles, vérifiez donc "
 "que les textes de chaque langue sont à la bonne place."
 
-#: apps/setup/admin.py:376
+#: apps/setup/admin.py:377
 #, python-format
 msgid "Set by environment variables, so not editable here: %(names)s."
 msgstr ""
@@ -1574,7 +1762,7 @@ msgstr "Bas"
 msgid "Follow the theme"
 msgstr "Suivre le thème"
 
-#: apps/setup/apps.py:8 apps/setup/status.py:438
+#: apps/setup/apps.py:8 apps/setup/status.py:439
 #: quillkeep/settings/unfold.py:236
 msgid "Instance"
 msgstr "Instance"
@@ -1736,32 +1924,37 @@ msgstr ""
 "Liste les pages vers lesquelles un lien pointe, mais qui restent à écrire."
 
 #: apps/setup/forms.py:149
+msgid "Shows how pages connect through their links and relations."
+msgstr ""
+"Montre comment les pages se relient par leurs liens et leurs relations."
+
+#: apps/setup/forms.py:156
 msgid "Write the content in several languages. Can be turned on later."
 msgstr "Écrire le contenu en plusieurs langues. Peut être activé plus tard."
 
-#: apps/setup/forms.py:198
+#: apps/setup/forms.py:207
 msgid "Enter a colour such as #2563eb."
 msgstr "Saisissez une couleur telle que #2563eb."
 
-#: apps/setup/forms.py:224 apps/setup/models.py:262
+#: apps/setup/forms.py:233 apps/setup/models.py:262
 msgid "Discord client ID"
 msgstr "Identifiant client Discord"
 
-#: apps/setup/forms.py:233
+#: apps/setup/forms.py:242
 msgid "Your Discord user ID"
 msgstr "Votre identifiant utilisateur Discord"
 
-#: apps/setup/forms.py:236
+#: apps/setup/forms.py:245
 msgid "A Discord ID is a long number."
 msgstr "Un identifiant Discord est un long nombre."
 
-#: apps/setup/forms.py:238
+#: apps/setup/forms.py:247
 msgid "Optional. Lets you sign in with Discord as this administrator."
 msgstr ""
 "Facultatif. Vous permet de vous connecter avec Discord en tant que cet "
 "administrateur."
 
-#: apps/setup/forms.py:257
+#: apps/setup/forms.py:266
 msgid "Give both the Discord client ID and the client secret, or neither."
 msgstr ""
 "Indiquez à la fois l'identifiant client et le secret client Discord, ou "
@@ -1985,7 +2178,7 @@ msgstr ""
 "Les images téléversées sont toujours servies par le serveur web et restent "
 "accessibles à qui en connaît l'adresse."
 
-#: apps/setup/models.py:268 apps/setup/status.py:157
+#: apps/setup/models.py:268 apps/setup/status.py:158
 msgid "Site language"
 msgstr "Langue du site"
 
@@ -2032,6 +2225,14 @@ msgstr ""
 
 #: apps/setup/models.py:310
 msgid ""
+"A graph of how pages connect, around each page and for the whole wiki. When "
+"off it is hidden everywhere."
+msgstr ""
+"Un graphe des connexions entre les pages, autour de chacune et pour tout le "
+"wiki. Désactivé, il est caché partout."
+
+#: apps/setup/models.py:318
+msgid ""
 "Pages, tags, campaigns, maps and the calendar can be written in several "
 "languages, and visitors choose theirs. When off, the site has a single "
 "language; translations are kept."
@@ -2040,11 +2241,11 @@ msgstr ""
 "plusieurs langues, et les visiteurs choisissent la leur. Désactivé, le site "
 "n'a qu'une seule langue ; les traductions sont conservées."
 
-#: apps/setup/models.py:316 apps/setup/status.py:373
+#: apps/setup/models.py:324 apps/setup/status.py:374
 msgid "Automatic backup"
 msgstr "Sauvegarde automatique"
 
-#: apps/setup/models.py:319
+#: apps/setup/models.py:327
 msgid ""
 "Once a day, a copy of the database and of the uploaded files is kept on the "
 "server (the latest few). It is on the same disk as the site: download copies "
@@ -2054,33 +2255,33 @@ msgstr ""
 "sur le serveur (les dernières). Elle est sur le même disque que le site : "
 "téléchargez des copies de temps en temps, ou copiez-les ailleurs."
 
-#: apps/setup/models.py:325
+#: apps/setup/models.py:333
 msgid "Setup completed at"
 msgstr "Installation terminée le"
 
-#: apps/setup/models.py:329 apps/setup/models.py:330 apps/setup/models.py:336
+#: apps/setup/models.py:337 apps/setup/models.py:338 apps/setup/models.py:344
 #: apps/setup/templates/admin/instance_status.html:49
 #: quillkeep/settings/unfold.py:241
 msgid "Instance settings"
 msgstr "Réglages de l'instance"
 
-#: apps/setup/models.py:333
+#: apps/setup/models.py:341
 msgid "Can download a backup"
 msgstr "Peut télécharger une sauvegarde"
 
-#: apps/setup/models.py:357
+#: apps/setup/models.py:365
 msgid "Font file"
 msgstr "Fichier de police"
 
-#: apps/setup/models.py:358
+#: apps/setup/models.py:366
 msgid "Added on"
 msgstr "Ajoutée le"
 
-#: apps/setup/models.py:362
+#: apps/setup/models.py:370
 msgid "Custom font"
 msgstr "Police personnelle"
 
-#: apps/setup/models.py:363
+#: apps/setup/models.py:371
 msgid "Custom fonts"
 msgstr "Polices personnelles"
 
@@ -2093,7 +2294,7 @@ msgstr "Page d'exemple"
 msgid "Home page"
 msgstr "Page d'accueil"
 
-#: apps/setup/services.py:236
+#: apps/setup/services.py:238
 msgid ""
 "A wiki for tabletop role-playing worlds: campaigns, maps, calendars and more."
 msgstr ""
@@ -2117,7 +2318,7 @@ msgid "Debug mode shows internal details to visitors: turn it off."
 msgstr ""
 "Le mode debug montre des détails internes aux visiteurs : désactivez-le."
 
-#: apps/setup/status.py:114 apps/setup/status.py:376
+#: apps/setup/status.py:114 apps/setup/status.py:377
 msgid "off"
 msgstr "désactivé"
 
@@ -2141,65 +2342,65 @@ msgstr "oui"
 msgid "no"
 msgstr "non"
 
-#: apps/setup/status.py:171
+#: apps/setup/status.py:172
 msgid "Size"
 msgstr "Taille"
 
-#: apps/setup/status.py:174
+#: apps/setup/status.py:175
 msgid "Write-ahead log"
 msgstr "Journal d'écriture (WAL)"
 
-#: apps/setup/status.py:177
+#: apps/setup/status.py:178
 msgid "The log keeps growing: a long read may be blocking its checkpoint."
 msgstr ""
 "Le journal ne cesse de grossir : une lecture trop longue empêche peut-être "
 "de le replier."
 
-#: apps/setup/status.py:185
+#: apps/setup/status.py:186
 msgid "Journal mode"
 msgstr "Mode de journal"
 
-#: apps/setup/status.py:188
+#: apps/setup/status.py:189
 msgid "Several workers expect the WAL mode."
 msgstr "Plusieurs workers attendent le mode WAL."
 
-#: apps/setup/status.py:198
+#: apps/setup/status.py:199
 msgid "Integrity check"
 msgstr "Vérification d'intégrité"
 
-#: apps/setup/status.py:201
+#: apps/setup/status.py:202
 msgid "Restore the latest backup."
 msgstr "Restaurez la dernière sauvegarde."
 
-#: apps/setup/status.py:241
+#: apps/setup/status.py:242
 msgid "database"
 msgstr "base de données"
 
-#: apps/setup/status.py:244 apps/setup/status.py:253 apps/setup/status.py:259
+#: apps/setup/status.py:245 apps/setup/status.py:254 apps/setup/status.py:260
 msgid "Cache"
 msgstr "Cache"
 
-#: apps/setup/status.py:245
+#: apps/setup/status.py:246
 msgid "no answer"
 msgstr "pas de réponse"
 
-#: apps/setup/status.py:248
+#: apps/setup/status.py:249
 msgid ""
 "The site works without it, but slowly. Check the cache service (CACHE_URL)."
 msgstr ""
 "Le site fonctionne sans lui, mais lentement. Vérifiez le service de cache "
 "(CACHE_URL)."
 
-#: apps/setup/status.py:256
+#: apps/setup/status.py:257
 msgid "The cache answers slowly: is it on the same machine or network?"
 msgstr ""
 "Le cache répond lentement : est-il sur la même machine ou le même réseau ?"
 
-#: apps/setup/status.py:263
+#: apps/setup/status.py:264
 msgid "not set"
 msgstr "non défini"
 
-#: apps/setup/status.py:266
+#: apps/setup/status.py:267
 msgid ""
 "The database is the cache. A Valkey service (see docker-compose.yml) is much "
 "faster when several people read at once."
@@ -2208,181 +2409,181 @@ msgstr ""
 "compose.yml) est bien plus rapide quand plusieurs personnes lisent en même "
 "temps."
 
-#: apps/setup/status.py:273
+#: apps/setup/status.py:274
 msgid "Cache memory"
 msgstr "Mémoire du cache"
 
-#: apps/setup/status.py:276
+#: apps/setup/status.py:277
 msgid "Cache hits"
 msgstr "Réussites du cache"
 
-#: apps/setup/status.py:279
+#: apps/setup/status.py:280
 msgid "Entries dropped for lack of memory"
 msgstr "Entrées supprimées faute de mémoire"
 
-#: apps/setup/status.py:282
+#: apps/setup/status.py:283
 msgid "Raise CACHE_MEMORY: what is dropped has to be computed again."
 msgstr "Augmentez CACHE_MEMORY : ce qui est supprimé doit être recalculé."
 
-#: apps/setup/status.py:290
+#: apps/setup/status.py:291
 msgid "Workers"
 msgstr "Workers"
 
-#: apps/setup/status.py:291
+#: apps/setup/status.py:292
 msgid "threads"
 msgstr "threads"
 
-#: apps/setup/status.py:293
+#: apps/setup/status.py:294
 msgid "WEB_CONCURRENCY and WEB_THREADS change them."
 msgstr "WEB_CONCURRENCY et WEB_THREADS les modifient."
 
-#: apps/setup/status.py:297
+#: apps/setup/status.py:298
 msgid "Database connections"
 msgstr "Connexions à la base"
 
-#: apps/setup/status.py:298
+#: apps/setup/status.py:299
 msgid "kept open"
 msgstr "gardées ouvertes"
 
-#: apps/setup/status.py:298
+#: apps/setup/status.py:299
 msgid "opened for each request"
 msgstr "ouvertes à chaque requête"
 
-#: apps/setup/status.py:303
+#: apps/setup/status.py:304
 msgid "Pages kept for visitors who are not signed in"
 msgstr "Pages gardées pour les visiteurs non connectés"
 
-#: apps/setup/status.py:304
+#: apps/setup/status.py:305
 msgid "not kept"
 msgstr "non gardées"
 
-#: apps/setup/status.py:308
+#: apps/setup/status.py:309
 msgid "PUBLIC_CACHE_SECONDS=10 lets the gateway absorb a crowd."
 msgstr "PUBLIC_CACHE_SECONDS=10 permet à la passerelle d'absorber une foule."
 
-#: apps/setup/status.py:311
+#: apps/setup/status.py:312
 msgid "Pages known to the navigation"
 msgstr "Pages connues de la navigation"
 
-#: apps/setup/status.py:321
+#: apps/setup/status.py:322
 msgid "Rebuilding the access map and the navigation"
 msgstr "Reconstruction de la carte des accès et de la navigation"
 
-#: apps/setup/status.py:324
+#: apps/setup/status.py:325
 msgid "A very large wiki: give it more CPU."
 msgstr "Un très grand wiki : donnez-lui plus de processeur."
 
-#: apps/setup/status.py:331
+#: apps/setup/status.py:332
 msgid "Uploaded files"
 msgstr "Fichiers envoyés"
 
-#: apps/setup/status.py:335
+#: apps/setup/status.py:336
 msgid "Free disk space"
 msgstr "Espace disque libre"
 
-#: apps/setup/status.py:338
+#: apps/setup/status.py:339
 msgid "The disk is almost full."
 msgstr "Le disque est presque plein."
 
-#: apps/setup/status.py:353
+#: apps/setup/status.py:354
 msgid "Last backup"
 msgstr "Dernière sauvegarde"
 
-#: apps/setup/status.py:354
+#: apps/setup/status.py:355
 msgid "never"
 msgstr "jamais"
 
-#: apps/setup/status.py:357
+#: apps/setup/status.py:358
 msgid ""
 "Download one from this page, or turn on the automatic backup in the settings."
 msgstr ""
 "Téléchargez-en une depuis cette page, ou activez la sauvegarde automatique "
 "dans les réglages."
 
-#: apps/setup/status.py:365
+#: apps/setup/status.py:366
 msgid "Copy kept on the server"
 msgstr "Copie gardée sur le serveur"
 
-#: apps/setup/status.py:366
+#: apps/setup/status.py:367
 msgid "Last download"
 msgstr "Dernier téléchargement"
 
-#: apps/setup/status.py:374
+#: apps/setup/status.py:375
 #, python-format
 msgid "every day, %(count)s kept"
 msgstr "chaque jour, %(count)s gardées"
 
-#: apps/setup/status.py:379
+#: apps/setup/status.py:380
 msgid ""
 "The latest copy is older than two days: look at the logs of the application."
 msgstr ""
 "La dernière copie date de plus de deux jours : regardez les journaux de "
 "l'application."
 
-#: apps/setup/status.py:390 apps/setup/status.py:397 apps/setup/status.py:405
+#: apps/setup/status.py:391 apps/setup/status.py:398 apps/setup/status.py:406
 msgid "Search index"
 msgstr "Index de recherche"
 
-#: apps/setup/status.py:391
+#: apps/setup/status.py:392
 msgid "unreadable"
 msgstr "illisible"
 
-#: apps/setup/status.py:393
+#: apps/setup/status.py:394
 msgid "Rebuild it: manage.py rebuild_index"
 msgstr "Reconstruisez-le : manage.py rebuild_index"
 
-#: apps/setup/status.py:401
+#: apps/setup/status.py:402
 msgid ""
 "Some pages are missing from the search. Rebuild it: manage.py rebuild_index"
 msgstr ""
 "Des pages manquent dans la recherche. Reconstruisez l'index : manage.py "
 "rebuild_index"
 
-#: apps/setup/status.py:413
+#: apps/setup/status.py:414
 msgid "E-mail"
 msgstr "E-mail"
 
-#: apps/setup/status.py:414
+#: apps/setup/status.py:415
 msgid "console (nothing is sent)"
 msgstr "console (rien n'est envoyé)"
 
-#: apps/setup/status.py:420
+#: apps/setup/status.py:421
 msgid "configured"
 msgstr "configuré"
 
-#: apps/setup/status.py:420
+#: apps/setup/status.py:421
 msgid "not configured"
 msgstr "non configuré"
 
-#: apps/setup/status.py:423
+#: apps/setup/status.py:424
 msgid "Valid invitations"
 msgstr "Invitations valides"
 
-#: apps/setup/status.py:428 apps/setup/status.py:445
+#: apps/setup/status.py:429 apps/setup/status.py:446
 msgid "Fixed by the environment"
 msgstr "Fixé par l'environnement"
 
-#: apps/setup/status.py:428
+#: apps/setup/status.py:429
 msgid "nothing"
 msgstr "rien"
 
-#: apps/setup/status.py:437
+#: apps/setup/status.py:438
 msgid "Software"
 msgstr "Logiciel"
 
-#: apps/setup/status.py:439
+#: apps/setup/status.py:440
 msgid "Database"
 msgstr "Base de données"
 
-#: apps/setup/status.py:440
+#: apps/setup/status.py:441
 msgid "Files"
 msgstr "Fichiers"
 
-#: apps/setup/status.py:443
+#: apps/setup/status.py:444
 msgid "Performance"
 msgstr "Performance"
 
-#: apps/setup/status.py:444
+#: apps/setup/status.py:445
 msgid "Sign-in and e-mail"
 msgstr "Connexion et e-mail"
 
@@ -2401,11 +2602,6 @@ msgstr "Sombre"
 #: apps/setup/templates/admin/instance_preview_panel.html:40
 msgid "Light"
 msgstr "Clair"
-
-#: apps/setup/templates/admin/instance_preview_panel.html:46
-#: apps/setup/templates/admin/instance_preview_panel.html:47
-msgid "Full screen"
-msgstr "Plein écran"
 
 #: apps/setup/templates/admin/instance_preview_panel.html:53
 #: apps/setup/templates/admin/instance_preview_panel.html:54
@@ -2849,10 +3045,6 @@ msgstr "Nul si début indéfini"
 msgid "Null if undefined end"
 msgstr "Nul si fin indéfinie"
 
-#: apps/timeline/models.py:360
-msgid "Era"
-msgstr "Ère"
-
 #: apps/timeline/models.py:361
 #: apps/timeline/templates/calendar_overview.html:98
 #: quillkeep/settings/unfold.py:207
@@ -3024,7 +3216,7 @@ msgstr ""
 #: templates/403.html:10 templates/account/invitation_invalid.html:8
 #: templates/account/login.html:10 templates/account/login.html:69
 #: templates/account/signup.html:74 templates/account/signup_closed.html:19
-#: templates/base.html:145
+#: templates/base.html:154
 msgid "Login"
 msgstr "Connexion"
 
@@ -3180,23 +3372,23 @@ msgstr "Logo de %(name)s"
 msgid "Home"
 msgstr "Accueil"
 
-#: templates/base.html:93
+#: templates/base.html:102
 msgid " unread notification(s)"
 msgstr " notification(s) non lue(s)"
 
-#: templates/base.html:101
+#: templates/base.html:110
 msgid "Toggle theme"
 msgstr "Changer le thème"
 
-#: templates/base.html:113
+#: templates/base.html:122
 msgid "Change language"
 msgstr "Changer de langue"
 
-#: templates/base.html:139
+#: templates/base.html:148
 msgid "Logout"
 msgstr "Déconnexion"
 
-#: templates/base.html:179
+#: templates/base.html:188
 msgid "Powered by"
 msgstr "Propulsé par"
 
@@ -3221,7 +3413,7 @@ msgstr "Compte administrateur"
 msgid "Your wiki"
 msgstr "Votre wiki"
 
-#: templates/setup/configure.html:43
+#: templates/setup/configure.html:44
 msgid ""
 "You can change all of this later in the administration, under Instance "
 "settings."
@@ -3229,7 +3421,7 @@ msgstr ""
 "Vous pourrez tout modifier plus tard dans l'administration, sous Réglages de "
 "l'instance."
 
-#: templates/setup/configure.html:47
+#: templates/setup/configure.html:48
 msgid "Create my wiki"
 msgstr "Créer mon wiki"
 

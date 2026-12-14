@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Connection graph" %}{% endblock %}
+
+{% block supplementary %}
+    <link rel="stylesheet" href="{% static "css/pages/graph.css" %}">
+{% endblock %}
+
+{# No sidebar: the graph takes the whole width. #}
+{% block columns %}{% endblock %}
+
+{% block content %}
+    <section class="space-y-4" data-graph="global"
+             data-url="{% url 'graph-data' %}"
+             data-lang="{{ LANGUAGE_CODE }}">
+        <h1 class="text-3xl font-semibold tracking-tight">{% trans "Connection graph" %}</h1>
+        <form class="graph-filters card" data-graph-filters>
+            <fieldset class="graph-chips">
+                <legend class="graph-filters__title">{% trans "Connections" %}</legend>
+                {% for code, label in kinds %}
+                    <label class="graph-chip graph-chip--{{ code }}">
+                        <input type="checkbox" name="kind" value="{{ code }}" checked>
+                        <span>{{ label }}</span>
+                    </label>
+                {% endfor %}
+                <label class="graph-chip graph-chip--ghosts">
+                    <input type="checkbox" name="ghosts" checked>
+                    <span>{% trans "Unwritten pages" %}</span>
+                </label>
+            </fieldset>
+            <div class="graph-fields">
+                <label class="graph-field" data-filter="type">
+                    <span>{% trans "Type of page" %}</span>
+                    <select name="type"><option value="">{% trans "All" %}</option></select>
+                </label>
+                <label class="graph-field" data-filter="folder">
+                    <span>{% trans "Folder" %}</span>
+                    <select name="folder"><option value="">{% trans "All" %}</option></select>
+                </label>
+                <label class="graph-field" data-filter="tag">
+                    <span>{% trans "Tag" %}</span>
+                    <select name="tag"><option value="">{% trans "All" %}</option></select>
+                </label>
+                {% if show_period %}
+                    <fieldset class="graph-period" aria-describedby="graph-period-help">
+                        <legend class="sr-only">{% trans "Period" %}</legend>
+                        {% if eras %}
+                            <label class="graph-field">
+                                <span>{% trans "Era" %}</span>
+                                <select name="era">
+                                    <option value="">{% trans "All" %}</option>
+                                    {% for era in eras %}
+                                        <option data-from="{{ era.start.year|default_if_none:""|stringformat:"s" }}"
+                                                data-to="{{ era.end.year|default_if_none:""|stringformat:"s" }}">{{ era.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                        {% endif %}
+                        <label class="graph-field graph-field--year">
+                            <span>{% trans "From year" %}</span>
+                            <input type="number" name="from">
+                        </label>
+                        <label class="graph-field graph-field--year">
+                            <span>{% trans "To year" %}</span>
+                            <input type="number" name="to">
+                        </label>
+                    </fieldset>
+                {% endif %}
+                <button type="reset" class="btn btn-outline btn-sm graph-reset">
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    {% trans "Reset" %}
+                </button>
+            </div>
+            {% if show_period %}
+                <p class="graph-note" id="graph-period-help">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    {% trans "A period keeps the events dated in it and the pages connected to them." %}
+                </p>
+            {% endif %}
+        </form>
+        {% include "network/_canvas.html" %}
+    </section>
+{% endblock %}

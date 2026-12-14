@@ -1,0 +1,350 @@
+/* Connection graph (frontend/graph/graph.js): colours follow the theme's variables. */
+.graph-frame {
+    position: relative;
+    border: 1px solid var(--neutral-200);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    overflow: hidden;
+}
+.graph-canvas {
+    height: 70vh;
+    min-height: 24rem;
+}
+[data-graph="local"] .graph-canvas {
+    height: 24rem;
+}
+.graph-status {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: var(--neutral-500);
+    pointer-events: none;
+}
+.graph-status[hidden],
+.graph-panel[hidden],
+.graph-panel [hidden] {
+    display: none;
+}
+.graph-panel {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: min(20rem, calc(100% - 1.5rem));
+    max-height: calc(100% - 1.5rem);
+    overflow-y: auto;
+    padding: 0.75rem 1rem;
+    z-index: 1;
+}
+.graph-panel__close {
+    float: right;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.graph-panel__title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.graph-panel__thumb {
+    max-height: 8rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.375rem;
+}
+.graph-panel__text,
+.graph-panel__ghost {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+.graph-note {
+    font-size: 0.875rem;
+    color: var(--neutral-500);
+}
+.graph-depth {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.875rem;
+}
+
+/* ---------------------------------------------------------------- toolbar, list, legend */
+.graph-toolbar {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    /* The drawing stays reachable between the tools. */
+    pointer-events: none;
+}
+.graph-toolbar > * {
+    pointer-events: auto;
+}
+.graph-tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 0.375rem;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+}
+.graph-tool:hover,
+.graph-tool[aria-pressed="true"] {
+    background: var(--neutral-100);
+}
+.graph-tool[hidden],
+.graph-search[hidden] {
+    display: none;
+}
+.graph-toolbar .graph-search {
+    box-sizing: border-box;
+    width: 14rem;
+    max-width: 100%;
+    height: 2.25rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 0.375rem;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.875rem;
+}
+/* The panel of a page opens under the tools. */
+.graph-frame .graph-panel {
+    top: 3.75rem;
+    max-height: calc(100% - 4.5rem);
+    z-index: 2;
+}
+.graph-list {
+    box-sizing: border-box;
+    height: 70vh;
+    min-height: 24rem;
+    overflow-y: auto;
+    padding: 3.75rem 1.25rem 1.25rem;
+    font-size: 0.875rem;
+}
+[data-graph="local"] .graph-list {
+    height: 24rem;
+}
+.graph-list[hidden],
+.graph-canvas[hidden] {
+    display: none;
+}
+.graph-list > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: 1rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.graph-list a,
+.graph-list strong {
+    font-weight: 600;
+}
+.graph-list p {
+    margin: 0.15rem 0 0;
+    color: var(--neutral-500);
+}
+.graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--neutral-500);
+}
+.graph-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.graph-legend li::before {
+    content: "";
+    box-sizing: border-box;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--dot, transparent);
+    border: 2px solid var(--ring-colour, transparent);
+}
+
+/* ---------------------------------------------------------------- full screen */
+/* The class stands in where a browser cannot put an element in full screen (iPhone). */
+.graph-frame:fullscreen,
+.graph-frame--expanded {
+    border: 0;
+    border-radius: 0;
+}
+.graph-frame--expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+}
+.graph-frame:fullscreen .graph-canvas,
+.graph-frame:fullscreen .graph-list,
+.graph-frame--expanded .graph-canvas,
+.graph-frame--expanded .graph-list {
+    height: 100% !important;
+}
+
+/* ---------------------------------------------------------------- filters */
+.graph-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+}
+.graph-filters fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+.graph-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.graph-filters__title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+/* A family of connections: a pill that is also its legend, with the colour of its lines. */
+.graph-chip {
+    --chip: var(--neutral-300);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 999px;
+    color: var(--neutral-500);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.graph-chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+/* Shown or hidden is told by the dot too (full or hollow), not by the colour alone. */
+.graph-chip::before {
+    content: "";
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 2px solid var(--chip);
+    border-radius: 50%;
+}
+.graph-chip:hover {
+    border-color: var(--neutral-300);
+    background: var(--neutral-100);
+}
+.graph-chip:has(input:checked) {
+    border-color: var(--neutral-300);
+    background: var(--neutral-100);
+    color: var(--text);
+}
+.graph-chip:has(input:checked)::before {
+    background: var(--chip);
+}
+.graph-chip:has(input:focus-visible) {
+    box-shadow: var(--ring);
+}
+.graph-chip--rivalry { --chip: #dc2626; }
+.graph-chip--alliance { --chip: #16a34a; }
+.graph-chip--family { --chip: #d97706; }
+.graph-chip--hierarchy { --chip: #7c3aed; }
+.graph-chip--other { --chip: #0891b2; }
+.graph-chip--ghosts { --chip: #dc2626; }
+.graph-chip--ghosts:has(input:checked)::before { background: transparent; }
+.graph-chip--ghosts::before { border-style: dotted; }
+.graph-chip--ghosts:has(input:checked)::before { border-style: solid; }
+
+.graph-fields,
+.graph-period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+.graph-fields {
+    padding-top: 1rem;
+    border-top: 1px solid var(--neutral-200);
+}
+.graph-field {
+    display: flex;
+    flex: 1 1 8rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 14rem;
+}
+.graph-field[hidden] {
+    display: none;
+}
+.graph-field > span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--neutral-500);
+}
+.graph-field--year {
+    flex: 0 1 6.5rem;
+}
+/* Over "form input[type=number]" and "form select" of the site: one height for all. */
+.graph-filters .graph-field select,
+.graph-filters .graph-field input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 2.25rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--neutral-300);
+    border-radius: 0.375rem;
+    background: var(--bg);
+    color: var(--text);
+}
+.graph-period {
+    flex: 2 1 20rem;
+}
+.graph-reset {
+    height: 2.25rem;
+    margin-left: auto;
+}
+.graph-filters .graph-note {
+    margin: 0;
+    font-size: 0.75rem;
+}
+/* On a phone: the era on its own line, the two years side by side. */
+@media (max-width: 40rem) {
+    .graph-field {
+        max-width: none;
+    }
+    .graph-period,
+    .graph-period .graph-field {
+        flex-basis: 100%;
+    }
+    .graph-period .graph-field--year {
+        flex: 1 1 0;
+    }
+}
+@media (min-width: 64rem) {
+    .graph-period {
+        padding-left: 0.75rem !important;
+        border-left: 1px solid var(--neutral-200) !important;
+    }
+}
+/* The empty sidebar of the layout takes no row under the graph. */
+.layout__content:has([data-graph="global"]) + .layout__sidebar {
+    display: none;
+}

@@ -1,0 +1,90 @@
+{% load i18n %}
+<div class="graph-frame"
+     data-graph-frame
+     data-hint-wheel="{% trans "Hold Ctrl and scroll to zoom" %}"
+     data-hint-apple="{% trans "Hold ⌘ and scroll to zoom" %}"
+     data-hint-touch="{% trans "Use two fingers to move the graph" %}">
+    <div class="graph-canvas"
+         data-graph-canvas
+         role="img"
+         data-summary="{% trans "Connection graph. Pages: {pages}, connections: {connections}." %}"></div>
+    <div class="graph-list"
+         data-graph-list
+         data-unwritten="{% trans "not written yet" %}"
+         data-line="{% trans "{family}: {names}" %}"
+         hidden></div>
+    <div class="graph-toolbar">
+        <button type="button"
+                class="graph-tool"
+                data-graph-action="zoom-in"
+                title="{% trans "Zoom in" %}"
+                aria-label="{% trans "Zoom in" %}">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+        <button type="button"
+                class="graph-tool"
+                data-graph-action="zoom-out"
+                title="{% trans "Zoom out" %}"
+                aria-label="{% trans "Zoom out" %}">
+            <i class="fa-solid fa-minus" aria-hidden="true"></i>
+        </button>
+        <button type="button"
+                class="graph-tool"
+                data-graph-action="recentre"
+                title="{% trans "Recentre" %}"
+                aria-label="{% trans "Recentre" %}">
+            <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+        </button>
+        <button type="button"
+                class="graph-tool"
+                data-graph-action="list"
+                aria-pressed="false"
+                title="{% trans "Show as a list" %}"
+                aria-label="{% trans "Show as a list" %}">
+            <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+        </button>
+        <button type="button"
+                class="graph-tool"
+                data-graph-fullscreen
+                data-enter="{% trans "Full screen" %}"
+                data-leave="{% trans "Leave full screen" %}"
+                title="{% trans "Full screen" %}"
+                aria-label="{% trans "Full screen" %}">
+            <i class="fa-solid fa-expand" aria-hidden="true"></i>
+        </button>
+        <input type="search"
+               class="graph-search"
+               data-graph-search
+               list="graph-titles"
+               autocomplete="off"
+               placeholder="{% trans "Find a page" %}"
+               aria-label="{% trans "Find a page" %}">
+        <datalist id="graph-titles" data-graph-titles></datalist>
+    </div>
+    <p class="graph-status"
+       data-graph-status
+       data-empty="{% trans "Nothing matches these filters." %}"
+       data-error="{% trans "The graph could not be drawn." %}"
+       role="status">{% trans "Loading the graph…" %}</p>
+    <div class="graph-panel card" data-graph-panel hidden>
+        <button type="button"
+                class="graph-panel__close"
+                data-panel-close
+                aria-label="{% trans "Close" %}">&times;</button>
+        <h3 class="graph-panel__title" data-panel-title></h3>
+        <img class="graph-panel__thumb" data-panel-thumb alt="" hidden>
+        <div class="graph-panel__text" data-panel-text></div>
+        <p class="graph-panel__ghost" data-panel-ghost hidden>
+            {% trans "Nobody has written this page yet." %}
+        </p>
+        <a class="btn btn-outline btn-sm" data-panel-open>{% trans "Open the page" %}</a>
+        <a class="btn btn-outline btn-sm" data-panel-create hidden>{% trans "Create this page" %}</a>
+    </div>
+</div>
+<ul class="graph-legend"
+    data-graph-legend
+    data-unwritten="{% trans "Unwritten pages" %}"
+    data-centre="{% trans "This page" %}"></ul>
+<p class="graph-note" data-graph-truncated hidden>
+    {% trans "Only the closest pages are shown." %}
+</p>

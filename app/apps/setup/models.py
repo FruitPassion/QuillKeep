@@ -303,6 +303,14 @@ class InstanceSettings(models.Model):
             "written yet. When off they leave the administration."
         ),
     )
+    network_enabled = models.BooleanField(
+        _("Connection graph"),
+        default=True,
+        help_text=_(
+            "A graph of how pages connect, around each page and for the whole wiki. When off "
+            "it is hidden everywhere."
+        ),
+    )
     multilingual_enabled = models.BooleanField(
         _("Multilingual"),
         default=False,

@@ -83,6 +83,7 @@ def localized():
     return [
         path("campaigns/", include("campaigns.urls")),
         path("calendar/", include("timeline.urls")),
+        path("graph/", include("network.urls")),
         path("notifications/", include("notifications.urls")),
         path("", include("core.urls")),
         path("", include("pages.urls")),
