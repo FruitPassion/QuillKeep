@@ -18,15 +18,15 @@ What has to be done before publishing: clean-up, online backup, optional modules
 
 The basics of a wiki: backlinks, [[Title]] links in the Obsidian syntax, wanted pages in red, page history, orphan pages, unlinked mentions, maps tied to pages, home page.
 
-- [ ] **Orphan pages** (Medium): List the pages that no other page links to.
-- [ ] **Home page** (Medium): Show the recently created and recently edited pages on the home page.
-- [ ] **Unlinked mentions** (Medium): Spot page titles written as plain text and offer to turn them into links.
-- [ ] **Maps and pages, both ways** (Medium): Show where a place is on its page, and list the maps of the wiki.
 - [x] **Page history** (High): Keep the previous versions of a page, compare two versions and restore one.
 - [x] **Backlinks** (High): List, at the bottom of each page, the pages that mention it.
 - [x] **Wanted pages** (High): List the links to pages that do not exist yet, and show them as red links in the text.
 - [x] **[[Title]] links** (High): Link pages with [[Title]], in the same syntax as Obsidian, with an autocompletion in the editor.
+- [x] **Orphan pages** (Medium): List the pages that no other page links to.
+- [x] **Home page** (Medium): Show the recently created and recently edited pages on the home page.
 - [x] **Translated content** (Medium): Translate pages, maps, campaigns and calendar entries into several languages.
+- [x] **Unlinked mentions** (Medium): Spot page titles written as plain text and offer to turn them into links.
+- [x] **Maps and pages, both ways** (Medium): Show where a place is on its page, and list the maps of the wiki.
 - [x] **Connection graph** (Low): A graph of how pages connect, through links and relations: around each page, and for the whole wiki, filterable by relation type and period.
 
 ## v0.3 – Bring your world
