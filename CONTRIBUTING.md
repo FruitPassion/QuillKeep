@@ -93,7 +93,10 @@ compares the copy with the original and tells you what to bring over.
 
 ## Pull requests, releases
 
-Pull requests are reviewed on GitHub; the CI must pass. Versions follow
+Pull requests are reviewed on GitHub; the CI must pass. The maintainers then apply a pull request
+on their side, and it comes back to `main` as commits that keep you as their author; GitHub then
+shows the pull request as closed rather than merged. The history of this repository starts at
+version 0.1.1. Versions follow
 [Semantic Versioning](https://semver.org/): the maintainers tag them, the image is published on
 `ghcr.io` and the notes of the release come from `CHANGELOG.md` (so say in the pull request what
 should be in it). A security problem is not reported in an issue: see [SECURITY.md](SECURITY.md).
