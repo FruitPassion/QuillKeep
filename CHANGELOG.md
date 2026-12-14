@@ -14,6 +14,7 @@ All notable changes to this project are documented here. The format follows
 - *Wanted pages*, in the admin: the pages that pages, sessions and calendar entries link to but
   nobody has written yet, with a button to create each one. It is part of a new *Wiki health* module,
   on by default (`ENABLE_HEALTH`).
+- *Mentioned in*, below a page or a folder: the pages and sessions whose text links to it.
 
 ### Fixed
 
@@ -25,7 +26,7 @@ All notable changes to this project are documented here. The format follows
 ### Upgrade notes
 
 - Run `python manage.py rebuild_page_links` once, so that the `[[links]]` already written in your
-  pages are recorded.
+  pages and sessions are recorded.
 
 ## [0.1.1] - 2026-12-14
 

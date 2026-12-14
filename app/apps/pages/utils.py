@@ -42,18 +42,24 @@ def rebuild_page_links_for(page: Page):
     )
 
 
+def links_about(page: Page) -> Q:
+    """The recorded links that may lead elsewhere now that ``page`` has appeared, or changed
+    its name or place."""
+    return (
+        Q(to_page=page)
+        | Q(target_title__iexact=page.title)
+        | Q(
+            to_page=None,
+            target_slug__in=[page.slug, wikilinks.slug_for_missing(page.title)],
+        )
+    )
+
+
 def rebuild_links_about(page: Page):
     """``page`` has appeared, or changed its name or place: the pages whose links may now lead
     elsewhere are linked again."""
     sources = (
-        PageLink.objects.filter(
-            Q(to_page=page)
-            | Q(target_title__iexact=page.title)
-            | Q(
-                to_page=None,
-                target_slug__in=[page.slug, wikilinks.slug_for_missing(page.title)],
-            )
-        )
+        PageLink.objects.filter(links_about(page))
         .exclude(from_page=page)
         .values("from_page")
     )

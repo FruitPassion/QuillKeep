@@ -3,12 +3,13 @@ from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET
 
 from accounts.roles import can_see_gm_notes
+from campaigns.links import sessions_mentioning
 from core.utils.markdown import render_markdown, strip_gm_notes
 from multilingual.decorators import content_language_from_query
 from pages import access
 from pages import search as page_search
 from pages.models import Page, Relation, Tag
-from pages.services import resolve_page_by_path_for_user
+from pages.services import pages_mentioning, resolve_page_by_path_for_user
 from pages.utils import extract_first_image_url, extract_first_paragraph
 from setup.modules import CALENDAR, CAMPAIGNS, is_enabled
 from timeline.models import CalendarEntry
@@ -28,10 +29,13 @@ def page_detail(request, path=""):
     outs = Relation.objects.select_related("target").filter(source=page)
     ins = Relation.objects.select_related("source").filter(target=page)
 
-    related_sessions = []
+    related_sessions, backlink_sessions = [], []
     if is_enabled(CAMPAIGNS, request):
         sess_qs = page.sessions.select_related("campaign").order_by("-date", "-id")[:5]
         related_sessions = [s for s in sess_qs if s.has_access(request.user)]
+        backlink_sessions = sessions_mentioning(
+            page, request.user, exclude=related_sessions
+        )
 
     entries_qs = CalendarEntry.objects.none()
     if is_enabled(CALENDAR, request):
@@ -62,6 +66,8 @@ def page_detail(request, path=""):
         "relations_in": rel_in,
         "related_sessions": related_sessions,
         "calendar_entries": calendar_entries,
+        "backlink_pages": pages_mentioning(page, request.user),
+        "backlink_sessions": backlink_sessions,
     }
     template = "folder.html" if is_folder else "page.html"
     return render(request, template, ctx)

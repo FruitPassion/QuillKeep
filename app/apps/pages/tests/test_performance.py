@@ -9,6 +9,7 @@ from django.db import connection
 from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 
+from campaigns.models import Campaign, Session
 from core.visibility import VIS_GROUPS, VIS_PRIVATE, VIS_PUBLIC
 from pages.models import NavGroup, Page, Relation
 from setup.tests.utils import make_settings
@@ -27,6 +28,7 @@ class QueriesDoNotGrowWithTheWikiTests(TestCase):
         self.root = self.add(
             "Atlas", None, "The atlas links to !page:Child 0:child-0 here."
         )
+        self.campaign = Campaign.objects.create(title="Road", slug="road")
         self.counter = 0
 
     def add(self, title, parent, content="Some text"):
@@ -42,7 +44,10 @@ class QueriesDoNotGrowWithTheWikiTests(TestCase):
         for _ in range(count):
             n = self.counter
             self.counter += 1
-            child = self.add(f"Child {n}", self.root)
+            child = self.add(f"Child {n}", self.root, "Back to the [[Atlas]].")
+            Session.objects.create(
+                campaign=self.campaign, title=f"S{n}", content_md="[[Atlas]]"
+            )
             vis = (VIS_PUBLIC, VIS_GROUPS, VIS_PRIVATE)[n % 3]
             Page.objects.filter(pk=child.pk).update(visibility=vis)
             if n:

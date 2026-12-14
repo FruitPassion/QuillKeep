@@ -1,6 +1,8 @@
 from django.core.management.base import BaseCommand
 from django.utils.translation import gettext_lazy as _
 
+from campaigns.links import rebuild_session_links
+from campaigns.models import Session
 from pages import access
 from pages.models import Page
 from pages.utils import rebuild_page_links_for
@@ -21,4 +23,11 @@ class Command(BaseCommand):
                 self.stdout.write(
                     _("  - {i}/{total} pages processed").format(i=i, total=total)
                 )
+        self.stdout.write(
+            _("Rebuilding links for {total} sessions...").format(
+                total=Session.objects.count()
+            )
+        )
+        for session in Session.objects.iterator():
+            rebuild_session_links(session)
         self.stdout.write(self.style.SUCCESS(_("Done.")))

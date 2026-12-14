@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:01+0100\n"
+"POT-Creation-Date: 2026-12-14 12:19+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -254,7 +254,7 @@ msgstr "Utilisateurs autorisés"
 #: apps/campaigns/models.py:54 apps/campaigns/models.py:94
 #: apps/campaigns/templates/campaign_detail.html:5
 #: apps/campaigns/templates/session_detail.html:10
-#: apps/pages/templates/page.html:96 apps/timeline/templates/calendar.html:57
+#: apps/pages/templates/page.html:97 apps/timeline/templates/calendar.html:57
 msgid "Campaign"
 msgstr "Campagne"
 
@@ -278,12 +278,13 @@ msgstr "Date"
 msgid "Entities"
 msgstr "Entités"
 
-#: apps/campaigns/models.py:128
+#: apps/campaigns/models.py:128 apps/campaigns/models.py:152
 #: apps/campaigns/templates/campaign_detail.html:29
 #: apps/campaigns/templates/session_detail.html:5
 #: apps/campaigns/templates/session_detail.html:12
 #: apps/campaigns/templates/session_detail.html:25
-#: apps/pages/templates/page.html:89 apps/timeline/models.py:261
+#: apps/pages/templates/page.html:90
+#: apps/pages/templates/partials/backlinks.html:20 apps/timeline/models.py:261
 msgid "Session"
 msgstr "Session"
 
@@ -292,6 +293,26 @@ msgstr "Session"
 #: quillkeep/settings/unfold.py:158
 msgid "Sessions"
 msgstr "Sessions"
+
+#: apps/campaigns/models.py:160 apps/pages/models.py:427
+msgid "To page"
+msgstr "Page cible"
+
+#: apps/campaigns/models.py:163 apps/pages/models.py:429
+msgid "Target slug"
+msgstr "Adresse cible"
+
+#: apps/campaigns/models.py:166 apps/pages/models.py:432
+msgid "Name written"
+msgstr "Nom écrit"
+
+#: apps/campaigns/models.py:170
+msgid "Session link"
+msgstr "Lien de séance"
+
+#: apps/campaigns/models.py:171
+msgid "Session links"
+msgstr "Liens de séance"
 
 #: apps/campaigns/templates/campaign_detail.html:36
 msgid "Open"
@@ -310,12 +331,12 @@ msgid "Involved entities"
 msgstr "Entités impliquées"
 
 #: apps/campaigns/templates/session_detail.html:50
-#: apps/pages/templates/page.html:108
+#: apps/pages/templates/page.html:109
 msgid "In the calendar"
 msgstr "Dans le calendrier"
 
 #: apps/campaigns/templates/session_detail.html:76
-#: apps/pages/templates/page.html:134
+#: apps/pages/templates/page.html:135
 msgid "see the calendar"
 msgstr "voir le calendrier"
 
@@ -598,7 +619,8 @@ msgstr "Santé du wiki"
 #: apps/health/templates/admin/health/wanted_pages.html:6
 msgid ""
 "The texts of the wiki link to these pages, which nobody has written yet."
-msgstr "Les textes du wiki renvoient vers ces pages, que personne n'a encore écrites."
+msgstr ""
+"Les textes du wiki renvoient vers ces pages, que personne n'a encore écrites."
 
 #: apps/health/templates/admin/health/wanted_pages.html:12
 #: apps/maps/models.py:57 apps/pages/models.py:24 apps/pages/models.py:50
@@ -939,21 +961,26 @@ msgstr "Ne rien demander."
 msgid "{total} pages indexed."
 msgstr "{total} pages indexées."
 
-#: apps/pages/management/commands/rebuild_page_links.py:10
+#: apps/pages/management/commands/rebuild_page_links.py:12
 msgid "Rebuild internal links (PageLink) from contents."
 msgstr "Reconstruire les liens internes (PageLink) à partir des contenus."
 
-#: apps/pages/management/commands/rebuild_page_links.py:16
+#: apps/pages/management/commands/rebuild_page_links.py:18
 #, python-brace-format
 msgid "Rebuilding links for {total} pages..."
 msgstr "Reconstruction des liens pour {total} pages..."
 
-#: apps/pages/management/commands/rebuild_page_links.py:22
+#: apps/pages/management/commands/rebuild_page_links.py:24
 #, python-brace-format
 msgid "  - {i}/{total} pages processed"
 msgstr "  - {i}/{total} pages traitées"
 
-#: apps/pages/management/commands/rebuild_page_links.py:24
+#: apps/pages/management/commands/rebuild_page_links.py:27
+#, python-brace-format
+msgid "Rebuilding links for {total} sessions..."
+msgstr "Reconstruction des liens pour {total} séances..."
+
+#: apps/pages/management/commands/rebuild_page_links.py:33
 msgid "Done."
 msgstr "Terminé."
 
@@ -1130,21 +1157,9 @@ msgstr "Alias d'adresse de page"
 msgid "From page"
 msgstr "Page d'origine"
 
-#: apps/pages/models.py:427
-msgid "To page"
-msgstr "Page cible"
-
-#: apps/pages/models.py:429
-msgid "Target slug"
-msgstr "Adresse cible"
-
 #: apps/pages/models.py:430
 msgid "Label"
 msgstr "Libellé"
-
-#: apps/pages/models.py:432
-msgid "Name written"
-msgstr "Nom écrit"
 
 #: apps/pages/models.py:438
 msgid "Page link"
@@ -1154,7 +1169,7 @@ msgstr "Lien de page"
 msgid "Page links"
 msgstr "Liens de page"
 
-#: apps/pages/services.py:19 apps/pages/services.py:24 templates/404.html:3
+#: apps/pages/services.py:20 apps/pages/services.py:25 templates/404.html:3
 #: templates/404.html:5
 msgid "Page not found"
 msgstr "Page non trouvée"
@@ -1219,9 +1234,13 @@ msgstr "De"
 msgid "To"
 msgstr "Vers"
 
-#: apps/pages/templates/page.html:82
+#: apps/pages/templates/page.html:83
 msgid "Related Sessions"
 msgstr "Sessions liées"
+
+#: apps/pages/templates/partials/backlinks.html:4
+msgid "Mentioned in"
+msgstr "Mentionné dans"
 
 #: apps/pages/templates/search.html:4 apps/pages/templates/search.html:7
 #: apps/pages/templates/search.html:11 apps/pages/templates/search.html:22
@@ -1594,7 +1613,8 @@ msgstr "Des cartes interactives faites de vos images, avec des marqueurs."
 
 #: apps/setup/forms.py:142
 msgid "Lists the pages that are linked to but not written yet."
-msgstr "Liste les pages vers lesquelles un lien pointe, mais qui restent à écrire."
+msgstr ""
+"Liste les pages vers lesquelles un lien pointe, mais qui restent à écrire."
 
 #: apps/setup/forms.py:149
 msgid "Write the content in several languages. Can be turned on later."
@@ -1887,7 +1907,9 @@ msgstr ""
 msgid ""
 "Reports on the state of the wiki, such as the pages that are linked to but "
 "not written yet. When off they leave the administration."
-msgstr "Des bilans sur l'état du wiki, comme les pages liées mais pas encore écrites. Désactivés, ils quittent l'administration."
+msgstr ""
+"Des bilans sur l'état du wiki, comme les pages liées mais pas encore "
+"écrites. Désactivés, ils quittent l'administration."
 
 #: apps/setup/models.py:310
 msgid ""

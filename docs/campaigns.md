@@ -15,7 +15,8 @@ In the admin, *Campaigns* > *Add*: title, description (plain text) and
 (Markdown) and the **entities**: the pages involved (characters, places, factions…).
 
 Each of those pages then lists its latest sessions, so a character's page tells where they were
-seen. A session is visible to those who can see its campaign.
+seen. A session whose text links to a page without naming it as an entity shows under
+[*Mentioned in*](writing-pages.md#mentioned-in) on that page. A session is visible to those who can see its campaign.
 
 [GM notes](writing-pages.md#gm-notes) work in sessions too: prepare secrets next to the recap.
 

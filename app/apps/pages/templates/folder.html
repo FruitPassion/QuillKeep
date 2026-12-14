@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load nav_sidebar dict_utils page_types i18n %}
+{% load nav_sidebar dict_utils page_types static i18n %}
 {% block title %}{{ page.title }}{% endblock %}
 {% block breadcrumbs %}
     {% for crumb in breadcrumbs %}
@@ -30,7 +30,12 @@
             <p class="text-[var(--neutral-600)]">{% trans "No sub-pages yet." %}</p>
         {% endif %}
     </section>
+    {% include "partials/backlinks.html" %}
 {% endblock %}
 {% block sidebar %}
     {% sidebar_nav current_page=page %}
+{% endblock %}
+{% block extra_js %}
+    {{ block.super }}
+    <script src="{% static "js/pages/wikilinks.js" %}"></script>
 {% endblock %}

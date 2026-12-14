@@ -76,7 +76,7 @@ Back up first (*Download a backup*), then `git pull && docker compose up -d --bu
 [changelog](../CHANGELOG.md) before.
 
 When updating from 0.1, run `rebuild_page_links` once (see below), so that the `[[links]]` already
-written in your pages are recorded.
+written in your pages and sessions are recorded.
 
 ## Instance status
 
@@ -93,5 +93,5 @@ The container answers `/healthz` for health checks.
 docker compose logs web
 docker compose exec web python manage.py changepassword <user>
 docker compose exec web python manage.py rebuild_index          # search (also after changing the language)
-docker compose exec web python manage.py rebuild_page_links     # links between pages
+docker compose exec web python manage.py rebuild_page_links     # links of the pages and sessions
 ```

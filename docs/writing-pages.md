@@ -45,6 +45,14 @@ image.
 
 The older form, `!page:Label:slug`, still works.
 
+### Mentioned in
+
+Below a page or a folder, *Mentioned in* lists the pages and the [sessions](campaigns.md) whose
+text links to it, so that a character's page leads to everything written about them. Each reader
+sees those they may read. A link written in a GM note does not appear there, for anyone.
+
+![The pages and sessions that mention a page](images/backlinks.webp)
+
 ## Maps
 
 ```markdown

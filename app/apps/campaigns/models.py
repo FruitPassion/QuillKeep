@@ -140,3 +140,36 @@ class Session(models.Model):
 
     def has_access(self, user) -> bool:
         return self.campaign.has_access(user)
+
+
+class SessionLink(models.Model):
+    """A link to a page written in the text of a session (as ``pages.PageLink`` for the pages)."""
+
+    session = models.ForeignKey(
+        Session,
+        related_name="links",
+        on_delete=models.CASCADE,
+        verbose_name=_("Session"),
+    )
+    to_page = models.ForeignKey(
+        "pages.Page",
+        null=True,
+        blank=True,
+        related_name="session_links",
+        on_delete=models.SET_NULL,
+        verbose_name=_("To page"),
+    )
+    target_slug = models.SlugField(
+        max_length=200, blank=True, verbose_name=_("Target slug")
+    )
+    target_title = models.CharField(
+        max_length=200, blank=True, default="", verbose_name=_("Name written")
+    )
+
+    class Meta:
+        verbose_name = _("Session link")
+        verbose_name_plural = _("Session links")
+        indexes = [models.Index(fields=["to_page"])]
+
+    def __str__(self):
+        return f"{self.session_id} -> {self.to_page_id or self.target_slug}"
