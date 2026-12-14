@@ -51,7 +51,7 @@ docker compose logs web     # shows the setup token
 ```
 
 Open <http://localhost:8080/setup/>, enter the token, create the administrator account and name
-your wiki. To fill it with a small demo world:
+your wiki. To fill it with a demo world of about a hundred pages:
 
 ```sh
 docker compose exec web python manage.py seed_demo

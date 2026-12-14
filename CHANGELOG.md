@@ -26,6 +26,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The demo world of `manage.py seed_demo` grows to about a hundred linked pages: places, people,
+  factions, history, beliefs and creatures of the island, with game master notes, relations, ten
+  map markers, two eras and fourteen dated events, and a campaign of five sessions.
+
 - An image removed from a page is no longer deleted while an earlier version of the page shows it:
   it stays on the server, at the same address, until the page is deleted.
 

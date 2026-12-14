@@ -29,8 +29,9 @@ ADMIN_USERNAME=admin ADMIN_PASSWORD='a long passphrase' docker compose up -d
 
 ## A demo world
 
-To look around before writing anything, fill an empty wiki with a small made-up world (pages, a
-map, a calendar, a campaign):
+To look around before writing anything, fill an empty wiki with a made-up world: about a hundred
+linked pages, game master notes, relations, a map with its markers, a calendar with two eras and a
+history, and a campaign of five sessions:
 
 ```sh
 docker compose exec web python manage.py seed_demo

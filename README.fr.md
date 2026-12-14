@@ -53,7 +53,7 @@ docker compose logs web     # affiche le jeton d'installation
 ```
 
 Ouvrez <http://localhost:8080/setup/>, saisissez le jeton, créez le compte administrateur et nommez
-votre wiki. Pour le remplir avec un petit monde de démonstration :
+votre wiki. Pour le remplir avec un monde de démonstration d'une centaine de pages :
 
 ```sh
 docker compose exec web python manage.py seed_demo
