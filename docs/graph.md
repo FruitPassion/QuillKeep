@@ -9,9 +9,9 @@ written in their texts, and through their relations (ally, enemy, member of, par
 
 ## Around a page
 
-Below a page or a folder that connects to something, *Connections* draws its neighbours: the pages
-it links to, those that link to it, and its relations. *Two steps* adds the neighbours of those.
-On a very connected wiki only the closest 200 pages are drawn.
+Below a page or a folder that connects to something, *Connections* says how many pages it connects
+to. Unfold it to draw them: the pages it links to, those that link to it, and its relations. *Two
+steps* adds the neighbours of those. On a very connected wiki only the closest 200 pages are drawn.
 
 ## The whole wiki
 

@@ -1,12 +1,16 @@
 {% load i18n static %}
 {% if data_url %}
     <link rel="stylesheet" href="{% static "css/pages/graph.css" %}">
-    <section class="graph-section space-y-4"
+    {# Folded: the drawing library is only downloaded by whoever opens it. #}
+    <details class="graph-section"
              data-graph="local"
              data-url="{{ data_url }}"
              data-lang="{{ LANGUAGE_CODE }}">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="page-meta__title">{% trans "Connections" %}</h2>
+        <summary class="page-meta__title">
+            {% trans "Connections" %} ·
+            {% blocktrans count count=count %}{{ count }} page{% plural %}{{ count }} pages{% endblocktrans %}
+        </summary>
+        <div class="space-y-3">
             <div class="graph-depth">
                 <label>
                     <input type="radio" name="graph-depth" value="1" checked>
@@ -17,7 +21,7 @@
                     {% trans "Two steps" %}
                 </label>
             </div>
+            {% include "network/_canvas.html" %}
         </div>
-        {% include "network/_canvas.html" %}
-    </section>
+    </details>
 {% endif %}

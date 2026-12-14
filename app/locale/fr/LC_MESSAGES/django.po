@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:13+0100\n"
+"POT-Creation-Date: 2026-12-14 16:16+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -1021,20 +1021,31 @@ msgstr "Pages non écrites"
 msgid "This page"
 msgstr "Cette page"
 
-#: apps/network/templates/network/_canvas.html:89
+#: apps/network/templates/network/_canvas.html:88
+msgid "Other pages"
+msgstr "Autres pages"
+
+#: apps/network/templates/network/_canvas.html:90
 msgid "Only the closest pages are shown."
 msgstr "Seules les pages les plus proches sont affichées."
 
-#: apps/network/templates/network/_local.html:9
+#: apps/network/templates/network/_local.html:10
 #: apps/network/templates/network/graph.html:20
 msgid "Connections"
 msgstr "Connexions"
 
-#: apps/network/templates/network/_local.html:13
+#: apps/network/templates/network/_local.html:11
+#, python-format
+msgid "%(count)s page"
+msgid_plural "%(count)s pages"
+msgstr[0] "%(count)s page"
+msgstr[1] "%(count)s pages"
+
+#: apps/network/templates/network/_local.html:17
 msgid "Neighbours"
 msgstr "Voisins"
 
-#: apps/network/templates/network/_local.html:17
+#: apps/network/templates/network/_local.html:21
 msgid "Two steps"
 msgstr "À deux pas"
 

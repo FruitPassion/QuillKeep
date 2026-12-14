@@ -7,18 +7,13 @@ if (document.querySelector('div.map-embed[data-map]')) {
 }
 
 // The graph library is only downloaded by the pages that draw a graph, and the one below the text
-// of a page only once the reader scrolls near it.
+// of a page only once the reader unfolds it: it then has a size to be drawn in.
 for (const section of document.querySelectorAll('[data-graph]')) {
     const load = () => import('../graph/graph.js').then(({mount}) => mount(section));
-    if (section.dataset.graph === 'global') {
+    // ``open``: the browser may have unfolded it again on the way back to the page.
+    if (section.dataset.graph === 'global' || section.open) {
         load();
         continue;
     }
-    const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-            observer.disconnect();
-            load();
-        }
-    }, {rootMargin: '200px'});
-    observer.observe(section);
+    section.addEventListener('toggle', load, {once: true});
 }

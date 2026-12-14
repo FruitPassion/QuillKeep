@@ -710,6 +710,14 @@ form :where(input, textarea, select):focus {
     color: var(--neutral-500);
 }
 
+summary.page-meta__title {
+    cursor: pointer;
+}
+
+.graph-section .graph-depth {
+    justify-content: flex-end;
+}
+
 .page-meta__grid {
     display: grid;
     gap: 1.5rem 2rem;

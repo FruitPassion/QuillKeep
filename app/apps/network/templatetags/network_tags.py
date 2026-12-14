@@ -11,11 +11,13 @@ register = template.Library()
 def local_graph(context, page):
     """The "Connections" section of a page: nothing for a page that connects to nothing."""
     request = context.get("request")
-    if not (
-        request and is_enabled(NETWORK, request) and graph.has_neighbours(request, page)
-    ):
+    count = 0
+    if request and is_enabled(NETWORK, request):
+        count = graph.neighbour_count(request, page)
+    if not count:
         return {"data_url": None}
     return {
         "data_url": f"{reverse('graph-data')}?around={page.pk}",
+        "count": count,
         "LANGUAGE_CODE": context.get("LANGUAGE_CODE"),
     }

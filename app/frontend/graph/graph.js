@@ -219,6 +219,9 @@ function styles(colours) {
             opacity: (attributes, state, graphState) => (faded(attributes, state, graphState) ? 0.15 : 1),
             label: {attribute: 'label'},
             labelColor: colours.text,
+            // The name of the page one is on is always shown: above its point, so that it does not
+            // run over the points beside it.
+            labelPosition: (attributes) => (attributes.centre ? 'above' : 'right'),
             labelVisibility: (attributes, state, graphState) => {
                 if (state.isHovered || state.isHighlighted) return 'visible';
                 if (faded(attributes, state, graphState)) return 'hidden';
@@ -290,6 +293,10 @@ function renderLegend(legend, data, nodes) {
     const entries = types.filter((type) => data.types[type])
         .map((type) => entry(data.types[type], TYPE_COLOURS[type] ?? TYPE_COLOURS.generic))
         .sort((a, b) => a.textContent.localeCompare(b.textContent));
+    // Pages of no particular type, drawn in grey.
+    if (nodes.some((node) => !node.ghost && !data.types[node.type])) {
+        entries.push(entry(legend.dataset.other, TYPE_COLOURS.generic));
+    }
     if (nodes.some((node) => node.ghost)) entries.push(entry(legend.dataset.unwritten, null, GHOST_COLOUR));
     if (nodes.some((node) => node.id === data.center)) {
         entries.push(entry(legend.dataset.centre, 'var(--neutral-300)', 'var(--text)'));

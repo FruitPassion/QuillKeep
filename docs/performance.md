@@ -23,7 +23,7 @@ visitor ── nginx ───────────────────�
 | Unread notifications | kept per user, forgotten when one is added or read | `notifications/queries.py` |
 | Files of the build | name = hash of the content, so `Cache-Control: immutable`, 1 year | `nginx.conf.template` |
 | Map library (Leaflet) | downloaded only by pages that have a map | `frontend/application/app.js` |
-| Connection graph | pages, links and relations read once for the whole wiki, filtered per visitor; the drawing library only downloaded when a graph is scrolled to | `network/graph.py`, `frontend/application/app.js` |
+| Connection graph | pages, links and relations read once for the whole wiki, filtered per visitor; the drawing library only downloaded when a graph is unfolded (or on the page of the whole wiki) | `network/graph.py`, `frontend/application/app.js` |
 
 Everything that is cached is stored under a **version number** kept in the same cache. A change that
 matters (a page, a group, a right, a setting, a page or a map appearing or moving) starts a new

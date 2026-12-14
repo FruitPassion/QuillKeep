@@ -155,10 +155,13 @@ class _View:
         return kept, False
 
 
-def has_neighbours(request, page) -> bool:
+def neighbour_count(request, page) -> int:
+    """How many points the graph around ``page`` shows beside it, unwritten pages included."""
     view = _View(request)
-    return page.pk in view.pages and any(
-        view.shows(other) for other in view.data["adjacent"].get(page.pk, ())
+    if page.pk not in view.pages:
+        return 0
+    return sum(
+        bool(view.shows(other)) for other in view.data["adjacent"].get(page.pk, ())
     )
 
 

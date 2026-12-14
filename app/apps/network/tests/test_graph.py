@@ -253,6 +253,12 @@ class SiteTests(GraphTestCase):
         )
         self.assertNotContains(self.client.get("/alone/"), "data-graph")
 
+    def test_the_section_is_folded_and_counts_the_neighbours(self):
+        page("Inn", "[[Town]]")
+        response = self.client.get("/town/")
+        self.assertContains(response, '<details class="graph-section"')
+        self.assertContains(response, "2 pages")
+
     def test_a_folder_has_it_too(self):
         folder = page("Folder", "")
         Relation.objects.create(source=folder, target=self.alone)
