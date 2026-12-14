@@ -8,6 +8,7 @@ from core.utils.markdown import render_markdown
 from maps.models import Map
 from pages import nav
 from pages.models import Page
+from pages.utils import links_in
 
 LOCMEM = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 LONG = "A paragraph that is long enough to be kept in the cache. "
@@ -65,16 +66,14 @@ class RenderedMarkdownIsKeptTests(TestCase):
         html = render_markdown(LONG + "!page:Keep:keep")
         self.assertIn(f'data-page-id="{first.pk}"', html)  # the oldest one
 
-    def test_many_mentions_cost_two_queries(self):
+    def test_mentions_cost_no_query(self):
         for i in range(8):
             Page.objects.create(title=f"P{i}", slug=f"p{i}")
         text = (
             LONG + " ".join(f"!page:P{i}:p{i}" for i in range(8)) + " !page:Gone:gone"
         )
         nav.structure()  # the first address asked builds the map of the wiki: not what is counted
-        with self.assertNumQueries(
-            2
-        ):  # the slugs, then the old slugs of those not found
+        with self.assertNumQueries(0):
             render_markdown(text, cache=False)
 
 
@@ -107,3 +106,46 @@ class MapEmbedTests(TestCase):
                 html = render_markdown("!map:veyra", cache=False)
                 self.assertIn('data-map="veyra"', html)
                 self.assertIn(message, html)
+
+
+class ShortcodesInCodeTests(TestCase):
+    """``!page:`` and ``!map:`` written in code are shown as they are written."""
+
+    def setUp(self):
+        self.page = Page.objects.create(title="The keep", slug="the-keep")
+        Map.objects.create(
+            title="Veyra", slug="veyra", image="maps/v.webp", width_px=10, height_px=10
+        )
+
+    def test_code_keeps_them_as_written(self):
+        for text in (
+            "Write `!page:The keep:the-keep` or `!map:veyra` here.",
+            "```\n!page:The keep:the-keep\n!map:veyra\n```",
+            "Like this:\n\n    !page:The keep:the-keep\n    !map:veyra",
+        ):
+            with self.subTest(text=text):
+                html = render_markdown(text, cache=False)
+                self.assertNotIn("data-page-id", html)
+                self.assertNotIn("map-embed", html)
+                self.assertNotIn("&lt;a ", html)
+                self.assertNotIn("&lt;div", html)
+                self.assertEqual(list(links_in(text)), [])
+
+    def test_a_label_keeps_its_emphasis(self):
+        html = render_markdown("See !page:The *old* keep:the-keep.", cache=False)
+        self.assertIn(">The <em>old</em> keep</a>", html)
+
+    def test_a_map_on_its_line_is_not_part_of_a_paragraph(self):
+        html = render_markdown("Above\n!map:veyra\nBelow", cache=False)
+        self.assertRegex(html, r'<p>Above</p>\s*<div class="map-embed"')
+        self.assertRegex(html, r"</div>\s*<p>Below</p>")
+
+    def test_a_map_within_a_sentence_or_a_list(self):
+        for text in ("Here !map:veyra it is", "- Here:\n!map:veyra"):
+            with self.subTest(text=text):
+                self.assertIn('data-map="veyra"', render_markdown(text, cache=False))
+
+    def test_a_map_in_a_gm_note_stays_there(self):
+        text = ":::gm\n!map:veyra\n:::\n\nAfter"
+        self.assertNotIn("map-embed", render_markdown(text, cache=False))
+        self.assertIn("map-embed", render_markdown(text, cache=False, gm_notes=True))

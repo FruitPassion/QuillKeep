@@ -1,6 +1,6 @@
 from django.db.models import Q
 
-from core.utils.markdown import PAGE_MENTION_RE, strip_gm_notes, wikilinks_in
+from core.utils.markdown import links_written_in, strip_gm_notes
 from pages import wikilinks
 from pages.models import Page, PageLink
 
@@ -9,13 +9,12 @@ def links_in(text: str, source_id: int | None = None):
     """The links of a text to pages, as ``(id of the page or None, its address, the name
     written between brackets, what is shown)``. ``source_id``: the page the text belongs to.
 
-    A link written inside a GM note is not counted.
+    A link written inside a GM note or in code is not counted.
     """
-    text = strip_gm_notes(text or "")
-    for m in PAGE_MENTION_RE.finditer(text):
-        label, slug = m.group(1).strip(), m.group(2).strip()
+    mentions, links = links_written_in(strip_gm_notes(text or ""))
+    for label, slug in mentions:
         yield wikilinks.by_slug(slug), slug, "", label
-    for link in wikilinks_in(text):
+    for link in links:
         if not link.name:  # a heading of the text itself
             continue
         pk = wikilinks.resolve(link.name, source_id)

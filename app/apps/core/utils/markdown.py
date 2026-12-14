@@ -215,6 +215,100 @@ class _EmbedProcessor(InlineProcessor):
         return element, m.start(0), m.end(0)
 
 
+# ------------------------------------------------------------ !page: and !map:
+#
+# Patterns of the converter too: written in code, they stay as they are.
+
+# The slug stops at the first character a slug cannot hold: "see !page:The keep:the-keep." works.
+PAGE_MENTION_PATTERN = rf"!page:([^:\n{STX}]+):([\w-]+)"
+MAP_RE = re.compile(r"!map:([a-zA-Z0-9_-]{1,100})")
+# A map alone on its line. (Four spaces or more would make it code.)
+_MAP_LINE = re.compile(rf"^[ ]{{0,3}}{MAP_RE.pattern}[ \t]*$", re.MULTILINE)
+
+
+class _PageMentionProcessor(InlineProcessor):
+    """``!page:Label:slug``, the older way to link to a page."""
+
+    def handleMatch(self, m, data):
+        from pages import nav, wikilinks
+
+        label, slug = m.group(1).strip(), m.group(2)
+        self.md.mentions.append((label, slug))
+        pk = wikilinks.by_slug(slug)
+        url = None if pk is None else nav.page_url(nav.path_of(pk))
+        element = etree.Element("a", _page_attributes(url, pk))
+        element.text = label  # not atomic: "*emphasis*" in it still counts
+        return element, m.start(0), m.end(0)
+
+
+def _maps_named_in(md_text: str) -> dict:
+    """The maps a text may embed, by their slug: one query, whatever their number."""
+    from maps.models import Map
+
+    slugs = set(MAP_RE.findall(md_text))
+    # With the maps module off, no table is read and no map is embedded (so no Leaflet is loaded).
+    if not slugs or not is_enabled(MAPS):
+        return {}
+    return {m.slug: m for m in Map.objects.filter(slug__in=slugs)}
+
+
+def _map_html(md: Markdown, slug: str) -> str:
+    """The place of a map in the page, set aside until the text has been converted."""
+    mp = md.maps.get(slug)
+    if mp is None:
+        label = gettext("Map not found: %(slug)s") % {"slug": slug}
+        return md.htmlStash.store(f'<span class="map-missing">[{label}]</span>')
+    # Shown by the script of the page if the map cannot be loaded (it has no catalogue of its own).
+    error = escape(gettext("The map could not be loaded."), quote=True)
+    return md.htmlStash.store(
+        f'<div class="map-embed" '
+        f'data-map="{mp.slug}" '
+        f'data-map-id="{mp.id}" '
+        f'data-error="{error}">'
+        f"<!-- Map: {mp.title} -->"
+        f"</div>"
+    )
+
+
+class _MapLineProcessor(BlockProcessor):
+    """A map on its own line is a block of its own, not a part of the paragraph around it."""
+
+    def test(self, parent, block):
+        return bool(_MAP_LINE.search(block))
+
+    def run(self, parent, blocks):
+        block = blocks.pop(0)
+        line = _MAP_LINE.search(block)
+        before = block[: line.start()].rstrip("\n")
+        if before.strip():
+            self.parser.parseBlocks(parent, [before])
+        etree.SubElement(parent, "p").text = _map_html(self.parser.md, line[1])
+        if after := block[line.end() :].lstrip("\n"):
+            blocks.insert(0, after)
+
+
+class _MapProcessor(InlineProcessor):
+    def handleMatch(self, m, data):
+        return _map_html(self.md, m.group(1)), m.start(0), m.end(0)
+
+
+class _ShortcodeExtension(Extension):
+    def extendMarkdown(self, md):
+        self.md = md
+        md.registerExtension(self)
+        # After every other kind of block, before the paragraph (10).
+        md.parser.blockprocessors.register(_MapLineProcessor(md.parser), "map_line", 12)
+        md.inlinePatterns.register(
+            _PageMentionProcessor(PAGE_MENTION_PATTERN, md), "page_mention", 184
+        )
+        md.inlinePatterns.register(_MapProcessor(MAP_RE.pattern, md), "map_embed", 183)
+        self.reset()
+
+    def reset(self):
+        self.md.mentions = []  # the "!page:" met in the text, as (label, slug)
+        self.md.maps = {}  # the maps it may embed (see ``_maps_named_in``)
+
+
 class _WikilinkExtension(Extension):
     def extendMarkdown(self, md):
         from pages import wikilinks
@@ -236,7 +330,12 @@ class _WikilinkExtension(Extension):
 
 
 def _extensions(gm_notes: bool):
-    return [*_MD_EXTENSIONS, _GMAdmonitionExtension(gm_notes), _WikilinkExtension()]
+    return [
+        *_MD_EXTENSIONS,
+        _GMAdmonitionExtension(gm_notes),
+        _WikilinkExtension(),
+        _ShortcodeExtension(),
+    ]
 
 
 _GM_OPENING = re.compile(
@@ -352,74 +451,6 @@ _ALLOWED_ATTRS = {
     + [f"data-{k}" for k in ["map", "lat", "lng", "zoom", "geojson", "error"]],
 }
 
-MAP_RE = re.compile(r"!map:([a-zA-Z0-9_-]{1,100})")
-# The slug stops at the first character a slug cannot hold: "see !page:The keep:the-keep." works.
-PAGE_MENTION_RE = re.compile(r"!page:([^:\n]+):([\w-]+)")
-
-
-def _replace_page_mentions(text: str) -> str:
-    from pages.models import Page, PageSlugAlias
-
-    mentions = PAGE_MENTION_RE.findall(text)
-    if not mentions:
-        return text
-    # One query for all the mentions (and one more for the old slugs), not one per mention.
-    slugs = {slug.strip() for _label, slug in mentions}
-    pages = {}
-    for page in Page.objects.filter(slug__in=slugs).order_by("-pk"):
-        pages[page.slug] = page  # the oldest wins when a slug is used in several places
-    if missing := slugs - pages.keys():
-        for alias in PageSlugAlias.objects.filter(slug__in=missing).select_related(
-            "page"
-        ):
-            pages.setdefault(alias.slug, alias.page)
-
-    def repl(m):
-        label = m.group(1).strip()
-        page = pages.get(m.group(2).strip())
-        attributes = (
-            _page_attributes(None)
-            if page is None
-            else _page_attributes(page.get_absolute_url(), page.id)
-        )
-        written = " ".join(f'{name}="{value}"' for name, value in attributes.items())
-        return f"<a {written}>{label}</a>"
-
-    return PAGE_MENTION_RE.sub(repl, text)
-
-
-def _replace_map_shortcodes(md_text: str) -> str:
-    from maps.models import Map
-
-    slugs = set(MAP_RE.findall(md_text))
-    if not slugs:
-        return md_text
-    # With the maps module off, no table is read and no map is embedded (so no Leaflet is loaded).
-    maps = (
-        {m.slug: m for m in Map.objects.filter(slug__in=slugs)}
-        if is_enabled(MAPS)
-        else {}
-    )
-    # Shown by the script of the page if the map cannot be loaded (it has no catalogue of its own).
-    error = escape(gettext("The map could not be loaded."), quote=True)
-
-    def repl(m):
-        slug = m.group(1)
-        mp = maps.get(slug)
-        if mp is None:
-            label = gettext("Map not found: %(slug)s") % {"slug": slug}
-            return f'<span class="map-missing">[{label}]</span>'
-        return (
-            f'<div class="map-embed" '
-            f'data-map="{mp.slug}" '
-            f'data-map-id="{mp.id}" '
-            f'data-error="{error}">'
-            f"<!-- Map: {mp.title} -->"
-            f"</div>"
-        )
-
-    return MAP_RE.sub(repl, md_text)
-
 
 def lazy_image_html(html_text: str) -> str:
     return re.sub(
@@ -468,22 +499,21 @@ def _converter(gm_notes: bool) -> Markdown:
     return md
 
 
-def wikilinks_in(md_text: str) -> list:
-    """The ``[[links]]`` of a text, as a reader without GM rights meets them: not those written
-    in a GM note or in code."""
-    if "[[" not in (md_text or ""):
-        return []
+def links_written_in(md_text: str) -> tuple[list, list]:
+    """The ``!page:`` mentions, as (label, slug), and the ``[[links]]`` of a text, as a reader
+    without GM rights meets them: not those written in a GM note or in code."""
+    md_text = md_text or ""
+    if "[[" not in md_text and "!page:" not in md_text:
+        return [], []
     md = _converter(gm_notes=False)
     md.convert(md_text)
-    return md.wikilinks
+    return md.mentions, md.wikilinks
 
 
 def _render(md_text: str, gm_notes: bool, source: int | None = None) -> str:
-    md_text = _replace_map_shortcodes(md_text)
-    md_text = _replace_page_mentions(md_text)
-
     converter = _converter(gm_notes)
     converter.wikilink_source = source
+    converter.maps = _maps_named_in(md_text)
     html = converter.convert(md_text)
     html = lazy_image_html(html)
     html = lazy_link_html(html)

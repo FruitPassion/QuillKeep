@@ -19,6 +19,8 @@ All notable changes to this project are documented here. The format follows
 
 - A link to a page that does not exist is shown in red, instead of looking like an external link.
 - The table of contents and links to a heading work, and no longer open a new tab.
+- `!page:…` and `!map:…` written in code are shown as written, instead of turning into raw HTML,
+  and a mention written in code is no longer recorded as a link.
 
 ### Upgrade notes
 
