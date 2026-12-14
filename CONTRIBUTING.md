@@ -87,7 +87,7 @@ compares the copy with the original and tells you what to bring over.
 
 - `app/apps/` Django apps: `pages`, `campaigns`, `maps`, `timeline`,
   `core` (Markdown, admin site), `accounts` (sign-in), `notifications`,
-  `setup` (instance settings, first-start setup).
+  `multilingual` (translated content, optional), `setup` (instance settings, first-start setup).
 - `app/frontend/` Vite and Tailwind entry points. `app/templates/` Django templates.
 - `app/quillkeep/settings/` settings: everything instance-specific is read in `base.py`.
 
