@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load markdown_extras nav_sidebar dict_utils page_types static i18n network_tags %}
+{% load markdown_extras nav_sidebar dict_utils page_types static i18n network_tags maps_tags %}
 {% block title %}{{ page.title }}{% endblock %}
 {% block breadcrumbs %}
     {% for crumb in breadcrumbs %}<a href="{{ crumb.get_absolute_url }}">{{ crumb.title }}</a>{% endfor %}
@@ -40,6 +40,7 @@
         <div class="page-content"{% if page.translation_missing %} lang="{{ instance.default_language }}"{% endif %}>{% page_markdown page request %}</div>
     </article>
     {% include "partials/recent_pages.html" %}
+    {% map_of page %}
     {% if relations_out or relations_in %}
         <section class="section relations space-y-6 mt-10 pt-6 border-t border-[var(--neutral-200)]">
             <h2 class="text-2xl font-semibold tracking-tight">{% trans "Relations" %}</h2>

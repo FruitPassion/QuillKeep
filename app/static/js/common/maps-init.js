@@ -17,7 +17,9 @@ function initMap(container) {
         let mapEl = document.createElement("div");
         mapEl.className = "leaflet-container-embedded";
         mapEl.style.width = container.style.width || "100%";
-        mapEl.style.height = container.style.height || "480px";
+        // "map-embed--sized": the stylesheet gives the height (the page of a map, "On the map").
+        let sized = container.classList.contains("map-embed--sized");
+        mapEl.style.height = container.style.height || (sized ? "" : "480px");
         container.appendChild(mapEl);
 
         // Leaflet with CRS.Simple (pixel coordinates)
@@ -34,11 +36,19 @@ function initMap(container) {
             [cfg.height_px, cfg.width_px]
         ]);
         L.imageOverlay(cfg.image_url, bounds).addTo(map);
-        map.fitBounds(bounds);
-
         let z = zoomOverride !== null ? zoomOverride : cfg.default_zoom;
-        if (typeof z === "number") {
-            map.setZoom(z);
+
+        // Centred on a place when data-center-x/y are given, else on the whole image. In one
+        // move: a zoom still being animated would undo a centring that follows it.
+        let cx = container.dataset.centerX,
+            cy = container.dataset.centerY;
+        if (cx && cy) {
+            map.setView([parseFloat(cy), parseFloat(cx)], z, {animate: false});
+        } else {
+            map.fitBounds(bounds);
+            if (typeof z === "number") {
+                map.setZoom(z);
+            }
         }
 
         // Markers
@@ -52,6 +62,9 @@ function initMap(container) {
                 });
             }
         }
+
+        // The marker the address or the page points to ("data-marker").
+        let highlighted = null;
 
         L.geoJSON(geo, {
             pointToLayer: function(feature, latlng) {
@@ -72,6 +85,9 @@ function initMap(container) {
 
             onEachFeature: function(feature, layer) {
                 let p = feature.properties || {};
+                if (String(p.id) === container.dataset.marker) {
+                    highlighted = layer;
+                }
                 if (p.popupHtml) {
                     layer.bindPopup(p.popupHtml, {
                         maxWidth: 420
@@ -82,11 +98,11 @@ function initMap(container) {
 
 
 
-        // Optional: recentre when data-center-x/y are given
-        let cx = container.dataset.centerX,
-            cy = container.dataset.centerY;
-        if (cx && cy) {
-            map.setView([parseFloat(cy), parseFloat(cx)], map.getZoom());
+        if (highlighted) {
+            highlighted.getElement()?.classList.add("map-marker--highlighted");
+            if (container.dataset.popup === "open") {
+                highlighted.openPopup();
+            }
         }
     }).catch(function(err) {
         console.error("Map init error:", err);

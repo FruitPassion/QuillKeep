@@ -102,6 +102,7 @@ def localized():
     """The public pages. Last is the catch-all of the pages: it must come after everything else."""
     return [
         path("campaigns/", include("campaigns.urls")),
+        path("maps/", include("maps.urls_public")),
         path("calendar/", include("timeline.urls")),
         path("graph/", include("network.urls")),
         path("notifications/", include("notifications.urls")),

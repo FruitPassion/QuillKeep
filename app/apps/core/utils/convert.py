@@ -42,3 +42,21 @@ def optimize_image(field_file, max_width: int = 1920, quality: int = 82) -> None
     image.save(output, format="WEBP", quality=quality)
     name = field_file.name.rsplit("/", 1)[-1].rsplit(".", 1)[0] + ".webp"
     field_file.save(name, ContentFile(output.getvalue()), save=False)
+
+
+def make_thumbnail(field_file, width: int = 480, quality: int = 80) -> bytes:
+    """A small WebP of a stored image, no wider than ``width``.
+
+    Raises ``OSError``, ``ValueError`` or ``DecompressionBombError`` when it cannot be read.
+    """
+    with (
+        field_file.storage.open(field_file.name) as stored,
+        Image.open(stored) as source,
+    ):
+        image = source.convert("RGBA" if source.mode in ("RGBA", "LA", "P") else "RGB")
+    if image.width > width:
+        height = max(1, round(image.height * width / image.width))
+        image = image.resize((width, height), Image.LANCZOS)
+    output = BytesIO()
+    image.save(output, format="WEBP", quality=quality)
+    return output.getvalue()

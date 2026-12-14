@@ -82,6 +82,9 @@ The update also dates the existing pages for the
 [recent pages](organising.md#recent-pages-on-the-home-page) of the home page: their creation stands
 for their publication, and their history gives when their text last changed. Nothing to run.
 
+It also makes the thumbnails of the existing maps, shown in the list of the [maps](maps.md). Nothing
+to run.
+
 ## Instance status
 
 *Instance status* in the admin (same permission as *Instance settings*) shows the version, database

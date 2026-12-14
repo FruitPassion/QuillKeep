@@ -24,7 +24,12 @@ from setup.tests.utils import InstanceTestCase, make_settings
 
 User = get_user_model()
 
-MAP_URLS = ("/maps/veyra/config.json", "/maps/veyra/markers.geojson")
+MAP_URLS = (
+    "/maps/",
+    "/maps/veyra/",
+    "/maps/veyra/config.json",
+    "/maps/veyra/markers.geojson",
+)
 TEXT = "Look at the island of Veyra below, drawn by the cartographers.\n\n!map:veyra\n"
 
 

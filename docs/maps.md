@@ -25,14 +25,36 @@ a web address. *Marker icons* lets you upload your own pins.
 
 ## Show it
 
-Maps have no page of their own: put one in the text of a page or a session:
+The *Maps* page, at `/maps/` and in the header, lists the published maps.
+
+![The list of the maps](images/maps-list.webp)
+
+Each map has a page of its own, `/maps/veyra/`. Add `?marker=<id>` to open it on a marker, which is
+then highlighted: *View on the map*, below a page, gives such an address.
+
+A map can also be put in the text of a page or a session:
 
 ```markdown
 !map:veyra
 ```
 
+## On the page of a place
+
+A page that a marker points to shows a small map, *On the map*, after its text: centred on the
+marker, with a link to the whole map. When several maps point to the page, it shows the first one by
+title and links to the others.
+
+![A page with its place on the map](images/map-on-page.webp)
+
+## Who sees what
+
 An unpublished map is not shown. A published map has no visibility of its own: do not rely on a
 private page to keep its map secret.
+
+A marker that leads to a page is only shown to those who can read that page. A marker of a draft
+page, or of a page under a draft, is shown to nobody until the page is published; the map editor of
+the admin still shows it. A marker without a page is shown to everyone, and so is the image of the
+map: what is drawn or written on it is not hidden.
 
 ## Turn it off
 

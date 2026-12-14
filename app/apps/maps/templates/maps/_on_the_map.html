@@ -1,0 +1,25 @@
+{% load i18n l10n %}
+{% if marker %}
+    <section class="section on-the-map mt-10 pt-6 border-t border-[var(--neutral-200)]">
+        <h2 class="text-2xl font-semibold tracking-tight">{% trans "On the map" %}</h2>
+        <div class="map-embed map-embed--sized map-embed--small"
+             data-map="{{ marker.map.slug }}"
+             data-marker="{{ marker.pk }}"
+             data-zoom="{{ marker.map.close_zoom }}"
+             data-center-x="{{ marker.x|unlocalize }}"
+             data-center-y="{{ marker.y|unlocalize }}"
+             data-error="{% trans "The map could not be loaded." %}"></div>
+        <p class="on-the-map__links">
+            <a href="{{ marker.map.get_absolute_url }}?marker={{ marker.pk }}">{% trans "View on the map" %}</a>
+            <span class="muted">{{ marker.map.title }}</span>
+        </p>
+        {% if others %}
+            <p class="on-the-map__links">
+                {% trans "Also on:" %}
+                {% for other in others %}
+                    <a href="{{ other.map.get_absolute_url }}?marker={{ other.pk }}">{{ other.map.title }}</a>{% if not forloop.last %},{% endif %}
+                {% endfor %}
+            </p>
+        {% endif %}
+    </section>
+{% endif %}

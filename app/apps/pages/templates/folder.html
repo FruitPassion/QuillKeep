@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load nav_sidebar dict_utils page_types static i18n network_tags %}
+{% load nav_sidebar dict_utils page_types static i18n network_tags maps_tags %}
 {% block title %}{{ page.title }}{% endblock %}
 {% block breadcrumbs %}
     {% for crumb in breadcrumbs %}
@@ -31,6 +31,7 @@
         {% endif %}
     </section>
     {% include "partials/recent_pages.html" %}
+    {% map_of page %}
     {% include "partials/backlinks.html" %}
     {% local_graph page %}
 {% endblock %}

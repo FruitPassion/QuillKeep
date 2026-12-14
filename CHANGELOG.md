@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Maps and pages, both ways: a page that a map marker points to shows a small map of the place, *On
+  the map*, with a link to the whole one. A *Maps* page, in the header, lists the maps, and each map
+  has a page of its own (`/maps/<map>/`, `?marker=<id>` to open it on a marker).
 - Links between pages written `[[Title]]`, as in Obsidian: shown text (`[[Title|text]]`), links to
   a heading (`[[Title#Heading]]`), and folders to tell apart pages of the same title. The editor
   lists the pages as you type `[[`. The former `!page:Label:slug` still works.
@@ -53,12 +56,18 @@ All notable changes to this project are documented here. The format follows
   at setup or by `ADMIN_DISCORD_ID`, or a user set in *Allowed Discord users*) opens that account,
   instead of asking for an e-mail address to create a new one.
 
+### Security
+
+- A map marker that leads to a page is no longer shown to those who cannot read that page: it gave
+  away the name of the place and the address of the page.
+
 ### Upgrade notes
 
 - `graph` is now an address of the site: a top-level page with that address must be given another
   one, or it can no longer be opened.
 - The pages that already exist take their creation date as their publication date, for the recent
   pages of the home page.
+- The update makes the thumbnails of the existing maps. Nothing to run.
 - Run `python manage.py rebuild_page_links` once, so that the `[[links]]` already written in your
   pages and sessions are recorded.
 

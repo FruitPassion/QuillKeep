@@ -2,10 +2,12 @@ from urllib.parse import urlsplit
 
 from django.db import models
 from django.template.defaultfilters import linebreaks_filter
+from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
+from maps import thumbnails
 from multilingual.query import TranslatableManager
 
 
@@ -18,6 +20,12 @@ class Map(models.Model):
     )
     height_px = models.PositiveIntegerField(
         help_text=_("Original image height (px)"), verbose_name=_("Height (px)")
+    )
+    thumbnail = models.ImageField(
+        upload_to="maps/thumbs/",
+        blank=True,
+        editable=False,
+        verbose_name=_("Thumbnail"),
     )
     is_published = models.BooleanField(default=True, verbose_name=_("Published"))
 
@@ -39,10 +47,33 @@ class Map(models.Model):
     def __str__(self):
         return self.title
 
+    # The image the thumbnail was made from, when the map was read from the database.
+    _thumbnailed_image = None
+
+    @classmethod
+    def from_db(cls, db, field_names, values):
+        instance = super().from_db(db, field_names, values)
+        if "image" in field_names:
+            instance._thumbnailed_image = values[field_names.index("image")]
+        return instance
+
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.title)
         super().save(*args, **kwargs)
+        stored = self.image.name
+        changed = self._thumbnailed_image not in (None, stored)
+        if stored and (changed or not self.thumbnail):
+            thumbnails.refresh(self)
+        self._thumbnailed_image = stored
+
+    def get_absolute_url(self):
+        return reverse("map-detail", args=[self.slug])
+
+    @property
+    def close_zoom(self) -> int:
+        """The zoom to show one place of the map: a step closer than the whole."""
+        return min(self.max_zoom, self.default_zoom + 1)
 
     @property
     def bounds(self):

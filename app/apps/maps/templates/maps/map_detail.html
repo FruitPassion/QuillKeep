@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n l10n %}
+
+{% block title %}{{ map.title }}{% endblock %}
+
+{% block breadcrumbs %}
+    <a href="{% url 'map-list' %}">{% trans "Maps" %}</a>
+    <a href="{{ map.get_absolute_url }}">{{ map.title }}</a>
+{% endblock %}
+
+{# No sidebar: the map takes the whole width. #}
+{% block columns %}{% endblock %}
+
+{% block content %}
+    <section class="space-y-4">
+        <h1 class="text-3xl font-semibold tracking-tight">{{ map.title }}</h1>
+        <div class="map-embed map-embed--sized map-embed--full"
+             data-map="{{ map.slug }}"
+             {% if marker %}data-marker="{{ marker.pk }}" data-popup="open" data-zoom="{{ map.close_zoom }}" data-center-x="{{ marker.x|unlocalize }}" data-center-y="{{ marker.y|unlocalize }}"{% endif %}
+             data-error="{% trans "The map could not be loaded." %}"></div>
+    </section>
+{% endblock %}

@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib import admin
 from django.db import models
+from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, StackedInline
@@ -53,6 +54,13 @@ class MapAdmin(MapsModuleAdmin, TranslationAdminMixin, LoggedModelAdmin):
     prepopulated_fields = {"slug": ("title",)}
 
     inlines = [MapMarkerInline]
+
+    def log_url(self, obj, deleted=False) -> str:
+        """The notifications of a map go to the staff: to its admin page, not to the public one,
+        which an unpublished map does not have."""
+        if deleted:
+            return reverse("admin:maps_map_changelist")
+        return reverse("admin:maps_map_change", args=[obj.pk])
 
     readonly_fields = ("map_preview", "created_at", "updated_at")
 

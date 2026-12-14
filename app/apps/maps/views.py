@@ -1,7 +1,8 @@
 from django.http import JsonResponse
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET
 
+from maps.markers import visible_markers
 from maps.models import Map
 from multilingual.decorators import content_language_from_query
 from setup.modules import MAPS, module_required
@@ -32,12 +33,13 @@ def map_config(request, slug):
 def map_markers_geojson(request, slug):
     m = get_object_or_404(Map, slug=slug, is_published=True)
     features = []
-    for mk in m.markers.select_related("page").all():
+    for mk in visible_markers(request.user, m.markers.select_related("page")):
         features.append(
             {
                 "type": "Feature",
                 "geometry": {"type": "Point", "coordinates": [mk.x, mk.y]},
                 "properties": {
+                    "id": mk.pk,
                     "title": mk.title,
                     "popupHtml": mk.popup_html,
                     "url": mk.page.get_absolute_url() if mk.page_id else (mk.url or ""),
@@ -53,3 +55,33 @@ def map_markers_geojson(request, slug):
             }
         )
     return JsonResponse({"type": "FeatureCollection", "features": features})
+
+
+@require_GET
+@module_required(MAPS)
+def map_list(request):
+    maps = sorted(
+        Map.objects.filter(is_published=True), key=lambda m: m.title.casefold()
+    )
+    return render(request, "maps/map_list.html", {"maps": maps})
+
+
+@require_GET
+@module_required(MAPS)
+def map_detail(request, slug):
+    m = get_object_or_404(Map, slug=slug, is_published=True)
+    return render(
+        request,
+        "maps/map_detail.html",
+        {"map": m, "marker": _asked_marker(request, m)},
+    )
+
+
+def _asked_marker(request, m):
+    """The marker named by ``?marker=``, to centre on: None unless the reader may see it."""
+    asked = request.GET.get("marker", "")
+    # Longer than any key, and the database would refuse the number.
+    if not (asked.isascii() and asked.isdigit() and len(asked) <= 18):
+        return None
+    found = visible_markers(request.user, m.markers.filter(pk=int(asked)))
+    return found[0] if found else None

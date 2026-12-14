@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:40+0100\n"
+"POT-Creation-Date: 2026-12-14 15:53+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -149,7 +149,7 @@ msgstr "Créé par"
 
 #: apps/accounts/models.py:71 apps/campaigns/models.py:22
 #: apps/campaigns/models.py:115 apps/core/models.py:56 apps/health/models.py:13
-#: apps/maps/models.py:28 apps/notifications/models.py:15
+#: apps/maps/models.py:36 apps/notifications/models.py:15
 #: apps/notifications/models.py:35 apps/pages/models.py:217
 #: apps/pages/models.py:396 apps/pages/models.py:470 apps/pages/models.py:502
 msgid "Created at"
@@ -231,18 +231,18 @@ msgstr "Campagnes"
 
 #: apps/campaigns/models.py:17 apps/campaigns/models.py:102
 #: apps/health/templates/admin/health/orphan_pages.html:12
-#: apps/maps/models.py:13 apps/maps/models.py:87 apps/pages/admin.py:190
+#: apps/maps/models.py:15 apps/maps/models.py:118 apps/pages/admin.py:190
 #: apps/pages/history.py:186 apps/pages/models.py:141 apps/pages/models.py:370
 #: apps/timeline/models.py:244
 msgid "Title"
 msgstr "Titre"
 
-#: apps/campaigns/models.py:18 apps/maps/models.py:14 apps/pages/models.py:26
+#: apps/campaigns/models.py:18 apps/maps/models.py:16 apps/pages/models.py:26
 #: apps/pages/models.py:145 apps/pages/models.py:468 apps/timeline/models.py:13
 msgid "Slug"
 msgstr "Slug"
 
-#: apps/campaigns/models.py:20 apps/maps/models.py:99 apps/pages/models.py:28
+#: apps/campaigns/models.py:20 apps/maps/models.py:130 apps/pages/models.py:28
 #: apps/pages/models.py:438 apps/timeline/models.py:314
 msgid "Description"
 msgstr "Description"
@@ -258,7 +258,7 @@ msgstr "Utilisateurs autorisés"
 #: apps/campaigns/models.py:54 apps/campaigns/models.py:94
 #: apps/campaigns/templates/campaign_detail.html:5
 #: apps/campaigns/templates/session_detail.html:10
-#: apps/pages/templates/page.html:105 apps/timeline/templates/calendar.html:57
+#: apps/pages/templates/page.html:106 apps/timeline/templates/calendar.html:57
 msgid "Campaign"
 msgstr "Campagne"
 
@@ -287,7 +287,7 @@ msgstr "Entités"
 #: apps/campaigns/templates/session_detail.html:5
 #: apps/campaigns/templates/session_detail.html:12
 #: apps/campaigns/templates/session_detail.html:25
-#: apps/pages/templates/page.html:98
+#: apps/pages/templates/page.html:99
 #: apps/pages/templates/partials/backlinks.html:20 apps/timeline/models.py:261
 msgid "Session"
 msgstr "Session"
@@ -335,12 +335,12 @@ msgid "Involved entities"
 msgstr "Entités impliquées"
 
 #: apps/campaigns/templates/session_detail.html:50
-#: apps/pages/templates/page.html:117
+#: apps/pages/templates/page.html:118
 msgid "In the calendar"
 msgstr "Dans le calendrier"
 
 #: apps/campaigns/templates/session_detail.html:76
-#: apps/pages/templates/page.html:143
+#: apps/pages/templates/page.html:144
 msgid "see the calendar"
 msgstr "voir le calendrier"
 
@@ -381,7 +381,7 @@ msgstr "Erreurs de suppression dans la base de données : "
 msgid "Rescan usages - Markdown images"
 msgstr "Rescanner les utilisations - Images Markdown"
 
-#: apps/core/admin_site.py:8 templates/base.html:140
+#: apps/core/admin_site.py:8 templates/base.html:149
 msgid "Administration"
 msgstr "Administration"
 
@@ -413,7 +413,7 @@ msgstr "Images Markdown"
 
 #: apps/core/models.py:45
 #: apps/core/templates/admin/markdownimage_report.html:137
-#: apps/maps/models.py:15
+#: apps/maps/models.py:17
 msgid "Image"
 msgstr "Image"
 
@@ -578,7 +578,8 @@ msgstr "Visible des MJ uniquement"
 msgid "Map not found: %(slug)s"
 msgstr "Carte introuvable : %(slug)s"
 
-#: apps/core/utils/markdown.py:263
+#: apps/core/utils/markdown.py:263 apps/maps/templates/maps/_on_the_map.html:11
+#: apps/maps/templates/maps/map_detail.html:20
 msgid "The map could not be loaded."
 msgstr "La carte n'a pas pu être chargée."
 
@@ -620,7 +621,7 @@ msgstr "(prévisualisation introuvable : classe inconnue ?)"
 msgid "Wiki health"
 msgstr "Santé du wiki"
 
-#: apps/health/models.py:11 apps/maps/models.py:93 apps/pages/models.py:242
+#: apps/health/models.py:11 apps/maps/models.py:124 apps/pages/models.py:242
 #: apps/pages/models.py:368 apps/pages/models.py:466
 #: apps/timeline/models.py:254
 msgid "Page"
@@ -653,7 +654,7 @@ msgid "Type"
 msgstr "Type"
 
 #: apps/health/templates/admin/health/orphan_pages.html:15
-#: apps/maps/models.py:29 apps/multilingual/models.py:20
+#: apps/maps/models.py:37 apps/multilingual/models.py:20
 #: apps/pages/models.py:218
 msgid "Updated at"
 msgstr "Modifié le"
@@ -673,7 +674,7 @@ msgstr ""
 "Les textes du wiki renvoient vers ces pages, que personne n'a encore écrites."
 
 #: apps/health/templates/admin/health/wanted_pages.html:12
-#: apps/maps/models.py:57 apps/pages/models.py:25 apps/pages/models.py:51
+#: apps/maps/models.py:88 apps/pages/models.py:25 apps/pages/models.py:51
 #: apps/setup/models.py:372 apps/setup/status.py:120 apps/timeline/models.py:12
 #: apps/timeline/models.py:78 apps/timeline/models.py:307
 #: apps/timeline/models.py:418
@@ -708,15 +709,15 @@ msgstr "Pages demandées"
 msgid "Orphan pages"
 msgstr "Pages orphelines"
 
-#: apps/maps/admin.py:73
+#: apps/maps/admin.py:81
 msgid "Zoom"
 msgstr "Zoom"
 
-#: apps/maps/admin.py:75
+#: apps/maps/admin.py:83
 msgid "Preview & markers"
 msgstr "Aperçu et marqueurs"
 
-#: apps/maps/admin.py:78
+#: apps/maps/admin.py:86
 msgid ""
 "Click on the map to position markers. The last selected inline form (focus "
 "on x/y/title) will be updated."
@@ -724,123 +725,148 @@ msgstr ""
 "Cliquez sur la carte pour positionner les marqueurs. Le dernier formulaire "
 "en ligne sélectionné (focus sur x/y/titre) sera mis à jour."
 
-#: apps/maps/admin.py:85
+#: apps/maps/admin.py:93
 msgid "Infos"
 msgstr "Infos"
 
-#: apps/maps/admin.py:92
+#: apps/maps/admin.py:100
 msgid "Save the map with an image to see the preview."
 msgstr "Enregistrez la carte avec une image pour voir l'aperçu."
 
-#: apps/maps/admin.py:114
+#: apps/maps/admin.py:122
 msgid "Map editor"
 msgstr "Éditeur de carte"
 
-#: apps/maps/apps.py:8 apps/maps/models.py:36 apps/setup/forms.py:133
+#: apps/maps/apps.py:8 apps/maps/models.py:44
+#: apps/maps/templates/maps/map_detail.html:7
+#: apps/maps/templates/maps/map_list.html:4
+#: apps/maps/templates/maps/map_list.html:7
+#: apps/maps/templates/maps/map_list.html:12 apps/setup/forms.py:133
 #: apps/setup/models.py:300 apps/setup/status.py:150
 #: quillkeep/settings/unfold.py:182 quillkeep/settings/unfold.py:187
+#: templates/base.html:81
 msgid "Maps"
 msgstr "Cartes"
 
-#: apps/maps/models.py:17
+#: apps/maps/models.py:19
 msgid "Original image width (px)"
 msgstr "Largeur originale de l'image (px)"
 
-#: apps/maps/models.py:17
+#: apps/maps/models.py:19
 msgid "Width (px)"
 msgstr "Largeur (px)"
 
-#: apps/maps/models.py:20
+#: apps/maps/models.py:22
 msgid "Original image height (px)"
 msgstr "Hauteur originale de l'image (px)"
 
-#: apps/maps/models.py:20
+#: apps/maps/models.py:22
 msgid "Height (px)"
 msgstr "Hauteur (px)"
 
-#: apps/maps/models.py:22 apps/pages/models.py:158
+#: apps/maps/models.py:28
+msgid "Thumbnail"
+msgstr "Vignette"
+
+#: apps/maps/models.py:30 apps/pages/models.py:158
 #: apps/pages/templates/admin/pages/page_tree.html:25
 #: apps/pages/templates/admin/pages/page_tree.html:56
 msgid "Published"
 msgstr "Publiée"
 
-#: apps/maps/models.py:24
+#: apps/maps/models.py:32
 msgid "Minimum zoom"
 msgstr "Zoom minimal"
 
-#: apps/maps/models.py:25
+#: apps/maps/models.py:33
 msgid "Maximum zoom"
 msgstr "Zoom maximal"
 
-#: apps/maps/models.py:26
+#: apps/maps/models.py:34
 msgid "Default zoom"
 msgstr "Zoom par défaut"
 
-#: apps/maps/models.py:35 apps/maps/models.py:79
+#: apps/maps/models.py:43 apps/maps/models.py:110
 msgid "Map"
 msgstr "Carte"
 
-#: apps/maps/models.py:56
+#: apps/maps/models.py:87
 msgid "Internal name (e.g., 'castle', 'tree')"
 msgstr "Nom interne (par exemple, 'château', 'arbre')"
 
-#: apps/maps/models.py:61
+#: apps/maps/models.py:92
 msgid "Icon image (e.g., 32x32px)"
 msgstr "Image d'icône (par exemple, 32x32px)"
 
-#: apps/maps/models.py:62 apps/maps/models.py:106 apps/pages/models.py:183
+#: apps/maps/models.py:93 apps/maps/models.py:137 apps/pages/models.py:183
 #: apps/timeline/models.py:421
 msgid "Icon"
 msgstr "Icône"
 
-#: apps/maps/models.py:69
+#: apps/maps/models.py:100
 msgid "Marker icon"
 msgstr "Icône de marqueur"
 
-#: apps/maps/models.py:70 quillkeep/settings/unfold.py:194
+#: apps/maps/models.py:101 quillkeep/settings/unfold.py:194
 msgid "Marker icons"
 msgstr "Icônes de marqueurs"
 
-#: apps/maps/models.py:82
+#: apps/maps/models.py:113
 msgid "Position X (px) from the left"
 msgstr "Position X (px) depuis la gauche"
 
-#: apps/maps/models.py:82
+#: apps/maps/models.py:113
 msgid "X (px)"
 msgstr "X (px)"
 
-#: apps/maps/models.py:85
+#: apps/maps/models.py:116
 msgid "Position Y (px) from the bottom"
 msgstr "Position Y (px) depuis le bas"
 
-#: apps/maps/models.py:85
+#: apps/maps/models.py:116
 msgid "Y (px)"
 msgstr "Y (px)"
 
-#: apps/maps/models.py:96
+#: apps/maps/models.py:127
 msgid "Custom URL if no linked page"
 msgstr "URL personnalisée si aucune page liée"
 
-#: apps/maps/models.py:96 apps/notifications/models.py:17
+#: apps/maps/models.py:127 apps/notifications/models.py:17
 #: apps/notifications/models.py:45
 msgid "URL"
 msgstr "URL"
 
-#: apps/maps/models.py:113
+#: apps/maps/models.py:144
 msgid "Map marker"
 msgstr "Marqueur de carte"
 
-#: apps/maps/models.py:114
+#: apps/maps/models.py:145
 msgid "Map markers"
 msgstr "Marqueurs de carte"
 
-#: apps/maps/models.py:133
+#: apps/maps/models.py:164
 msgid "Open page"
 msgstr "Ouvrir la page"
 
-#: apps/maps/models.py:139
+#: apps/maps/models.py:170
 msgid "Open link"
 msgstr "Ouvrir le lien"
+
+#: apps/maps/templates/maps/_on_the_map.html:4
+msgid "On the map"
+msgstr "Sur la carte"
+
+#: apps/maps/templates/maps/_on_the_map.html:13
+msgid "View on the map"
+msgstr "Voir sur la carte"
+
+#: apps/maps/templates/maps/_on_the_map.html:18
+msgid "Also on:"
+msgstr "Aussi sur :"
+
+#: apps/maps/templates/maps/map_list.html:29
+msgid "No map yet."
+msgstr "Aucune carte pour l'instant."
 
 #: apps/multilingual/admin.py:206
 #, python-format
@@ -870,7 +896,7 @@ msgstr "Traductions"
 
 #: apps/network/apps.py:8 apps/network/templates/network/graph.html:4
 #: apps/network/templates/network/graph.html:17 apps/setup/forms.py:146
-#: apps/setup/models.py:315 apps/setup/status.py:152 templates/base.html:90
+#: apps/setup/models.py:315 apps/setup/status.py:152 templates/base.html:99
 msgid "Connection graph"
 msgstr "Graphe des connexions"
 
@@ -1060,7 +1086,7 @@ msgstr ""
 
 #: apps/notifications/apps.py:8 apps/notifications/models.py:22
 #: apps/notifications/templates/notifications.html:4
-#: apps/notifications/templates/notifications.html:7 templates/base.html:97
+#: apps/notifications/templates/notifications.html:7 templates/base.html:106
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -1138,7 +1164,7 @@ msgid "Relation"
 msgstr "Relation"
 
 #: apps/pages/admin.py:108 apps/pages/models.py:446
-#: apps/pages/templates/page.html:45
+#: apps/pages/templates/page.html:46
 msgid "Relations"
 msgstr "Relations"
 
@@ -1451,12 +1477,12 @@ msgid "Versions of the text"
 msgstr "Versions du texte"
 
 #: apps/pages/templates/admin/pages/page/object_history.html:14
-#: apps/pages/templates/page.html:49
+#: apps/pages/templates/page.html:50
 msgid "From"
 msgstr "De"
 
 #: apps/pages/templates/admin/pages/page/object_history.html:15
-#: apps/pages/templates/page.html:69
+#: apps/pages/templates/page.html:70
 msgid "To"
 msgstr "Vers"
 
@@ -1588,7 +1614,7 @@ msgid_plural "%(count)s unlinked mentions"
 msgstr[0] "%(count)s mention sans lien"
 msgstr[1] "%(count)s mentions sans lien"
 
-#: apps/pages/templates/page.html:91
+#: apps/pages/templates/page.html:92
 msgid "Related Sessions"
 msgstr "Sessions liées"
 
@@ -1607,12 +1633,12 @@ msgstr "Mises à jour"
 #: apps/pages/templates/search.html:4 apps/pages/templates/search.html:7
 #: apps/pages/templates/search.html:11 apps/pages/templates/search.html:22
 #: apps/setup/status.py:443 templates/404.html:11 templates/404.html:13
-#: templates/base.html:166
+#: templates/base.html:175
 msgid "Search"
 msgstr "Recherche"
 
 #: apps/pages/templates/search.html:19 templates/404.html:12
-#: templates/base.html:163
+#: templates/base.html:172
 msgid "Search…"
 msgstr "Recherche…"
 
@@ -1961,7 +1987,7 @@ msgstr "Les campagnes et leurs séances."
 #: apps/timeline/templates/calendar.html:15
 #: apps/timeline/templates/calendar_overview.html:4
 #: apps/timeline/templates/calendar_overview.html:9
-#: quillkeep/settings/unfold.py:203 templates/base.html:81
+#: quillkeep/settings/unfold.py:203 templates/base.html:90
 msgid "Calendar"
 msgstr "Calendrier"
 
@@ -2200,7 +2226,9 @@ msgstr "Pages récentes sur l’accueil"
 msgid ""
 "The latest new pages and the latest rewritten ones, below the text of the "
 "home page. Each reader sees those they may read."
-msgstr "Les dernières pages nouvelles et les dernières réécrites, sous le texte de l’accueil. Chacun y voit celles qu’il peut lire."
+msgstr ""
+"Les dernières pages nouvelles et les dernières réécrites, sous le texte de "
+"l’accueil. Chacun y voit celles qu’il peut lire."
 
 #: apps/setup/models.py:236
 msgid "Colour of each type of page; empty: automatic."
@@ -3281,7 +3309,7 @@ msgstr ""
 #: templates/403.html:10 templates/account/invitation_invalid.html:8
 #: templates/account/login.html:10 templates/account/login.html:69
 #: templates/account/signup.html:74 templates/account/signup_closed.html:19
-#: templates/base.html:154
+#: templates/base.html:163
 msgid "Login"
 msgstr "Connexion"
 
@@ -3437,23 +3465,23 @@ msgstr "Logo de %(name)s"
 msgid "Home"
 msgstr "Accueil"
 
-#: templates/base.html:102
+#: templates/base.html:111
 msgid " unread notification(s)"
 msgstr " notification(s) non lue(s)"
 
-#: templates/base.html:110
+#: templates/base.html:119
 msgid "Toggle theme"
 msgstr "Changer le thème"
 
-#: templates/base.html:122
+#: templates/base.html:131
 msgid "Change language"
 msgstr "Changer de langue"
 
-#: templates/base.html:148
+#: templates/base.html:157
 msgid "Logout"
 msgstr "Déconnexion"
 
-#: templates/base.html:188
+#: templates/base.html:197
 msgid "Powered by"
 msgstr "Propulsé par"
 

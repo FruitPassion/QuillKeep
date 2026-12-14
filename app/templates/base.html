@@ -72,6 +72,15 @@
                             <i class="fa-solid fa-book"></i>
                         </a>
                     {% endif %}
+                    {% if instance.maps_enabled or preview_mode %}
+                        <a href="{% url 'map-list' %}"
+                           data-nav="maps"
+                           {% if not instance.maps_enabled %}hidden{% endif %}
+                           class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+                           aria-label="{% trans "Maps" %}">
+                            <i class="fa-solid fa-map"></i>
+                        </a>
+                    {% endif %}
                     {% if instance.calendar_enabled or preview_mode %}
                         <a href="{% url 'calendar' %}"
                            data-nav="calendar"

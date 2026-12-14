@@ -346,6 +346,57 @@ header .ml-auto {
     margin: var(--space-32) 0;
 }
 
+/* The page of a map takes the height of the screen, "On the map" below a page is smaller. */
+.map-embed--sized .leaflet-container-embedded {
+    margin: var(--space-12) 0;
+}
+
+.map-embed--full .leaflet-container-embedded {
+    height: max(20rem, calc(100dvh - 14rem));
+}
+
+.map-embed--small .leaflet-container-embedded {
+    height: 20rem;
+}
+
+.map-marker--highlighted {
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #f59e0b) drop-shadow(0 0 7px #f59e0b);
+}
+
+.on-the-map__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+}
+
+/* The list of the maps */
+.map-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.map-card img,
+.map-card__placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.map-card__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    opacity: 0.4;
+}
+
+.map-card__title {
+    padding: var(--space-12);
+    font-weight: var(--weight-600);
+}
+
 /* =====================
    Utilities
 ===================== */
