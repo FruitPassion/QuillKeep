@@ -1,4 +1,5 @@
 import importlib.util
+import tomllib
 from pathlib import Path
 from unittest import skipUnless
 
@@ -62,6 +63,13 @@ class ChangelogSectionTests(SimpleTestCase):
         )
 
     def test_the_changelog_of_the_repository_feeds_a_release(self):
+        # The version of pyproject.toml has its notes: a release bumps both files together.
         text = self.tool.CHANGELOG.read_text(encoding="utf-8")
+        pyproject = tomllib.loads(
+            (self.tool.CHANGELOG.parent / "pyproject.toml").read_text(encoding="utf-8")
+        )
+        version = (pyproject.get("project") or pyproject["tool"]["poetry"])["version"]
         self.assertIn("## [Unreleased]", text)
-        self.assertTrue(self.tool.release_notes(text, "0.1.0-rc1"))
+        self.assertTrue(
+            self.tool.release_notes(text, version), f"no notes for {version}"
+        )
