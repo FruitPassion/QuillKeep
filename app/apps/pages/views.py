@@ -11,9 +11,11 @@ from multilingual.decorators import content_language_from_query
 from pages import access
 from pages import search as page_search
 from pages.models import Page, Relation, Tag
+from pages.recent import recent_pages
 from pages.services import pages_mentioning, resolve_page_by_path_for_user
 from pages.utils import extract_first_image_url, extract_first_paragraph
 from setup.modules import CALENDAR, CAMPAIGNS, HEALTH, is_enabled
+from setup.services import get_instance_settings
 from timeline.models import CalendarEntry
 from timeline.utils import instant_labels
 
@@ -86,6 +88,9 @@ def page_detail(request, path=""):
         "backlink_sessions": backlink_sessions,
         "unlinked_mentions": 0 if is_folder else _unlinked_mentions(page, request),
     }
+    is_home = page.slug == "home" and page.parent_id is None
+    if is_home and get_instance_settings(request).show_recent_pages:
+        ctx["new_pages"], ctx["updated_pages"] = recent_pages(request.user, page)
     template = "folder.html" if is_folder else "page.html"
     return render(request, template, ctx)
 

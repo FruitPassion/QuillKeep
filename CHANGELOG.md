@@ -30,6 +30,9 @@ All notable changes to this project are documented here. The format follows
   search, a full screen, a list view and filters that can be shared by their address. Pages that are
   named but not written show as red rings. It is a new module, on by default
   (`ENABLE_NETWORK`), and it shows each reader only what they may read.
+- Recent pages on the home page: the latest new pages and the latest rewritten ones, each reader
+  seeing those they may read. Off by default: turn it on in *Instance settings* or with
+  `SHOW_RECENT_PAGES`.
 
 ### Changed
 
@@ -54,6 +57,8 @@ All notable changes to this project are documented here. The format follows
 
 - `graph` is now an address of the site: a top-level page with that address must be given another
   one, or it can no longer be opened.
+- The pages that already exist take their creation date as their publication date, for the recent
+  pages of the home page.
 - Run `python manage.py rebuild_page_links` once, so that the `[[links]]` already written in your
   pages and sessions are recorded.
 

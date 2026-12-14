@@ -48,6 +48,27 @@ appear in the menu, the lists or the search.
 To hide only a part of a page, use a [GM note](writing-pages.md#gm-notes). To close the whole wiki
 to visitors, see [Accounts](accounts.md#a-private-wiki).
 
+## Recent pages on the home page
+
+*Instance settings > Recent pages on the home page* (or `SHOW_RECENT_PAGES=true`) lists, below the
+text of the home page, the five latest **new pages** and the five latest **updates**. It is off by
+default.
+
+![The recent pages of the home page](images/recent-pages.webp)
+
+Each reader sees the pages they may read.
+
+- A page is *new* when it is first published: a draft written long ago is new the day it is
+  published.
+- It is *updated* when its title or its text changes, in any language. Moving it, tagging it or
+  editing only a [GM note](writing-pages.md#gm-notes) does not count.
+- A new page is not repeated among the updates. The home page and the folders (pages without text)
+  are not listed.
+
+A page published once is not new again: not when it is published again, made visible to more
+readers, or reached because its parent is published. A change made outside the admin is only seen at
+the next save of the page.
+
 ## Notifications
 
 Staff, and the accounts listed as editors of a page, are notified when it changes (the bell in the

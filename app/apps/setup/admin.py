@@ -161,6 +161,7 @@ class InstanceSettingsAdmin(TranslationAdminMixin, ModelAdmin):
                     "banner_image",
                     "banner_fit",
                     "banner_position",
+                    "show_recent_pages",
                     "footer_text",
                 )
             },

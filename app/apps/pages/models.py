@@ -216,6 +216,19 @@ class Page(MPTTModel):
 
     created_at = models.DateTimeField(auto_now_add=True, verbose_name=_("Created at"))
     updated_at = models.DateTimeField(auto_now=True, verbose_name=_("Updated at"))
+    # What "recent pages" are sorted by (see pages.recent).
+    published_at = models.DateTimeField(
+        null=True,
+        editable=False,
+        db_index=True,
+        verbose_name=_("First published at"),
+    )
+    text_changed_at = models.DateTimeField(
+        null=True,
+        editable=False,
+        db_index=True,
+        verbose_name=_("Text changed at"),
+    )
 
     tags = models.ManyToManyField(
         "Tag", blank=True, related_name="pages", verbose_name=_("Tags")
@@ -280,6 +293,11 @@ class Page(MPTTModel):
 
     def save(self, *args, **kwargs):
         optimize_image(self.cover_image, max_width=1600)
+        # Kept for good: published again, a page is not a new one.
+        if self.is_published and self.published_at is None:
+            self.published_at = timezone.now()
+            if kwargs.get("update_fields") is not None:
+                kwargs["update_fields"] = {*kwargs["update_fields"], "published_at"}
         super().save(*args, **kwargs)
         if self.parent_id is None:
             type(self).objects.filter(tree_id=self.tree_id).exclude(pk=self.pk).update(

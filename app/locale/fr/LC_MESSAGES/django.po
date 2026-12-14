@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:29+0100\n"
+"POT-Creation-Date: 2026-12-14 15:40+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -151,7 +151,7 @@ msgstr "Créé par"
 #: apps/campaigns/models.py:115 apps/core/models.py:56 apps/health/models.py:13
 #: apps/maps/models.py:28 apps/notifications/models.py:15
 #: apps/notifications/models.py:35 apps/pages/models.py:217
-#: apps/pages/models.py:378 apps/pages/models.py:452 apps/pages/models.py:484
+#: apps/pages/models.py:396 apps/pages/models.py:470 apps/pages/models.py:502
 msgid "Created at"
 msgstr "Créé le"
 
@@ -215,7 +215,7 @@ msgid "Info"
 msgstr "Info"
 
 #: apps/campaigns/admin.py:55 apps/campaigns/models.py:106
-#: apps/pages/admin.py:161 apps/pages/models.py:156 apps/pages/models.py:354
+#: apps/pages/admin.py:161 apps/pages/models.py:156 apps/pages/models.py:372
 msgid "Content (Markdown)"
 msgstr "Contenu (Markdown)"
 
@@ -223,7 +223,7 @@ msgstr "Contenu (Markdown)"
 #: apps/campaigns/templates/campaign_list.html:4
 #: apps/campaigns/templates/campaign_list.html:7
 #: apps/campaigns/templates/campaign_list.html:11 apps/setup/forms.py:121
-#: apps/setup/models.py:278 apps/setup/status.py:148
+#: apps/setup/models.py:286 apps/setup/status.py:148
 #: quillkeep/settings/unfold.py:161 quillkeep/settings/unfold.py:166
 #: templates/base.html:72
 msgid "Campaigns"
@@ -232,18 +232,18 @@ msgstr "Campagnes"
 #: apps/campaigns/models.py:17 apps/campaigns/models.py:102
 #: apps/health/templates/admin/health/orphan_pages.html:12
 #: apps/maps/models.py:13 apps/maps/models.py:87 apps/pages/admin.py:190
-#: apps/pages/history.py:167 apps/pages/models.py:141 apps/pages/models.py:352
+#: apps/pages/history.py:186 apps/pages/models.py:141 apps/pages/models.py:370
 #: apps/timeline/models.py:244
 msgid "Title"
 msgstr "Titre"
 
 #: apps/campaigns/models.py:18 apps/maps/models.py:14 apps/pages/models.py:26
-#: apps/pages/models.py:145 apps/pages/models.py:450 apps/timeline/models.py:13
+#: apps/pages/models.py:145 apps/pages/models.py:468 apps/timeline/models.py:13
 msgid "Slug"
 msgstr "Slug"
 
 #: apps/campaigns/models.py:20 apps/maps/models.py:99 apps/pages/models.py:28
-#: apps/pages/models.py:420 apps/timeline/models.py:314
+#: apps/pages/models.py:438 apps/timeline/models.py:314
 msgid "Description"
 msgstr "Description"
 
@@ -258,7 +258,7 @@ msgstr "Utilisateurs autorisés"
 #: apps/campaigns/models.py:54 apps/campaigns/models.py:94
 #: apps/campaigns/templates/campaign_detail.html:5
 #: apps/campaigns/templates/session_detail.html:10
-#: apps/pages/templates/page.html:104 apps/timeline/templates/calendar.html:57
+#: apps/pages/templates/page.html:105 apps/timeline/templates/calendar.html:57
 msgid "Campaign"
 msgstr "Campagne"
 
@@ -287,7 +287,7 @@ msgstr "Entités"
 #: apps/campaigns/templates/session_detail.html:5
 #: apps/campaigns/templates/session_detail.html:12
 #: apps/campaigns/templates/session_detail.html:25
-#: apps/pages/templates/page.html:97
+#: apps/pages/templates/page.html:98
 #: apps/pages/templates/partials/backlinks.html:20 apps/timeline/models.py:261
 msgid "Session"
 msgstr "Session"
@@ -298,15 +298,15 @@ msgstr "Session"
 msgid "Sessions"
 msgstr "Sessions"
 
-#: apps/campaigns/models.py:160 apps/pages/models.py:476
+#: apps/campaigns/models.py:160 apps/pages/models.py:494
 msgid "To page"
 msgstr "Page cible"
 
-#: apps/campaigns/models.py:163 apps/pages/models.py:478
+#: apps/campaigns/models.py:163 apps/pages/models.py:496
 msgid "Target slug"
 msgstr "Adresse cible"
 
-#: apps/campaigns/models.py:166 apps/pages/models.py:481
+#: apps/campaigns/models.py:166 apps/pages/models.py:499
 msgid "Name written"
 msgstr "Nom écrit"
 
@@ -335,12 +335,12 @@ msgid "Involved entities"
 msgstr "Entités impliquées"
 
 #: apps/campaigns/templates/session_detail.html:50
-#: apps/pages/templates/page.html:116
+#: apps/pages/templates/page.html:117
 msgid "In the calendar"
 msgstr "Dans le calendrier"
 
 #: apps/campaigns/templates/session_detail.html:76
-#: apps/pages/templates/page.html:142
+#: apps/pages/templates/page.html:143
 msgid "see the calendar"
 msgstr "voir le calendrier"
 
@@ -547,7 +547,7 @@ msgstr "Annuler"
 
 #: apps/core/templates/empty_homepage.html:4
 #: apps/core/templates/empty_homepage.html:8 apps/pages/admin.py:77
-#: apps/pages/apps.py:8 apps/pages/models.py:230
+#: apps/pages/apps.py:8 apps/pages/models.py:243
 #: apps/pages/templates/empty_homepage.html:4
 #: apps/pages/templates/empty_homepage.html:8 apps/setup/status.py:191
 #: quillkeep/settings/unfold.py:112 quillkeep/settings/unfold.py:117
@@ -615,13 +615,13 @@ msgstr "Privé (personnel/superutilisateur)"
 msgid "(no preview: unknown icon class?)"
 msgstr "(prévisualisation introuvable : classe inconnue ?)"
 
-#: apps/health/apps.py:8 apps/setup/forms.py:139 apps/setup/models.py:299
+#: apps/health/apps.py:8 apps/setup/forms.py:139 apps/setup/models.py:307
 #: apps/setup/status.py:151
 msgid "Wiki health"
 msgstr "Santé du wiki"
 
-#: apps/health/models.py:11 apps/maps/models.py:93 apps/pages/models.py:229
-#: apps/pages/models.py:350 apps/pages/models.py:448
+#: apps/health/models.py:11 apps/maps/models.py:93 apps/pages/models.py:242
+#: apps/pages/models.py:368 apps/pages/models.py:466
 #: apps/timeline/models.py:254
 msgid "Page"
 msgstr "Page"
@@ -647,7 +647,7 @@ msgid "Address"
 msgstr "Adresse"
 
 #: apps/health/templates/admin/health/orphan_pages.html:14
-#: apps/pages/models.py:186 apps/pages/models.py:417
+#: apps/pages/models.py:186 apps/pages/models.py:435
 #: apps/pages/templates/admin/pages/page_tree.html:28
 msgid "Type"
 msgstr "Type"
@@ -674,7 +674,7 @@ msgstr ""
 
 #: apps/health/templates/admin/health/wanted_pages.html:12
 #: apps/maps/models.py:57 apps/pages/models.py:25 apps/pages/models.py:51
-#: apps/setup/models.py:364 apps/setup/status.py:120 apps/timeline/models.py:12
+#: apps/setup/models.py:372 apps/setup/status.py:120 apps/timeline/models.py:12
 #: apps/timeline/models.py:78 apps/timeline/models.py:307
 #: apps/timeline/models.py:418
 msgid "Name"
@@ -737,7 +737,7 @@ msgid "Map editor"
 msgstr "Éditeur de carte"
 
 #: apps/maps/apps.py:8 apps/maps/models.py:36 apps/setup/forms.py:133
-#: apps/setup/models.py:292 apps/setup/status.py:150
+#: apps/setup/models.py:300 apps/setup/status.py:150
 #: quillkeep/settings/unfold.py:182 quillkeep/settings/unfold.py:187
 msgid "Maps"
 msgstr "Cartes"
@@ -847,7 +847,7 @@ msgstr "Ouvrir le lien"
 msgid "Translation: %(language)s"
 msgstr "Traduction : %(language)s"
 
-#: apps/multilingual/apps.py:8 apps/setup/forms.py:153 apps/setup/models.py:315
+#: apps/multilingual/apps.py:8 apps/setup/forms.py:153 apps/setup/models.py:323
 #: apps/setup/status.py:153
 msgid "Multilingual"
 msgstr "Multilingue"
@@ -864,13 +864,13 @@ msgstr "Textes"
 msgid "Translation"
 msgstr "Traduction"
 
-#: apps/multilingual/models.py:24 apps/pages/models.py:358
+#: apps/multilingual/models.py:24 apps/pages/models.py:376
 msgid "Translations"
 msgstr "Traductions"
 
 #: apps/network/apps.py:8 apps/network/templates/network/graph.html:4
 #: apps/network/templates/network/graph.html:17 apps/setup/forms.py:146
-#: apps/setup/models.py:307 apps/setup/status.py:152 templates/base.html:90
+#: apps/setup/models.py:315 apps/setup/status.py:152 templates/base.html:90
 msgid "Connection graph"
 msgstr "Graphe des connexions"
 
@@ -1133,12 +1133,12 @@ msgstr "Marquer comme lu"
 msgid "Nothing for now."
 msgstr "Rien pour le moment."
 
-#: apps/pages/admin.py:107 apps/pages/models.py:427
+#: apps/pages/admin.py:107 apps/pages/models.py:445
 msgid "Relation"
 msgstr "Relation"
 
-#: apps/pages/admin.py:108 apps/pages/models.py:428
-#: apps/pages/templates/page.html:44
+#: apps/pages/admin.py:108 apps/pages/models.py:446
+#: apps/pages/templates/page.html:45
 msgid "Relations"
 msgstr "Relations"
 
@@ -1202,7 +1202,7 @@ msgstr "Déplacée dans l'arborescence des pages."
 msgid "A page cannot be moved inside itself."
 msgstr "Une page ne peut pas être déplacée dans elle-même."
 
-#: apps/pages/history.py:167
+#: apps/pages/history.py:186
 msgid "Content"
 msgstr "Contenu"
 
@@ -1242,7 +1242,7 @@ msgstr "Reconstruction des liens pour {total} séances..."
 msgid "Done."
 msgstr "Terminé."
 
-#: apps/pages/models.py:36 apps/pages/models.py:221
+#: apps/pages/models.py:36 apps/pages/models.py:234
 #: apps/pages/templates/tag_detail.html:7
 #: apps/pages/templates/tags_index.html:4
 #: apps/pages/templates/tags_index.html:7
@@ -1317,7 +1317,7 @@ msgstr "Technologie / Artéfact"
 msgid "URL segment (e.g., 'kingdom-history')"
 msgstr "Segment d'URL (par exemple, 'histoire-du-royaume')"
 
-#: apps/pages/models.py:153 apps/pages/models.py:397
+#: apps/pages/models.py:153 apps/pages/models.py:415
 msgid "Parent"
 msgstr "Parent"
 
@@ -1353,7 +1353,15 @@ msgstr "Groupes pouvant modifier"
 msgid "Edit users"
 msgstr "Utilisateurs pouvant modifier"
 
-#: apps/pages/models.py:268
+#: apps/pages/models.py:224
+msgid "First published at"
+msgstr "Première publication le"
+
+#: apps/pages/models.py:230
+msgid "Text changed at"
+msgstr "Texte modifié le"
+
+#: apps/pages/models.py:281
 msgid ""
 "This address is taken by the site itself: choose another one, or put the "
 "page under another."
@@ -1361,75 +1369,75 @@ msgstr ""
 "Cette adresse est prise par le site lui-même : choisissez-en une autre, ou "
 "placez la page sous une autre."
 
-#: apps/pages/models.py:366
+#: apps/pages/models.py:384
 msgid "Author"
 msgstr "Auteur"
 
-#: apps/pages/models.py:374
+#: apps/pages/models.py:392
 msgid "Restored from"
 msgstr "Restaurée depuis"
 
-#: apps/pages/models.py:382
+#: apps/pages/models.py:400
 msgid "Page version"
 msgstr "Version de page"
 
-#: apps/pages/models.py:383
+#: apps/pages/models.py:401
 msgid "Page versions"
 msgstr "Versions de page"
 
-#: apps/pages/models.py:393
+#: apps/pages/models.py:411
 msgid "Ally"
 msgstr "Allié"
 
-#: apps/pages/models.py:394
+#: apps/pages/models.py:412
 msgid "Enemy"
 msgstr "Ennemi"
 
-#: apps/pages/models.py:395
+#: apps/pages/models.py:413
 msgid "Member"
 msgstr "Membre"
 
-#: apps/pages/models.py:396
+#: apps/pages/models.py:414
 msgid "Belongs to"
 msgstr "Appartient à"
 
-#: apps/pages/models.py:398
+#: apps/pages/models.py:416
 msgid "Child"
 msgstr "Enfant"
 
-#: apps/pages/models.py:399
+#: apps/pages/models.py:417
 msgid "Related to"
 msgstr "Lié à"
 
-#: apps/pages/models.py:405
+#: apps/pages/models.py:423
 msgid "Source"
 msgstr "Source"
 
-#: apps/pages/models.py:411
+#: apps/pages/models.py:429
 msgid "Target"
 msgstr "Cible"
 
-#: apps/pages/models.py:455
+#: apps/pages/models.py:473
 msgid "Page slug alias"
 msgstr "Alias d'adresse de page"
 
-#: apps/pages/models.py:456
+#: apps/pages/models.py:474
 msgid "Page slug aliases"
 msgstr "Alias d'adresse de page"
 
-#: apps/pages/models.py:468
+#: apps/pages/models.py:486
 msgid "From page"
 msgstr "Page d'origine"
 
-#: apps/pages/models.py:479
+#: apps/pages/models.py:497
 msgid "Label"
 msgstr "Libellé"
 
-#: apps/pages/models.py:487
+#: apps/pages/models.py:505
 msgid "Page link"
 msgstr "Lien de page"
 
-#: apps/pages/models.py:488
+#: apps/pages/models.py:506
 msgid "Page links"
 msgstr "Liens de page"
 
@@ -1443,12 +1451,12 @@ msgid "Versions of the text"
 msgstr "Versions du texte"
 
 #: apps/pages/templates/admin/pages/page/object_history.html:14
-#: apps/pages/templates/page.html:48
+#: apps/pages/templates/page.html:49
 msgid "From"
 msgstr "De"
 
 #: apps/pages/templates/admin/pages/page/object_history.html:15
-#: apps/pages/templates/page.html:68
+#: apps/pages/templates/page.html:69
 msgid "To"
 msgstr "Vers"
 
@@ -1580,13 +1588,21 @@ msgid_plural "%(count)s unlinked mentions"
 msgstr[0] "%(count)s mention sans lien"
 msgstr[1] "%(count)s mentions sans lien"
 
-#: apps/pages/templates/page.html:90
+#: apps/pages/templates/page.html:91
 msgid "Related Sessions"
 msgstr "Sessions liées"
 
 #: apps/pages/templates/partials/backlinks.html:4
 msgid "Mentioned in"
 msgstr "Mentionné dans"
+
+#: apps/pages/templates/partials/recent_pages.html:6
+msgid "New pages"
+msgstr "Nouvelles pages"
+
+#: apps/pages/templates/partials/recent_pages.html:22
+msgid "Recent updates"
+msgstr "Mises à jour"
 
 #: apps/pages/templates/search.html:4 apps/pages/templates/search.html:7
 #: apps/pages/templates/search.html:11 apps/pages/templates/search.html:22
@@ -1616,7 +1632,7 @@ msgstr "Aucune page visible avec cette étiquette."
 msgid "No tags."
 msgstr "Aucune étiquette."
 
-#: apps/setup/admin.py:58 apps/setup/forms.py:236 apps/setup/models.py:265
+#: apps/setup/admin.py:58 apps/setup/forms.py:236 apps/setup/models.py:273
 msgid "Discord client secret"
 msgstr "Secret client Discord"
 
@@ -1640,15 +1656,15 @@ msgstr "Identité"
 msgid "Appearance"
 msgstr "Apparence"
 
-#: apps/setup/admin.py:168 templates/setup/configure.html:30
+#: apps/setup/admin.py:169 templates/setup/configure.html:30
 msgid "Access"
 msgstr "Accès"
 
-#: apps/setup/admin.py:170 apps/setup/models.py:225
+#: apps/setup/admin.py:171 apps/setup/models.py:233
 msgid "Colours by page type"
 msgstr "Couleurs par type de page"
 
-#: apps/setup/admin.py:173
+#: apps/setup/admin.py:174
 msgid ""
 "Characters, places, items... each type has a colour on its badge and in the "
 "navigation. Leave empty for the automatic colour."
@@ -1656,21 +1672,21 @@ msgstr ""
 "Personnages, lieux, objets… chaque type a une couleur sur son badge et dans "
 "la navigation. Laissez vide pour la couleur automatique."
 
-#: apps/setup/admin.py:181 apps/setup/status.py:157
+#: apps/setup/admin.py:182 apps/setup/status.py:157
 #: templates/setup/configure.html:35
 msgid "Modules"
 msgstr "Modules"
 
-#: apps/setup/admin.py:194 apps/setup/status.py:442
+#: apps/setup/admin.py:195 apps/setup/status.py:442
 msgid "Backup"
 msgstr "Sauvegarde"
 
-#: apps/setup/admin.py:198 templates/setup/discord.html:3
+#: apps/setup/admin.py:199 templates/setup/discord.html:3
 #: templates/setup/discord.html:4
 msgid "Discord sign-in"
 msgstr "Connexion Discord"
 
-#: apps/setup/admin.py:201
+#: apps/setup/admin.py:202
 msgid ""
 "Optional. Create an application in the Discord developer portal and give it "
 "the redirect URL below."
@@ -1678,11 +1694,11 @@ msgstr ""
 "Facultatif. Créez une application dans le portail développeur de Discord et "
 "indiquez-lui l'URL de redirection ci-dessous."
 
-#: apps/setup/admin.py:222
+#: apps/setup/admin.py:223
 msgid "Redirect URL"
 msgstr "URL de redirection"
 
-#: apps/setup/admin.py:273
+#: apps/setup/admin.py:274
 msgid ""
 "The site language has changed, but the texts already written are not "
 "converted: the existing translations stay as they are, so check that the "
@@ -1692,7 +1708,7 @@ msgstr ""
 "convertis : les traductions existantes restent telles quelles, vérifiez donc "
 "que les textes de chaque langue sont à la bonne place."
 
-#: apps/setup/admin.py:377
+#: apps/setup/admin.py:378
 #, python-format
 msgid "Set by environment variables, so not editable here: %(names)s."
 msgstr ""
@@ -1917,7 +1933,7 @@ msgstr "Couleur d'accent"
 msgid "Logo"
 msgstr "Logo"
 
-#: apps/setup/forms.py:110 apps/setup/models.py:254 apps/setup/status.py:144
+#: apps/setup/forms.py:110 apps/setup/models.py:262 apps/setup/status.py:144
 msgid "Public wiki"
 msgstr "Wiki public"
 
@@ -1927,7 +1943,7 @@ msgstr ""
 "Tout le monde peut le lire. Sinon, les visiteurs doivent d'abord se "
 "connecter."
 
-#: apps/setup/forms.py:116 apps/setup/models.py:243 apps/setup/status.py:143
+#: apps/setup/forms.py:116 apps/setup/models.py:251 apps/setup/status.py:143
 msgid "Registration"
 msgstr "Inscription"
 
@@ -1935,7 +1951,7 @@ msgstr "Inscription"
 msgid "Campaigns and their sessions."
 msgstr "Les campagnes et leurs séances."
 
-#: apps/setup/forms.py:127 apps/setup/models.py:285 apps/setup/status.py:149
+#: apps/setup/forms.py:127 apps/setup/models.py:293 apps/setup/status.py:149
 #: apps/timeline/apps.py:8 apps/timeline/models.py:36
 #: apps/timeline/models.py:75 apps/timeline/models.py:106
 #: apps/timeline/models.py:175 apps/timeline/models.py:235
@@ -1975,7 +1991,7 @@ msgstr "Écrire le contenu en plusieurs langues. Peut être activé plus tard."
 msgid "Enter a colour such as #2563eb."
 msgstr "Saisissez une couleur telle que #2563eb."
 
-#: apps/setup/forms.py:233 apps/setup/models.py:262
+#: apps/setup/forms.py:233 apps/setup/models.py:270
 msgid "Discord client ID"
 msgstr "Identifiant client Discord"
 
@@ -2176,27 +2192,37 @@ msgstr "Position de l'image de la bannière"
 msgid "The part of the image that stays in view when it is cropped."
 msgstr "La partie de l'image qui reste visible quand elle est rognée."
 
+#: apps/setup/models.py:225
+msgid "Recent pages on the home page"
+msgstr "Pages récentes sur l’accueil"
+
 #: apps/setup/models.py:228
+msgid ""
+"The latest new pages and the latest rewritten ones, below the text of the "
+"home page. Each reader sees those they may read."
+msgstr "Les dernières pages nouvelles et les dernières réécrites, sous le texte de l’accueil. Chacun y voit celles qu’il peut lire."
+
+#: apps/setup/models.py:236
 msgid "Colour of each type of page; empty: automatic."
 msgstr "Couleur de chaque type de page ; vide : automatique."
 
-#: apps/setup/models.py:231
+#: apps/setup/models.py:239
 msgid "Footer colour"
 msgstr "Couleur du pied de page"
 
-#: apps/setup/models.py:234
+#: apps/setup/models.py:242
 msgid "The bar at the bottom of the pages. Empty: the theme's."
 msgstr "La barre en bas des pages. Vide : celle du thème."
 
-#: apps/setup/models.py:237
+#: apps/setup/models.py:245
 msgid "Footer text"
 msgstr "Texte du pied de page"
 
-#: apps/setup/models.py:240
+#: apps/setup/models.py:248
 msgid "Shown in the footer of the public site."
 msgstr "Affiché dans le pied de page du site public."
 
-#: apps/setup/models.py:248
+#: apps/setup/models.py:256
 msgid ""
 "Closed: only accounts created by an administrator (and Discord accounts "
 "listed in the allowed Discord users) can sign in. By invitation: people sign "
@@ -2207,7 +2233,7 @@ msgstr ""
 "connecter. Sur invitation : les gens s'inscrivent depuis un lien créé dans "
 "les Invitations."
 
-#: apps/setup/models.py:257
+#: apps/setup/models.py:265
 msgid ""
 "When off, visitors must sign in to read anything. Uploaded images are still "
 "served by the web server and stay reachable to anyone who knows their "
@@ -2217,11 +2243,11 @@ msgstr ""
 "Les images téléversées sont toujours servies par le serveur web et restent "
 "accessibles à qui en connaît l'adresse."
 
-#: apps/setup/models.py:268 apps/setup/status.py:158
+#: apps/setup/models.py:276 apps/setup/status.py:158
 msgid "Site language"
 msgstr "Langue du site"
 
-#: apps/setup/models.py:272
+#: apps/setup/models.py:280
 msgid ""
 "Language of the whole site. With the Multilingual module on, it is the main "
 "language of the content, shown to visitors whose browser asks for none of "
@@ -2231,7 +2257,7 @@ msgstr ""
 "principale du contenu, montrée aux visiteurs dont le navigateur n'en demande "
 "aucune parmi celles disponibles."
 
-#: apps/setup/models.py:281
+#: apps/setup/models.py:289
 msgid ""
 "Campaigns and their sessions. When off they are hidden everywhere; nothing "
 "is deleted."
@@ -2239,14 +2265,14 @@ msgstr ""
 "Les campagnes et leurs séances. Désactivées, elles sont masquées partout ; "
 "rien n'est supprimé."
 
-#: apps/setup/models.py:288
+#: apps/setup/models.py:296
 msgid ""
 "The world calendar. When off it is hidden everywhere; nothing is deleted."
 msgstr ""
 "Le calendrier du monde. Désactivé, il est masqué partout ; rien n'est "
 "supprimé."
 
-#: apps/setup/models.py:295
+#: apps/setup/models.py:303
 msgid ""
 "Interactive maps and their markers. When off they are hidden everywhere; "
 "nothing is deleted."
@@ -2254,7 +2280,7 @@ msgstr ""
 "Les cartes interactives et leurs marqueurs. Désactivées, elles sont masquées "
 "partout ; rien n'est supprimé."
 
-#: apps/setup/models.py:302
+#: apps/setup/models.py:310
 msgid ""
 "Reports on the state of the wiki, such as the pages that are linked to but "
 "not written yet. When off they leave the administration."
@@ -2262,7 +2288,7 @@ msgstr ""
 "Des bilans sur l'état du wiki, comme les pages liées mais pas encore "
 "écrites. Désactivés, ils quittent l'administration."
 
-#: apps/setup/models.py:310
+#: apps/setup/models.py:318
 msgid ""
 "A graph of how pages connect, around each page and for the whole wiki. When "
 "off it is hidden everywhere."
@@ -2270,7 +2296,7 @@ msgstr ""
 "Un graphe des connexions entre les pages, autour de chacune et pour tout le "
 "wiki. Désactivé, il est caché partout."
 
-#: apps/setup/models.py:318
+#: apps/setup/models.py:326
 msgid ""
 "Pages, tags, campaigns, maps and the calendar can be written in several "
 "languages, and visitors choose theirs. When off, the site has a single "
@@ -2280,11 +2306,11 @@ msgstr ""
 "plusieurs langues, et les visiteurs choisissent la leur. Désactivé, le site "
 "n'a qu'une seule langue ; les traductions sont conservées."
 
-#: apps/setup/models.py:324 apps/setup/status.py:374
+#: apps/setup/models.py:332 apps/setup/status.py:374
 msgid "Automatic backup"
 msgstr "Sauvegarde automatique"
 
-#: apps/setup/models.py:327
+#: apps/setup/models.py:335
 msgid ""
 "Once a day, a copy of the database and of the uploaded files is kept on the "
 "server (the latest few). It is on the same disk as the site: download copies "
@@ -2294,33 +2320,33 @@ msgstr ""
 "sur le serveur (les dernières). Elle est sur le même disque que le site : "
 "téléchargez des copies de temps en temps, ou copiez-les ailleurs."
 
-#: apps/setup/models.py:333
+#: apps/setup/models.py:341
 msgid "Setup completed at"
 msgstr "Installation terminée le"
 
-#: apps/setup/models.py:337 apps/setup/models.py:338 apps/setup/models.py:344
+#: apps/setup/models.py:345 apps/setup/models.py:346 apps/setup/models.py:352
 #: apps/setup/templates/admin/instance_status.html:49
 #: quillkeep/settings/unfold.py:256
 msgid "Instance settings"
 msgstr "Réglages de l'instance"
 
-#: apps/setup/models.py:341
+#: apps/setup/models.py:349
 msgid "Can download a backup"
 msgstr "Peut télécharger une sauvegarde"
 
-#: apps/setup/models.py:365
+#: apps/setup/models.py:373
 msgid "Font file"
 msgstr "Fichier de police"
 
-#: apps/setup/models.py:366
+#: apps/setup/models.py:374
 msgid "Added on"
 msgstr "Ajoutée le"
 
-#: apps/setup/models.py:370
+#: apps/setup/models.py:378
 msgid "Custom font"
 msgstr "Police personnelle"
 
-#: apps/setup/models.py:371
+#: apps/setup/models.py:379
 msgid "Custom fonts"
 msgstr "Polices personnelles"
 
@@ -2333,7 +2359,7 @@ msgstr "Page d'exemple"
 msgid "Home page"
 msgstr "Page d'accueil"
 
-#: apps/setup/services.py:238
+#: apps/setup/services.py:240
 msgid ""
 "A wiki for tabletop role-playing worlds: campaigns, maps, calendars and more."
 msgstr ""

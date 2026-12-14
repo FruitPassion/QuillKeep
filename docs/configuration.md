@@ -47,6 +47,7 @@ read-only in the admin.
 | `ENABLE_MULTILINGUAL` | `false` | `true`: content in several languages, see [Several languages](multilingual.md) |
 | `REGISTRATION_MODE` | `closed` | `closed`, `invite` or `open`: see [Accounts](accounts.md) |
 | `PUBLIC_READ` | `true` | `false`: visitors must sign in to read anything |
+| `SHOW_RECENT_PAGES` | `false` | `true`: [new and updated pages](organising.md#recent-pages-on-the-home-page) below the home page |
 | `AUTO_BACKUP` | `false` | `true`: a daily copy in `data/backups/`, see [Operations](operations.md#backup) |
 | `BACKUP_KEEP` | `7` | How many copies of the automatic backup (and of `manage.py backup`) are kept |
 | `DISCORD_CLIENT_ID`, `DISCORD_SECRET` | – | Enable "Login with Discord" |

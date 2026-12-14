@@ -30,6 +30,7 @@
             <p class="text-[var(--neutral-600)]">{% trans "No sub-pages yet." %}</p>
         {% endif %}
     </section>
+    {% include "partials/recent_pages.html" %}
     {% include "partials/backlinks.html" %}
     {% local_graph page %}
 {% endblock %}

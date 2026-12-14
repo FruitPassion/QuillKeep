@@ -10,10 +10,12 @@ from difflib import SequenceMatcher
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from django.db import transaction
+from django.utils import timezone
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
+from core.utils.markdown import strip_gm_notes
 from multilingual.models import Translation
 from multilingual.registry import spec_for
 from multilingual.services import store
@@ -51,11 +53,23 @@ def _normalized(text: str) -> str:
     return "\n".join(text.splitlines()).strip()
 
 
-def same(first: dict, second: dict) -> bool:
+def _read(name: str, text: str) -> str:
+    """A text as its readers meet it: without GM notes, nor the blank lines around them."""
+    if name == "content_md":
+        text = strip_gm_notes(text)
+    return "\n".join(line.rstrip() for line in text.splitlines() if line.strip())
+
+
+def same(first: dict, second: dict, readers_only: bool = False) -> bool:
+    """Whether two states hold the same texts; ``readers_only``: as far as a reader who does
+    not see the GM notes can tell."""
+
     def flat(state):
         texts = {("", name): state[name] for name in ("title", "content_md")}
         for language, data in state["translations"].items():
             texts.update({(language, name): text for name, text in data.items()})
+        if readers_only:
+            return {key: _read(key[1], text) for key, text in texts.items()}
         return {key: _normalized(text) for key, text in texts.items()}
 
     return flat(first) == flat(second)
@@ -68,6 +82,11 @@ def record(page_pk: int, author=None, restored_from=None, created_at=None):
     if latest and same(state_of(latest), state):
         return None
     extra = {"created_at": created_at} if created_at else {}
+    if latest and not same(state_of(latest), state, readers_only=True):
+        # update(): the page itself is not saved again.
+        Page.objects.filter(pk=page_pk).update(
+            text_changed_at=created_at or timezone.now()
+        )
     return PageRevision.objects.create(
         page_id=page_pk,
         author=author,

@@ -78,6 +78,10 @@ Back up first (*Download a backup*), then `git pull && docker compose up -d --bu
 When updating from 0.1, run `rebuild_page_links` once (see below), so that the `[[links]]` already
 written in your pages and sessions are recorded.
 
+The update also dates the existing pages for the
+[recent pages](organising.md#recent-pages-on-the-home-page) of the home page: their creation stands
+for their publication, and their history gives when their text last changed. Nothing to run.
+
 ## Instance status
 
 *Instance status* in the admin (same permission as *Instance settings*) shows the version, database

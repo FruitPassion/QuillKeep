@@ -51,6 +51,7 @@ ENV_VARS = {
     "default_language": "LANGUAGE_CODE",
     "registration_mode": "REGISTRATION_MODE",
     "public_read": "PUBLIC_READ",
+    "show_recent_pages": "SHOW_RECENT_PAGES",
     "campaigns_enabled": "ENABLE_CAMPAIGNS",
     "calendar_enabled": "ENABLE_CALENDAR",
     "maps_enabled": "ENABLE_MAPS",
@@ -85,6 +86,7 @@ class InstanceConfig:
     multilingual_enabled: bool = False
     theme: str = DEFAULT_THEME
     show_banner: bool = False
+    show_recent_pages: bool = False
     banner_url: str = ""
     banner_fit: str = DEFAULT_BANNER_FIT
     banner_position: str = DEFAULT_BANNER_POSITION
@@ -282,6 +284,7 @@ def _build() -> InstanceConfig:
         multilingual_enabled=pick_bool("multilingual_enabled", default=False),
         theme=theme.key,
         theme_inputs=theme_inputs,
+        show_recent_pages=pick_bool("show_recent_pages", default=False),
         show_banner=bool(row.show_banner) if row else False,
         banner_url=row.banner_image.url if row and row.banner_image else "",
         banner_fit=(

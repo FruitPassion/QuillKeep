@@ -91,6 +91,7 @@ INSTANCE_OVERRIDES = {
         "default_language": env.str("LANGUAGE_CODE", default=""),
         "registration_mode": env.str("REGISTRATION_MODE", default=""),
         "public_read": env.bool("PUBLIC_READ", default=None),
+        "show_recent_pages": env.bool("SHOW_RECENT_PAGES", default=None),
         "campaigns_enabled": env.bool("ENABLE_CAMPAIGNS", default=None),
         "calendar_enabled": env.bool("ENABLE_CALENDAR", default=None),
         "maps_enabled": env.bool("ENABLE_MAPS", default=None),

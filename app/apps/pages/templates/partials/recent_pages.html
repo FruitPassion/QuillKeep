@@ -1,0 +1,37 @@
+{% load i18n %}
+{% if new_pages or updated_pages %}
+    <section class="recent-pages section grid gap-6 sm:grid-cols-2 mt-10 pt-6 border-t border-[var(--neutral-200)]">
+        {% if new_pages %}
+            <div class="recent-pages__new space-y-3">
+                <h2 class="text-xl font-semibold tracking-tight">{% trans "New pages" %}</h2>
+                <ul class="list-none m-0 p-0 space-y-1">
+                    {% for other in new_pages %}
+                        <li class="flex items-baseline justify-between gap-3">
+                            <a href="{{ other.get_absolute_url }}"
+                               class="wikilink"
+                               data-page-id="{{ other.pk }}">{{ other.title }}</a>
+                            <time class="muted text-sm shrink-0"
+                                  datetime="{{ other.published_at|date:'c' }}">{{ other.published_at|date:"SHORT_DATE_FORMAT" }}</time>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if updated_pages %}
+            <div class="recent-pages__updated space-y-3">
+                <h2 class="text-xl font-semibold tracking-tight">{% trans "Recent updates" %}</h2>
+                <ul class="list-none m-0 p-0 space-y-1">
+                    {% for other in updated_pages %}
+                        <li class="flex items-baseline justify-between gap-3">
+                            <a href="{{ other.get_absolute_url }}"
+                               class="wikilink"
+                               data-page-id="{{ other.pk }}">{{ other.title }}</a>
+                            <time class="muted text-sm shrink-0"
+                                  datetime="{{ other.text_changed_at|date:'c' }}">{{ other.text_changed_at|date:"SHORT_DATE_FORMAT" }}</time>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </section>
+{% endif %}

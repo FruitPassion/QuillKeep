@@ -221,6 +221,14 @@ class InstanceSettings(models.Model):
         default="center",
         help_text=_("The part of the image that stays in view when it is cropped."),
     )
+    show_recent_pages = models.BooleanField(
+        _("Recent pages on the home page"),
+        default=False,
+        help_text=_(
+            "The latest new pages and the latest rewritten ones, below the text of the home "
+            "page. Each reader sees those they may read."
+        ),
+    )
     type_colors = models.JSONField(
         _("Colours by page type"),
         default=dict,

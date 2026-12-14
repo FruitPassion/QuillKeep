@@ -11,7 +11,7 @@
 ## Fill your world
 
 - [Writing pages](writing-pages.md): Markdown, links, images, GM notes
-- [Organising the wiki](organising.md): page tree, navigation, tags, relations, visibility
+- [Organising the wiki](organising.md): page tree, navigation, tags, relations, visibility, recent pages
 - [Wiki health](health.md): the pages that are linked to but not written yet, those nothing refers to, and the names written without a link
 - [Connection graph](graph.md): how pages connect, around each page and for the whole wiki
 - [Maps](maps.md)
