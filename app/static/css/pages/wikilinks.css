@@ -39,10 +39,15 @@
     font-size: .9rem;
 }
 
-.wikilink-missing {
+a.page-missing {
     border-bottom: 1px dotted #c00;
     color: #900;
     cursor: help;
+}
+
+.page-content .map-missing,
+.page-content .image-missing {
+    color: #900;
 }
 
 a.wikilink {

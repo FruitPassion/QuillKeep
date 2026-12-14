@@ -30,7 +30,7 @@
             </div>
         {% endif %}
         <hr class="my-6">
-        <div class="page-content"{% if page.translation_missing %} lang="{{ instance.default_language }}"{% endif %}>{{ page.content_md|markdownify:request|safe }}</div>
+        <div class="page-content"{% if page.translation_missing %} lang="{{ instance.default_language }}"{% endif %}>{% page_markdown page request %}</div>
     </article>
     {% if relations_out or relations_in %}
         <section class="section relations space-y-6 mt-10 pt-6 border-t border-[var(--neutral-200)]">

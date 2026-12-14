@@ -1,6 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.utils.translation import gettext_lazy as _
 
+from pages import access
 from pages.models import Page
 from pages.utils import rebuild_page_links_for
 
@@ -9,6 +10,7 @@ class Command(BaseCommand):
     help = _("Rebuild internal links (PageLink) from contents.")
 
     def handle(self, *args, **options):
+        access.bump()  # the pages may have changed without their signals (import, restore)
         total = Page.objects.count()
         self.stdout.write(
             _("Rebuilding links for {total} pages...").format(total=total)

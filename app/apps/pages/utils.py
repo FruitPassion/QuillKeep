@@ -1,4 +1,7 @@
-from core.utils.markdown import PAGE_MENTION_RE, strip_gm_notes
+from django.db.models import Q
+
+from core.utils.markdown import PAGE_MENTION_RE, strip_gm_notes, wikilinks_in
+from pages import wikilinks
 from pages.models import Page, PageLink
 
 
@@ -8,17 +11,50 @@ def rebuild_page_links_for(page: Page):
 
     # A link written inside a GM note is not a link of the page.
     text = strip_gm_notes(page.content_md or "")
+    found = []  # (id of the page or None, its address, the name written, the label)
     for m in PAGE_MENTION_RE.finditer(text):
-        label = m.group(1).strip()
-        slug = m.group(2).strip()
-
-        target_page = Page.objects.filter(slug=slug).first()
-        PageLink.objects.create(
-            from_page=page,
-            to_page=target_page,
-            target_slug=slug,
-            label=label,
+        label, slug = m.group(1).strip(), m.group(2).strip()
+        found.append((wikilinks.by_slug(slug), slug, "", label))
+    for link in wikilinks_in(text):
+        if not link.name:  # a heading of the page itself
+            continue
+        pk = wikilinks.resolve(link.name, page.pk)
+        slug = (
+            wikilinks.slug_for_missing(link.name)
+            if pk is None
+            else wikilinks.slug_of(pk)
         )
+        found.append((pk, slug, link.name, link.text))
+
+    PageLink.objects.bulk_create(
+        PageLink(
+            from_page=page,
+            to_page_id=pk,
+            target_slug=slug[:200],
+            target_title=title[:200],
+            label=label[:200],
+        )
+        for pk, slug, title, label in found
+    )
+
+
+def rebuild_links_about(page: Page):
+    """``page`` has appeared, or changed its name or place: the pages whose links may now lead
+    elsewhere are linked again."""
+    sources = (
+        PageLink.objects.filter(
+            Q(to_page=page)
+            | Q(target_title__iexact=page.title)
+            | Q(
+                to_page=None,
+                target_slug__in=[page.slug, wikilinks.slug_for_missing(page.title)],
+            )
+        )
+        .exclude(from_page=page)
+        .values("from_page")
+    )
+    for source in Page.objects.filter(pk__in=sources):
+        rebuild_page_links_for(source)
 
 
 def extract_first_paragraph(md):

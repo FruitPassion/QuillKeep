@@ -1,7 +1,9 @@
 // Markdown editor (EasyMDE) for every <textarea data-markdown-editor> of the admin, with the custom
 // toolbar buttons: image (size/position), map, page mention, help, server preview, fullscreen.
+// Typing "[[" lists the pages to link to.
 /* global gettext, interpolate */
 import EasyMDE from "easymde";
+import "codemirror/addon/hint/show-hint.js";
 import { button, field, input, openDialog, openSelectionDialog, select } from "./dialogs.js";
 
 const IMAGE_UPLOAD_ENDPOINT = "/admin/easymde/upload-image/";
@@ -62,7 +64,7 @@ function initEditor(textarea) {
                     "X-CSRFToken": getCsrfToken(),
                     "X-Requested-With": "XMLHttpRequest",
                 },
-                body: "text=" + encodeURIComponent(plainText),
+                body: new URLSearchParams({ text: plainText, page: editedPageId() }).toString(),
             })
                 .then((res) => res.json())
                 .then((data) => {
@@ -134,6 +136,8 @@ function initEditor(textarea) {
         ],
     });
 
+    completeWikilinks(editor.codemirror);
+
     // The editor is often created inside a hidden tab / folded inline row (display: none): CodeMirror
     // cannot measure it and draws nothing until the first click. Redraw when it becomes visible.
     const container = editor.codemirror.getWrapperElement();
@@ -177,13 +181,76 @@ async function pickTarget(editor, kind) {
             searchPlaceholder: gettext("Filter pages…"),
             items,
             getLabel: (item) => item.title,
-            getSubLabel: (item) => item.url,
+            getSubLabel: (item) => item.path,
             onSelect(item) {
-                cm.replaceSelection("!page:" + (item.title || "") + ":" + (item.url || ""));
+                cm.replaceSelection(`[[${item.link}]]`);
                 cm.focus();
             },
         });
     }
+}
+
+// ---------------------------------------------------------------- [[links]]
+
+const SUGGESTIONS = 50;
+
+/** The id of the page being edited, for the preview: a [[link]] goes to the closest page. */
+function editedPageId() {
+    const match = window.location.pathname.match(/\/pages\/page\/(\d+)\/change\//);
+    return match ? match[1] : "";
+}
+
+/** What has been typed after "[[", if the cursor is in a link that is not closed yet. */
+function openedLink(cm) {
+    const cursor = cm.getCursor();
+    const before = cm.getLine(cursor.line).slice(0, cursor.ch);
+    const match = before.match(/(?<![!\\])\[\[([^[\]|#]*)$/);
+    if (!match) return null;
+    return { query: match[1], from: { line: cursor.line, ch: cursor.ch - match[1].length }, to: cursor };
+}
+
+/** Lowercase and without accents, to filter the list. */
+const fold = (text) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
+function insertLink(cm, data, completion) {
+    const after = cm.getLine(data.to.line).slice(data.to.ch, data.to.ch + 2);
+    const end = after === "]]" ? { line: data.to.line, ch: data.to.ch + 2 } : data.to;
+    cm.replaceRange(completion.text, data.from, end, "complete");
+}
+
+function renderSuggestion(element, data, completion) {
+    const title = document.createElement("span");
+    title.textContent = completion.page.title;
+    const path = document.createElement("small");
+    path.textContent = completion.page.path;
+    element.append(title, path);
+}
+
+async function linkHints(cm) {
+    const { pages } = await loadTargets();
+    const link = openedLink(cm); // read now: more may have been typed while the list loaded
+    if (!link) return null;
+    const query = fold(link.query);
+    // Titles that start with what was typed come first (the sort keeps the alphabetical order).
+    const rank = (page) => (fold(page.title).startsWith(query) ? 0 : 1);
+    const list = pages
+        .filter((page) => fold(`${page.title}\n${page.path}`).includes(query))
+        .sort((a, b) => rank(a) - rank(b))
+        .slice(0, SUGGESTIONS)
+        .map((page) => ({ text: `${page.link}]]`, page, render: renderSuggestion, hint: insertLink }));
+    return { list, from: link.from, to: link.to };
+}
+
+function completeWikilinks(cm) {
+    cm.on("inputRead", () => {
+        if (cm.state.completionActive || !openedLink(cm)) return;
+        cm.showHint({
+            hint: linkHints,
+            completeSingle: false,
+            // Titles hold spaces and punctuation: only these end the name being typed.
+            closeCharacters: /[\]|#]/,
+        });
+    });
 }
 
 // ---------------------------------------------------------------- GM note
@@ -210,6 +277,11 @@ function openHelpDialog() {
     body.className = "wf-help";
     // Static content (no user data).
     body.innerHTML = `
+<h3>${gettext("Links to pages")}</h3>
+<p><code>[[${gettext("Title")}]]</code> - ${gettext("typing [[ lists the pages")}</p>
+<p><code>[[${gettext("Title")}|${gettext("shown text")}]]</code></p>
+<p><code>[[${gettext("Title")}#${gettext("Heading")}]]</code> - ${gettext("a heading of the page")}</p>
+<p><code>[[${gettext("Folder")}/${gettext("Title")}]]</code> - ${gettext("when two pages share a title")}</p>
 <h3>${gettext("Images (attr_list)")}</h3>
 <p><code>![alt](url){: ... }</code></p>
 <h4>${gettext("Alignment (text wrapping)")}</h4>

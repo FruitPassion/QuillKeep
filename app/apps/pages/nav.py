@@ -30,9 +30,9 @@ _local = (None, None)  # (version, structure) of this worker
 
 
 def _build_structure() -> dict:
-    from pages.models import NavGroup, Page
+    from pages.models import NavGroup, Page, PageSlugAlias
 
-    parent, slug, nodes, children, roots = {}, {}, {}, {}, []
+    parent, slug, titled, nodes, children, roots = {}, {}, {}, {}, {}, []
     rows = Page.objects.order_by("title").values_list(
         "pk",
         "parent_id",
@@ -48,6 +48,7 @@ def _build_structure() -> dict:
     for pk, parent_id, page_slug, title, kind, icon, group_id, level, live, nav in rows:
         parent[pk] = parent_id
         slug[pk] = page_slug
+        titled[pk] = title
         if live and nav:
             nodes[pk] = (title, kind, icon, level)
             if parent_id is None:
@@ -67,6 +68,9 @@ def _build_structure() -> dict:
     return {
         "parent": parent,
         "slug": slug,
+        # Every page, hidden or not, and the former addresses: what [[links]] are looked up in.
+        "title": titled,
+        "aliases": dict(PageSlugAlias.objects.values_list("slug", "page_id")),
         "nodes": nodes,
         "children": children,
         "roots": roots,
@@ -115,7 +119,7 @@ def structure() -> dict:
     current = access.version()
     if _local[0] == current:
         return _local[1]
-    key = f"nav:{current}"
+    key = f"nav2:{current}"
     data = cache.get(key)
     if data is None:
         data = _build_structure()

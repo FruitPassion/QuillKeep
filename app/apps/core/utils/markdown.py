@@ -9,8 +9,12 @@ from django.core.cache import cache as django_cache
 from django.utils.translation import gettext
 from markdown import Markdown
 from markdown.blockprocessors import BlockProcessor
+from markdown.extensions import Extension
 from markdown.extensions.admonition import AdmonitionExtension, AdmonitionProcessor
+from markdown.extensions.toc import slugify as heading_id
+from markdown.inlinepatterns import InlineProcessor
 from markdown.treeprocessors import Treeprocessor
+from markdown.util import STX, AtomicString
 
 from core import versions
 from setup.languages import render_key
@@ -157,8 +161,82 @@ class _GMAdmonitionExtension(AdmonitionExtension):
             md.treeprocessors.register(_GMNotesRemover(md), "gm_notes_remover", 25)
 
 
+# ------------------------------------------------------------------ [[links]]
+#
+# Inline patterns, so that what is written in code stays as it is, and so that the links of a
+# removed GM note are never looked at. See ``pages.wikilinks`` for the syntax.
+
+
+def _page_attributes(url: str | None, page_id: int | None = None) -> dict[str, str]:
+    """The attributes of a link to a page; no address: the page does not exist."""
+    if url is None:
+        return {"href": "#", "class": "page-missing"}
+    attributes = {"href": url, "class": "wikilink"}
+    if page_id is not None:  # what the preview on hover asks for
+        attributes["data-page-id"] = str(page_id)
+    return attributes
+
+
+class _WikilinkProcessor(InlineProcessor):
+    def handleMatch(self, m, data):
+        from pages import nav, wikilinks
+
+        # (STX: a piece of code was already set aside inside the brackets.)
+        if STX in m.group(1):
+            return None, None, None
+        link = wikilinks.parse(m.group(1))
+        if not link.name and not link.section:
+            return None, None, None
+        self.md.wikilinks.append(link)
+
+        anchor = heading_id(link.section, "-")
+        anchor = f"#{anchor}" if anchor else ""
+        if not link.name:  # a heading of the page being read
+            attributes = _page_attributes(anchor or "#")
+        else:
+            pk = wikilinks.resolve(link.name, self.md.wikilink_source)
+            url = None if pk is None else nav.page_url(nav.path_of(pk)) + anchor
+            attributes = _page_attributes(url, pk)
+
+        element = etree.Element("a", attributes)
+        element.text = AtomicString(link.text)
+        return element, m.start(0), m.end(0)
+
+
+class _EmbedProcessor(InlineProcessor):
+    """``![[file]]`` is not a link. Files cannot be found by name yet: said, not guessed."""
+
+    def handleMatch(self, m, data):
+        if STX in m.group(1):
+            return None, None, None
+        name = m.group(1).split("|")[0].rstrip("\\").strip()
+        element = etree.Element("span", {"class": "image-missing"})
+        element.text = AtomicString(f"[{name}]")
+        return element, m.start(0), m.end(0)
+
+
+class _WikilinkExtension(Extension):
+    def extendMarkdown(self, md):
+        from pages import wikilinks
+
+        self.md = md
+        md.registerExtension(self)
+        # After the code spans (190), before the escapes (180), the links and the images.
+        md.inlinePatterns.register(
+            _EmbedProcessor(wikilinks.EMBED_PATTERN, md), "wiki_embed", 186
+        )
+        md.inlinePatterns.register(
+            _WikilinkProcessor(wikilinks.WIKILINK_PATTERN, md), "wikilink", 185
+        )
+        self.reset()
+
+    def reset(self):
+        self.md.wikilinks = []  # the links met in the text
+        self.md.wikilink_source = None  # the id of the page the text belongs to
+
+
 def _extensions(gm_notes: bool):
-    return [*_MD_EXTENSIONS, _GMAdmonitionExtension(gm_notes)]
+    return [*_MD_EXTENSIONS, _GMAdmonitionExtension(gm_notes), _WikilinkExtension()]
 
 
 _GM_OPENING = re.compile(
@@ -236,6 +314,7 @@ _ALLOWED_TAGS = bleach.sanitizer.ALLOWED_TAGS.union(
         "h3",
         "h4",
         "h5",
+        "h6",
         "table",
         "thead",
         "tbody",
@@ -256,8 +335,15 @@ _ALLOWED_TAGS = bleach.sanitizer.ALLOWED_TAGS.union(
 )
 
 
+def _is_missing_mark(tag: str, name: str, value: str) -> bool:
+    return name == "class" and value in ("map-missing", "image-missing")
+
+
 _ALLOWED_ATTRS = {
     **bleach.sanitizer.ALLOWED_ATTRIBUTES,
+    # What "[[Page#Heading]]" and the table of contents point to.
+    **{f"h{level}": ["id"] for level in range(1, 7)},
+    "span": _is_missing_mark,
     "img": {"src", "alt", "title", "class", "width", "height", "loading", "decoding"},
     "a": ["href", "title", "target", "rel", "class", "data-page-id"],
     "p": ["data-gm-label"],
@@ -291,9 +377,13 @@ def _replace_page_mentions(text: str) -> str:
     def repl(m):
         label = m.group(1).strip()
         page = pages.get(m.group(2).strip())
-        if page is None:
-            return f'<a href="#" class="page-missing">{label}</a>'
-        return f'<a href="{page.get_absolute_url()}" class="wikilink" data-page-id="{page.id}">{label}</a>'
+        attributes = (
+            _page_attributes(None)
+            if page is None
+            else _page_attributes(page.get_absolute_url(), page.id)
+        )
+        written = " ".join(f'{name}="{value}"' for name, value in attributes.items())
+        return f"<a {written}>{label}</a>"
 
     return PAGE_MENTION_RE.sub(repl, text)
 
@@ -340,9 +430,11 @@ def lazy_image_html(html_text: str) -> str:
 
 
 def lazy_link_html(html_text: str) -> str:
-    # Add target="_blank" and rel="noopener noreferrer" to external links and
+    """Opens the external links in a new tab. Links to pages (found or not) and to a heading of
+    the same page are left alone."""
     pattern = (
-        r'<a(?![^>]*\bclass="[^"]*\bwikilink\b[^"]*")([^>]*?)href="([^"]+)"([^>]*?)>'
+        r'<a(?![^>]*\bclass="[^"]*\b(?:wikilink|page-missing)\b[^"]*")'
+        r'([^>]*?)href="(?!#)([^"]+)"([^>]*?)>'
     )
     replacement = (
         r'<a\1href="\2" class="external-link" target="_blank" '
@@ -376,11 +468,23 @@ def _converter(gm_notes: bool) -> Markdown:
     return md
 
 
-def _render(md_text: str, gm_notes: bool) -> str:
+def wikilinks_in(md_text: str) -> list:
+    """The ``[[links]]`` of a text, as a reader without GM rights meets them: not those written
+    in a GM note or in code."""
+    if "[[" not in (md_text or ""):
+        return []
+    md = _converter(gm_notes=False)
+    md.convert(md_text)
+    return md.wikilinks
+
+
+def _render(md_text: str, gm_notes: bool, source: int | None = None) -> str:
     md_text = _replace_map_shortcodes(md_text)
     md_text = _replace_page_mentions(md_text)
 
-    html = _converter(gm_notes).convert(md_text)
+    converter = _converter(gm_notes)
+    converter.wikilink_source = source
+    html = converter.convert(md_text)
     html = lazy_image_html(html)
     html = lazy_link_html(html)
 
@@ -396,9 +500,18 @@ def _render(md_text: str, gm_notes: bool) -> str:
 RENDER_TTL = 86400
 
 
-def render_markdown(md_text: str, *, gm_notes: bool = False, cache: bool = True) -> str:
+def render_markdown(
+    md_text: str,
+    *,
+    gm_notes: bool = False,
+    cache: bool = True,
+    source: int | None = None,
+) -> str:
     """HTML of a Markdown text. GM notes are left out unless ``gm_notes`` says the reader may
     see them (see ``accounts.roles.can_see_gm_notes``).
+
+    ``source`` is the id of the page the text belongs to: between two pages of the same name, a
+    ``[[link]]`` goes to the closest one.
 
     The result is kept: the same text gives the same HTML until a page or a map appears,
     disappears or moves (``core.versions.links``), or the language changes. ``cache=False``
@@ -406,14 +519,17 @@ def render_markdown(md_text: str, *, gm_notes: bool = False, cache: bool = True)
     """
     md_text = md_text or ""
     if not cache or len(md_text) < 40:  # nothing to gain on a few words
-        return _render(md_text, gm_notes)
+        return _render(md_text, gm_notes, source)
     digest = hashlib.blake2b(md_text.encode(), digest_size=16).hexdigest()
     maps = int(
         is_enabled(MAPS)
     )  # the setting can change with the environment, not only a save
-    key = f"md:{versions.links.get()}:{render_key()}:{maps}:{int(gm_notes)}:{digest}"
+    key = (
+        f"md:{versions.links.get()}:{render_key()}:{maps}:{int(gm_notes)}:"
+        f"{source or ''}:{digest}"
+    )
     html = django_cache.get(key)
     if html is None:
-        html = _render(md_text, gm_notes)
+        html = _render(md_text, gm_notes, source)
         django_cache.set(key, html, RENDER_TTL)
     return html

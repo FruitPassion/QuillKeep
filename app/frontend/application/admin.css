@@ -3,6 +3,7 @@
  * templates/admin/base_site.html, after Unfold's own styles.
  */
 @import "easymde/dist/easymde.min.css";
+@import "codemirror/addon/hint/show-hint.css";
 @import "leaflet/dist/leaflet.css";
 @import "@fortawesome/fontawesome-free/css/all.css";
 @import "rpg-awesome/css/rpg-awesome.min.css";

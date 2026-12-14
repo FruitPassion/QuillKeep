@@ -49,7 +49,9 @@ class SeedDemoTests(TestCase):
         self.seed()
         for page in Page.objects.all():
             html = render_markdown(page.content_md)
-            self.assertNotIn('href="#"', html, page.slug)  # a mention of a missing page
+            self.assertNotIn(
+                "page-missing", html, page.slug
+            )  # a link to a missing page
             self.assertNotIn("map-missing", html, page.slug)
 
     def test_refuses_a_wiki_that_already_has_pages(self):

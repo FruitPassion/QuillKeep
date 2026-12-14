@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Links between pages written `[[Title]]`, as in Obsidian: shown text (`[[Title|text]]`), links to
+  a heading (`[[Title#Heading]]`), and folders to tell apart pages of the same title. The editor
+  lists the pages as you type `[[`. The former `!page:Label:slug` still works.
+
+### Fixed
+
+- A link to a page that does not exist is shown in red, instead of looking like an external link.
+- The table of contents and links to a heading work, and no longer open a new tab.
+
 ## [0.1.1] - 2026-12-14
 
 ### Changed

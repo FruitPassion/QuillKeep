@@ -213,3 +213,29 @@ html.dark .editor-preview-side .admonition.gm > p:first-child {
 .EasyMDEContainer:has(.editor-preview-active) .CodeMirror {
     min-height: 70vh;
 }
+
+/* Suggestions after "[[". The list is in <body>: above the editor, full screen included. */
+.CodeMirror-hints {
+    font-family: inherit;
+    z-index: 10000;
+    max-width: 32rem;
+}
+
+.CodeMirror-hint small {
+    margin-left: .75rem;
+    opacity: .6;
+}
+
+html.dark .CodeMirror-hints {
+    background: #1f2937;
+    border-color: #374151;
+}
+
+html.dark .CodeMirror-hint {
+    color: #e5e7eb;
+}
+
+html.dark li.CodeMirror-hint-active {
+    background: #2563eb;
+    color: #fff;
+}

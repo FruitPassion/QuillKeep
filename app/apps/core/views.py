@@ -16,6 +16,7 @@ from core.models import MarkdownImage
 from core.utils.convert import convert_to_webp
 from core.utils.markdown import render_markdown
 from maps.models import Map
+from pages import nav, wikilinks
 from pages.models import Page
 from pages.views import page_detail
 from setup.modules import MAPS, MULTILINGUAL, is_enabled, module_required
@@ -86,7 +87,11 @@ def easymde_preview(request):
     Used by the custom preview button in EasyMDE.
     """
     text = request.POST.get("text", "") or ""
-    html = render_markdown(text, gm_notes=True, cache=False)  # typed again at each key
+    page = request.POST.get("page", "")  # the page being edited, if it is one
+    source = int(page) if page.isdecimal() else None
+    html = render_markdown(
+        text, gm_notes=True, cache=False, source=source
+    )  # typed again at each key
     return JsonResponse({"html": html})
 
 
@@ -100,15 +105,20 @@ def homepage(request):
 @staff_member_required
 @require_GET
 def easymde_targets(request):
-    """Maps and pages the Markdown editor can insert (`!map:<slug>`, `!page:<title>:<slug>`)."""
+    """Maps and pages the Markdown editor can insert (`!map:<slug>`, `[[<link>]]`)."""
     maps = (
         list(Map.objects.order_by("title").values("id", "title", "slug"))
         if is_enabled(MAPS, request)
         else []
     )
     pages = [
-        {"id": p.id, "title": p.title, "url": p.slug}
-        for p in Page.objects.order_by("title").only("id", "title", "slug")
+        {
+            "id": p.id,
+            "title": p.title,
+            "path": nav.path_of(p.id),
+            "link": wikilinks.link_target(p.id),
+        }
+        for p in Page.objects.order_by("title").only("id", "title")
     ]
     return JsonResponse({"maps": maps, "pages": pages})
 

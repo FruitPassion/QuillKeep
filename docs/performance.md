@@ -18,7 +18,7 @@ visitor ── nginx ───────────────────�
 | Pages of visitors who are not signed in | kept by nginx for ~10 s; one request refreshes a page while the others get the old copy | `PublicCacheMiddleware`, `nginx.conf.template` |
 | Who may see which page | computed for the whole wiki at once (9 queries), kept per visitor, a lookup in a set after that | `pages/access.py` |
 | Navigation | the groups, their roots and the branch of the page read (not the whole tree) | `pages/nav.py` |
-| Rendered Markdown | kept by text, language, translation and GM-notes right; mentions resolved in one query | `core/utils/markdown.py` |
+| Rendered Markdown | kept by text, language, translation and GM-notes right; `!page:` mentions resolved in one query, `[[links]]` from the structure of the wiki in memory | `core/utils/markdown.py` |
 | Settings of the instance | kept (theme CSS included), rebuilt only when they change | `setup/services.py` |
 | Unread notifications | kept per user, forgotten when one is added or read | `notifications/queries.py` |
 | Files of the build | name = hash of the content, so `Cache-Control: immutable`, 1 year | `nginx.conf.template` |

@@ -14,7 +14,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from campaigns.models import Campaign, Session
 from core.visibility import VIS_GROUPS, VIS_PRIVATE, VIS_PUBLIC, VIS_USERS
-from pages import search
+from pages import access, search
 from pages.models import NavGroup, Page, Relation
 from pages.utils import rebuild_page_links_for
 
@@ -55,6 +55,7 @@ class Command(BaseCommand):
         self._campaigns(options["campaigns"], pages, groups)
         self.stdout.write("Indexing and linking the pages...")
         search.rebuild()
+        access.bump()  # bulk_create sends no signal
         for page in pages[:: max(1, len(pages) // 500)]:
             rebuild_page_links_for(page)
         self.stdout.write(

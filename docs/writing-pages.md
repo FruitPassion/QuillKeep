@@ -14,12 +14,36 @@ The page whose slug is `home`, at the root of the tree, is the home page of the 
 ## Links between pages
 
 ```markdown
-The island is looked after by !page:the Lantern Guild:lantern-guild.
+The island is looked after by [[The Lantern Guild]].
 ```
 
-The form is `!page:Label:slug`. The *mention a page* button of the editor writes it for you.
-Hovering such a link shows a preview of the page. When a page changes slug, the old one keeps
-working in these links.
+Type `[[` in the editor and it lists the pages: keep typing to filter them, then press Enter. The
+*mention a page* button does the same from a dialog. Hovering such a link shows a preview of the
+page. The syntax is the one of Obsidian:
+
+| Written | Gives |
+|---|---|
+| `[[The Lantern Guild]]` | a link to the page with that title |
+| `[[The Lantern Guild\|the guild]]` | the same, shown as *the guild* (in a table: `\\|`) |
+| `[[The Lantern Guild#History]]` | a link to the heading *History* of that page |
+| `[[#History]]` | a link to a heading of the page being written |
+| `[[Salt Hollow/The Port]]` | the page *The Port* found under *Salt Hollow* |
+
+The name is matched against the titles, ignoring case, then against the addresses (slugs), current
+or former. In a wiki with several languages, use the title of the main language: in a translation,
+write `[[Title|translated text]]`.
+
+When several pages have the same title, the link goes to the one closest in the tree to the page
+that holds it. To choose another one, give its folders; a leading `/` starts from the top of the
+tree. The editor writes this for you.
+
+A link to a page that does not exist is shown in red. It starts working as soon as the page is
+created. Links written in a GM note or in code are not counted as links of the page.
+
+`![[picture.png]]`, the way Obsidian embeds a file, is not supported yet: it is shown as a missing
+image.
+
+The older form, `!page:Label:slug`, still works.
 
 ## Maps
 

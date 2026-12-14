@@ -428,6 +428,9 @@ class PageLink(models.Model):
     )
     target_slug = models.SlugField(max_length=200, verbose_name=_("Target slug"))
     label = models.CharField(max_length=200, verbose_name=_("Label"))
+    target_title = models.CharField(
+        max_length=200, blank=True, default="", verbose_name=_("Name written")
+    )
 
     created_at = models.DateTimeField(auto_now_add=True, verbose_name=_("Created at"))
 

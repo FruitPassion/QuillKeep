@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:19+0100\n"
+"POT-Creation-Date: 2026-12-14 11:29+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: frontend/admin/dialogs.js:24 frontend/admin/markdown-editor.js:235
+#: frontend/admin/dialogs.js:24 frontend/admin/markdown-editor.js:307
 msgid "Close"
 msgstr "Fermer"
 
@@ -26,7 +26,7 @@ msgstr "Rechercher…"
 msgid "Select an item"
 msgstr "Sélectionner un élément"
 
-#: frontend/admin/dialogs.js:96 frontend/admin/markdown-editor.js:270
+#: frontend/admin/dialogs.js:96 frontend/admin/markdown-editor.js:342
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -42,111 +42,144 @@ msgstr "Supprimer cette police ? Là où elle sert, la police du thème reprend.
 msgid "The font could not be deleted."
 msgstr "La police n'a pas pu être supprimée."
 
-#: frontend/admin/markdown-editor.js:56
+#: frontend/admin/markdown-editor.js:58
 msgid "Generating preview…"
 msgstr "Aperçu en cours de génération…"
 
-#: frontend/admin/markdown-editor.js:69
+#: frontend/admin/markdown-editor.js:71
 msgid "No content."
 msgstr "Aucun contenu."
 
-#: frontend/admin/markdown-editor.js:74
+#: frontend/admin/markdown-editor.js:76
 msgid "Preview failed."
 msgstr "Erreur lors de l’aperçu."
 
-#: frontend/admin/markdown-editor.js:93
+#: frontend/admin/markdown-editor.js:95
 msgid "Insert an image (size/position)"
 msgstr "Insérer une image (taille/position)"
 
-#: frontend/admin/markdown-editor.js:100 frontend/admin/markdown-editor.js:164
+#: frontend/admin/markdown-editor.js:102 frontend/admin/markdown-editor.js:168
 msgid "Insert a map"
 msgstr "Insérer une carte"
 
-#: frontend/admin/markdown-editor.js:106
+#: frontend/admin/markdown-editor.js:108
 msgid "GM note (only game masters see it)"
 msgstr "Note du MJ (seuls les MJ la voient)"
 
-#: frontend/admin/markdown-editor.js:112 frontend/admin/markdown-editor.js:176
+#: frontend/admin/markdown-editor.js:114 frontend/admin/markdown-editor.js:180
 msgid "Mention a page"
 msgstr "Mentionner une page"
 
-#: frontend/admin/markdown-editor.js:119
+#: frontend/admin/markdown-editor.js:121
 msgid "Help (syntax & attributes)"
 msgstr "Aide (syntaxes & attributs)"
 
-#: frontend/admin/markdown-editor.js:125
+#: frontend/admin/markdown-editor.js:127
 msgid "Full preview (server)"
 msgstr "Aperçu complet (serveur)"
 
-#: frontend/admin/markdown-editor.js:131 frontend/admin/theme-preview.js:319
+#: frontend/admin/markdown-editor.js:133 frontend/admin/theme-preview.js:319
 msgid "Full screen"
 msgstr "Plein écran"
 
-#: frontend/admin/markdown-editor.js:153
+#: frontend/admin/markdown-editor.js:157
 msgid "Could not load the list."
 msgstr "Impossible de charger la liste."
 
-#: frontend/admin/markdown-editor.js:158
+#: frontend/admin/markdown-editor.js:162
 msgid "No map available."
 msgstr "Aucune carte disponible."
 
-#: frontend/admin/markdown-editor.js:158
+#: frontend/admin/markdown-editor.js:162
 msgid "No page available."
 msgstr "Aucune page disponible."
 
-#: frontend/admin/markdown-editor.js:165
+#: frontend/admin/markdown-editor.js:169
 msgid "Filter maps…"
 msgstr "Filtrer les cartes…"
 
-#: frontend/admin/markdown-editor.js:177
+#: frontend/admin/markdown-editor.js:181
 msgid "Filter pages…"
 msgstr "Filtrer les pages…"
 
-#: frontend/admin/markdown-editor.js:195 frontend/admin/markdown-editor.js:223
+#: frontend/admin/markdown-editor.js:262 frontend/admin/markdown-editor.js:295
 msgid "GM note"
 msgstr "Note du MJ"
 
-#: frontend/admin/markdown-editor.js:196
+#: frontend/admin/markdown-editor.js:263
 msgid "Text for the game master."
 msgstr "Texte pour le MJ."
 
-#: frontend/admin/markdown-editor.js:213
+#: frontend/admin/markdown-editor.js:280
+msgid "Links to pages"
+msgstr "Liens vers des pages"
+
+#: frontend/admin/markdown-editor.js:281 frontend/admin/markdown-editor.js:282
+#: frontend/admin/markdown-editor.js:283 frontend/admin/markdown-editor.js:284
+msgid "Title"
+msgstr "Titre"
+
+#: frontend/admin/markdown-editor.js:281
+msgid "typing [[ lists the pages"
+msgstr "taper [[ affiche la liste des pages"
+
+#: frontend/admin/markdown-editor.js:282
+msgid "shown text"
+msgstr "texte affiché"
+
+#: frontend/admin/markdown-editor.js:283
+msgid "Heading"
+msgstr "Section"
+
+#: frontend/admin/markdown-editor.js:283
+msgid "a heading of the page"
+msgstr "une section de la page"
+
+#: frontend/admin/markdown-editor.js:284
+msgid "Folder"
+msgstr "Dossier"
+
+#: frontend/admin/markdown-editor.js:284
+msgid "when two pages share a title"
+msgstr "quand deux pages ont le même titre"
+
+#: frontend/admin/markdown-editor.js:285
 msgid "Images (attr_list)"
 msgstr "Images (attr_list)"
 
-#: frontend/admin/markdown-editor.js:215
+#: frontend/admin/markdown-editor.js:287
 msgid "Alignment (text wrapping)"
 msgstr "Alignement (habillage du texte)"
 
-#: frontend/admin/markdown-editor.js:216
+#: frontend/admin/markdown-editor.js:288
 msgid "image on the left, text on the right"
 msgstr "image à gauche, texte à droite"
 
-#: frontend/admin/markdown-editor.js:217
+#: frontend/admin/markdown-editor.js:289
 msgid "image on the right, text on the left"
 msgstr "image à droite, texte à gauche"
 
-#: frontend/admin/markdown-editor.js:218
+#: frontend/admin/markdown-editor.js:290
 msgid "Centering (no wrapping)"
 msgstr "Centrage (pas d’habillage)"
 
-#: frontend/admin/markdown-editor.js:220
+#: frontend/admin/markdown-editor.js:292
 msgid "Width"
 msgstr "Largeur"
 
-#: frontend/admin/markdown-editor.js:222
+#: frontend/admin/markdown-editor.js:294
 msgid "etc. - % through classes"
 msgstr "etc. - % via classes"
 
-#: frontend/admin/markdown-editor.js:224
+#: frontend/admin/markdown-editor.js:296
 msgid "Optional title"
 msgstr "Titre facultatif"
 
-#: frontend/admin/markdown-editor.js:225
+#: frontend/admin/markdown-editor.js:297
 msgid "text, only visible to game masters"
 msgstr "texte, visible des MJ uniquement"
 
-#: frontend/admin/markdown-editor.js:227
+#: frontend/admin/markdown-editor.js:299
 msgid ""
 "The note ends at the line that only holds :::. Without it, the note runs to "
 "the end of the page."
@@ -154,80 +187,80 @@ msgstr ""
 "La note se termine à la ligne qui ne contient que :::. Sans elle, la note va "
 "jusqu'à la fin de la page."
 
-#: frontend/admin/markdown-editor.js:228
+#: frontend/admin/markdown-editor.js:300
 msgid "Examples"
 msgstr "Exemples"
 
-#: frontend/admin/markdown-editor.js:232
+#: frontend/admin/markdown-editor.js:304
 msgid "Help: syntax & attributes"
 msgstr "Aide : syntaxes & attributs"
 
-#: frontend/admin/markdown-editor.js:243
+#: frontend/admin/markdown-editor.js:315
 msgid "Image description"
 msgstr "Description de l'image"
 
-#: frontend/admin/markdown-editor.js:244
+#: frontend/admin/markdown-editor.js:316
 msgid "e.g. 320"
 msgstr "ex : 320"
 
-#: frontend/admin/markdown-editor.js:251
+#: frontend/admin/markdown-editor.js:323
 msgid "Left (text on the right)"
 msgstr "Gauche (texte à droite)"
 
-#: frontend/admin/markdown-editor.js:252
+#: frontend/admin/markdown-editor.js:324
 msgid "Right (text on the left)"
 msgstr "Droite (texte à gauche)"
 
-#: frontend/admin/markdown-editor.js:253
+#: frontend/admin/markdown-editor.js:325
 msgid "Centered (no wrapping)"
 msgstr "Centrée (pas d’habillage)"
 
-#: frontend/admin/markdown-editor.js:262
+#: frontend/admin/markdown-editor.js:334
 msgid "Width (px)"
 msgstr "Largeur (px)"
 
-#: frontend/admin/markdown-editor.js:262
+#: frontend/admin/markdown-editor.js:334
 msgid "…or width (%)"
 msgstr "…ou largeur (%)"
 
-#: frontend/admin/markdown-editor.js:264
+#: frontend/admin/markdown-editor.js:336
 msgid "File"
 msgstr "Fichier"
 
-#: frontend/admin/markdown-editor.js:265
+#: frontend/admin/markdown-editor.js:337
 msgid "Alternative text (alt)"
 msgstr "Texte alternatif (alt)"
 
-#: frontend/admin/markdown-editor.js:267
+#: frontend/admin/markdown-editor.js:339
 msgid "Position"
 msgstr "Position"
 
-#: frontend/admin/markdown-editor.js:271
+#: frontend/admin/markdown-editor.js:343
 msgid "Upload & insert"
 msgstr "Envoyer & insérer"
 
-#: frontend/admin/markdown-editor.js:272
+#: frontend/admin/markdown-editor.js:344
 msgid "Insert an image"
 msgstr "Insérer une image"
 
-#: frontend/admin/markdown-editor.js:277
+#: frontend/admin/markdown-editor.js:349
 msgid "Choose an image file."
 msgstr "Choisissez un fichier image."
 
-#: frontend/admin/markdown-editor.js:282
+#: frontend/admin/markdown-editor.js:354
 msgid "Uploading…"
 msgstr "Envoi…"
 
-#: frontend/admin/markdown-editor.js:298
+#: frontend/admin/markdown-editor.js:370
 msgid "Image upload failed."
 msgstr "Échec de l'envoi de l'image."
 
-#: frontend/admin/markdown-editor.js:322
+#: frontend/admin/markdown-editor.js:394
 #, javascript-format
 msgid "Upload failed (%s)"
 msgstr "Échec de l'envoi (%s)"
 
-#: frontend/admin/markdown-editor.js:326
+#: frontend/admin/markdown-editor.js:398
 msgid "Unexpected upload response (filePath/url missing)."
 msgstr "Réponse d'envoi inattendue (filePath/url manquant)."
 

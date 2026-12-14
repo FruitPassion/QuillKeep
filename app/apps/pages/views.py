@@ -80,7 +80,9 @@ def page_preview(request, pk: int):
     # What the reader may not see is left out before choosing the first paragraph and the image.
     may_see = can_see_gm_notes(request.user)
     source = page.content_md if may_see else strip_gm_notes(page.content_md)
-    content_html = render_markdown(extract_first_paragraph(source), gm_notes=may_see)
+    content_html = render_markdown(
+        extract_first_paragraph(source), gm_notes=may_see, source=page.pk
+    )
     thumb = (
         page.cover_image.url if page.cover_image else extract_first_image_url(source)
     )

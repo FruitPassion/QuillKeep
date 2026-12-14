@@ -26,9 +26,9 @@ MAP_WIDTH, MAP_HEIGHT = 1600, 1100
 HOME = """\
 Welcome to **Veyra**, a small made-up world to try the wiki with.
 
-- Start with !page:The Isle of Veyra:isle-of-veyra and its map.
-- Meet !page:the Lantern Guild:lantern-guild and !page:Maren Ashgrove:maren-ashgrove.
-- Read what the taverns say in !page:Veyran History:veyran-history.
+- Start with [[The Isle of Veyra]] and its map.
+- Meet [[The Lantern Guild|the Lantern Guild]] and [[Maren Ashgrove]].
+- Read what the taverns say in [[Veyran History]].
 """
 
 WORLD = """\
@@ -37,12 +37,12 @@ cliffs, and inland the **Whispering Marsh** swallows travellers who leave the ol
 
 ## Places
 
-- !page:Salt Hollow:salt-hollow, the only harbor worth the name
-- !page:The Whispering Marsh:whispering-marsh, where the lantern-bearers work
+- [[Salt Hollow]], the only harbor worth the name
+- [[The Whispering Marsh]], where the lantern-bearers work
 
 ## People
 
-The island is looked after by !page:the Lantern Guild:lantern-guild.
+The island is looked after by [[The Lantern Guild|the Lantern Guild]].
 """
 
 # Only when the maps module is on: otherwise the shortcode would show "Map not found".
@@ -56,17 +56,17 @@ SALT_HOLLOW = """\
 A harbor town of tarred roofs and crooked piers. Ships rarely stay longer than the tide,
 but the tavern keeps a table for anyone carrying a lantern.
 
-*Founded in the first year of the !page:Veyran calendar:veyran-history.*
+*Founded in the first year of the [[Veyran History|Veyran calendar]].*
 """
 
 MARSH = """\
 Mist lies on the marsh from dusk to noon. The causeway is marked with iron lanterns that the
-!page:Lantern Guild:lantern-guild keeps lit; step off it and the ground forgets you.
+[[The Lantern Guild|Lantern Guild]] keeps lit; step off it and the ground forgets you.
 """
 
 HISTORY = """\
 Veyra has been settled for three hundred years, and most of what is told about it was first
-sung in the taverns of !page:Salt Hollow:salt-hollow.
+sung in the taverns of [[Salt Hollow]].
 
 - **Year 1**: the first lantern is lit on the causeway.
 - **Year 112**: the Guild is chartered.
@@ -75,9 +75,9 @@ sung in the taverns of !page:Salt Hollow:salt-hollow.
 
 GUILD = """\
 The Lantern Guild lights the causeway, guides travellers through the marsh and keeps the
-island's records. Its hall stands in !page:Salt Hollow:salt-hollow.
+island's records. Its hall stands in [[Salt Hollow]].
 
-Guildmaster: !page:Maren Ashgrove:maren-ashgrove.
+Guildmaster: [[Maren Ashgrove]].
 """
 
 MAREN = """\
@@ -96,8 +96,8 @@ only if you are prepared to buy a round.
 """
 
 SESSION_ONE = """\
-The party arrived in !page:Salt Hollow:salt-hollow on the evening tide and was hired by the
-!page:Lantern Guild:lantern-guild to carry a message across the causeway.
+The party arrived in [[Salt Hollow]] on the evening tide and was hired by the
+[[The Lantern Guild|Lantern Guild]] to carry a message across the causeway.
 """
 
 
