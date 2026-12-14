@@ -1,8 +1,10 @@
 from datetime import timedelta
 from unittest.mock import patch
 
+from allauth.core.context import request_context
 from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.socialaccount.adapter import get_adapter as get_social_adapter
+from allauth.socialaccount.internal.flows.login import complete_login
 from allauth.socialaccount.models import SocialAccount, SocialLogin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser
@@ -207,6 +209,24 @@ class InvitedDiscordTests(InstanceTestCase):
         self.adapter.save_user(request, self.login("7"))
         self.invitation.refresh_from_db()
         self.assertIsNone(self.invitation.used_at)
+
+    def test_a_listed_account_signs_in_as_its_user_the_first_time(self):
+        # As the setup screen and ADMIN_DISCORD_ID leave it: listed, linked, never used.
+        make_settings(
+            registration_mode="invite", discord_client_id="cid", discord_secret="sec"
+        )
+        admin = User.objects.create_user("admin")
+        AllowedDiscordUser.objects.create(discord_id="7", user=admin)
+        request = self.request()
+        with request_context(request):
+            login = self.login("7")
+            login.provider = login.account.get_provider()
+            response = complete_login(request, login)
+        self.assertEqual(response.status_code, 302)
+        self.assertNotIn("signup", response.url)
+        self.assertEqual(request.user, admin)
+        self.assertEqual(SocialAccount.objects.get(uid="7").user, admin)
+        self.assertEqual(User.objects.count(), 1)
 
 
 class InvitationAdminTests(InstanceTestCase):

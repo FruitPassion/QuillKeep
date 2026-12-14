@@ -22,6 +22,9 @@ All notable changes to this project are documented here. The format follows
 - The table of contents and links to a heading work, and no longer open a new tab.
 - `!page:…` and `!map:…` written in code are shown as written, instead of turning into raw HTML,
   and a mention written in code is no longer recorded as a link.
+- The first Discord sign-in of an allowed Discord user tied to an account (the administrator given
+  at setup or by `ADMIN_DISCORD_ID`, or a user set in *Allowed Discord users*) opens that account,
+  instead of asking for an e-mail address to create a new one.
 
 ### Upgrade notes
 

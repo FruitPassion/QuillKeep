@@ -2,6 +2,7 @@ from allauth.account.adapter import DefaultAccountAdapter
 from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 from allauth.socialaccount.models import SocialAccount
+from allauth.socialaccount.providers.base.constants import AuthProcess
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
@@ -115,6 +116,16 @@ class InstanceSocialAdapter(DefaultSocialAccountAdapter):
                 _("This Discord account is already associated with another user."),
             )
             raise ImmediateHttpResponse(redirect("account_login"))
+
+        # Listed with a user but never used (the setup screen, ADMIN_DISCORD_ID or the admin):
+        # the first sign-in joins that user instead of starting a new sign-up.
+        if (
+            adu.user_id
+            and not sa
+            and not sociallogin.is_existing
+            and sociallogin.state.get("process") != AuthProcess.CONNECT
+        ):
+            sociallogin.connect(request, adu.user)
 
     def is_open_for_signup(self, request, sociallogin):
         uid = str(sociallogin.account.uid)
