@@ -681,23 +681,71 @@ form :where(input, textarea, select):focus {
 }
 
 /* =====================
-   Relations
+   Under a page: what the wiki knows about it
 ===================== */
-.relations h2 {
-    scroll-margin-top: 5rem;
+.page-meta {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--neutral-200);
+    font-size: 0.875rem;
 }
 
-.relations-list li {
-    transition: background 0.15s ease, transform 0.15s ease;
+.page-meta:not(:has(*)) {
+    display: none;
 }
 
-.relations-list li:hover {
-    background: var(--hover-bg-verylight);
-    transform: translateY(var(--translate-1px));
+/* Between its parts; the stylesheet link that comes with the graph is not one. */
+.page-meta > :not(link) ~ * {
+    margin-top: 1.5rem;
+}
+
+/* A label, not a heading of the article: the same look as the titles of the navigation. */
+.page-meta .page-meta__title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-body, inherit);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    color: var(--neutral-500);
+}
+
+.page-meta__grid {
+    display: grid;
+    gap: 1.5rem 2rem;
+}
+
+@media (min-width: 640px) {
+    .page-meta__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-meta__block:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+.page-meta__list > li + li {
+    margin-top: 0.25rem;
+}
+
+.page-meta__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+}
+
+.page-meta__more > summary {
+    margin-top: 0.5rem;
+    cursor: pointer;
+    color: var(--neutral-500);
+}
+
+.page-meta__more[open] > summary {
+    margin-bottom: 0.5rem;
 }
 
 .rel-desc {
-    font-size: var(--size-xs);
     color: var(--neutral-500);
 }
 
@@ -1400,8 +1448,7 @@ html[data-type-colors] .nav-node[class*="type-"] > .nav-link > [class*="ra-"] {
     color: var(--type-color);
 }
 
-html[data-type-colors] .child-list a[class*="type-"],
-html[data-type-colors] .relations-list li[class*="type-"] {
+html[data-type-colors] .child-list a[class*="type-"] {
     border-left: 3px solid var(--type-color);
 }
 

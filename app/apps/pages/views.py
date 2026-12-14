@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET
@@ -34,6 +36,30 @@ def _unlinked_mentions(page, request) -> int:
     return mentions.count_for(page, text)
 
 
+def _relations(outs, ins, user) -> list[dict]:
+    """The relations of a page in one list, each worded from its side and naming the other page."""
+    found = [(r.label_from_source, r.target, r) for r in outs] + [
+        (r.label_from_target, r.source, r) for r in ins
+    ]
+    rows = [
+        {"label": str(label), "page": other, "description": relation.description}
+        for label, other, relation in found
+        if other.has_access(user)
+    ]
+    return sorted(
+        rows, key=lambda r: (r["label"].casefold(), r["page"].title.casefold())
+    )
+
+
+def _newest_first(sessions) -> list:
+    """By date, the newest first; those without a date come last."""
+    return sorted(
+        sessions,
+        key=lambda s: (s.date is not None, s.date or date.min, s.pk),
+        reverse=True,
+    )
+
+
 @require_GET
 def page_detail(request, path=""):
     page = resolve_page_by_path_for_user(path, request.user)
@@ -68,8 +94,8 @@ def page_detail(request, path=""):
         e.season = meta["season"]
         calendar_entries.append(e)
 
-    rel_out = [r for r in outs if r.target.has_access(request.user)]
-    rel_in = [r for r in ins if r.source.has_access(request.user)]
+    relations = _relations(outs, ins, request.user)
+    sessions = _newest_first([*related_sessions, *backlink_sessions])
 
     ctx = {
         "page": page,
@@ -80,12 +106,10 @@ def page_detail(request, path=""):
             for a in page.get_ancestors(include_self=True)
             if a.has_access(request.user)
         ],
-        "relations_out": rel_out,
-        "relations_in": rel_in,
-        "related_sessions": related_sessions,
+        "relations": relations,
+        "sessions": sessions,
         "calendar_entries": calendar_entries,
         "backlink_pages": pages_mentioning(page, request.user),
-        "backlink_sessions": backlink_sessions,
         "unlinked_mentions": 0 if is_folder else _unlinked_mentions(page, request),
     }
     is_home = page.slug == "home" and page.parent_id is None

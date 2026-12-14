@@ -454,6 +454,24 @@ class Relation(models.Model):
             ),
         ]
 
+    # A relation reads from its source: "<source> is a member of <target>", and, for the two
+    # family types, "<source>, parent: <target>". Each page words it from its own side.
+    @property
+    def label_from_source(self) -> str:
+        if self.type == self.Type.MEMBER:
+            return _("Member of")
+        return self.get_type_display()
+
+    @property
+    def label_from_target(self) -> str:
+        if self.type == self.Type.PARENT:
+            return self.Type.CHILD.label
+        if self.type == self.Type.CHILD:
+            return self.Type.PARENT.label
+        if self.type == self.Type.BELONGS:
+            return _("Includes")
+        return self.get_type_display()
+
     def __str__(self):
         return f"{self.get_type_display()} : {self.source} → {self.target}"
 

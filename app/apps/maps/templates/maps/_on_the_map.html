@@ -1,7 +1,7 @@
 {% load i18n l10n %}
 {% if marker %}
-    <section class="section on-the-map mt-10 pt-6 border-t border-[var(--neutral-200)]">
-        <h2 class="text-2xl font-semibold tracking-tight">{% trans "On the map" %}</h2>
+    <section class="on-the-map">
+        <h2 class="page-meta__title">{% trans "On the map" %}</h2>
         <div class="map-embed map-embed--sized map-embed--small"
              data-map="{{ marker.map.slug }}"
              data-marker="{{ marker.pk }}"

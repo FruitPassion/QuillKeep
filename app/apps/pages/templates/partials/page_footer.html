@@ -1,0 +1,103 @@
+{% load i18n maps_tags network_tags page_types %}
+{% comment %}
+    What the wiki knows about the page, under its text: quieter than the article, and hidden as a
+    whole when there is nothing to say (see .page-meta).
+{% endcomment %}
+<footer class="page-meta">
+    {% map_of page %}
+    {% if relations or backlink_pages or sessions or calendar_entries %}
+        <div class="page-meta__grid">
+            {% if relations %}
+                <section class="page-meta__block relations">
+                    <h2 class="page-meta__title">{% trans "Relations" %}</h2>
+                    <ul class="page-meta__list">
+                        {% for r in relations %}
+                            <li class="{% type_class r.page.type %}">
+                                <span class="muted">{{ r.label }} :</span>
+                                {% type_icon r.page.type %}
+                                <a href="{{ r.page.get_absolute_url }}"
+                                   class="wikilink"
+                                   data-page-id="{{ r.page.pk }}">{{ r.page.title }}</a>
+                                {% if r.description %}<span class="rel-desc">— {{ r.description }}</span>{% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+            {% if backlink_pages %}
+                <section class="page-meta__block backlinks">
+                    <h2 class="page-meta__title">{% trans "Mentioned in" %}</h2>
+                    <ul class="page-meta__links">
+                        {% for other in backlink_pages|slice:":12" %}
+                            <li><a href="{{ other.get_absolute_url }}"
+                                   class="wikilink"
+                                   data-page-id="{{ other.pk }}">{{ other.title }}</a></li>
+                        {% endfor %}
+                    </ul>
+                    {% with others=backlink_pages|slice:"12:" %}
+                        {% if others %}
+                            <details class="page-meta__more">
+                                <summary>
+                                    {% blocktrans count count=others|length %}Show {{ count }} more{% plural %}Show {{ count }} more{% endblocktrans %}
+                                </summary>
+                                <ul class="page-meta__links">
+                                    {% for other in others %}
+                                        <li><a href="{{ other.get_absolute_url }}"
+                                               class="wikilink"
+                                               data-page-id="{{ other.pk }}">{{ other.title }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            </details>
+                        {% endif %}
+                    {% endwith %}
+                </section>
+            {% endif %}
+            {% if sessions %}
+                <section class="page-meta__block related-sessions">
+                    <h2 class="page-meta__title">{% trans "Sessions" %}</h2>
+                    <ul class="page-meta__list">
+                        {% for s in sessions %}
+                            <li>
+                                {% if s.number %}<span class="muted">{% trans "Session" %} {{ s.number }} -</span>{% endif %}
+                                <a href="{{ s.get_absolute_url }}" class="wikilink">{{ s.title }}</a>
+                                <span class="muted">· {% if s.date %}{{ s.date|date:"SHORT_DATE_FORMAT" }} · {% endif %}<a href="{{ s.campaign.get_absolute_url }}">{{ s.campaign.title }}</a></span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+            {% if calendar_entries %}
+                <section class="page-meta__block cal-links">
+                    <h2 class="page-meta__title">{% trans "In the calendar" %}</h2>
+                    <ul class="page-meta__list">
+                        {% for e in calendar_entries %}
+                            {% with s=e.span.start %}
+                                <li>
+                                    <span class="cal-pill">{{ e.calendar.name }}</span>
+                                    <span class="cal-date">
+                                        {{ s.day }} {{ s.month.name }} {{ s.year }}
+                                        {% if e.calendar.epoch_label %}{{ e.calendar.epoch_label }}{% endif %}
+                                        {% if e.span.end %}- {{ e.span.end.day }} {{ e.span.end.month.name }} {{ e.span.end.year }}{% endif %}
+                                    </span>
+                                    {% if e.era_label %}
+                                        <span class="era-badge"
+                                              {% if e.era.color %}style="border-color:{{ e.era.color }};color:{{ e.era.color }}"{% endif %}>{{ e.era_label }}</span>
+                                    {% endif %}
+                                    {% if e.season %}
+                                        <span class="season-badge"
+                                              {% if e.season.color %}style="background:{{ e.season.color }}22;border-color:{{ e.season.color }}"{% endif %}>
+                                            {% if e.season.icon %}<i class="{{ e.season.icon }}"></i>{% endif %}
+                                            {{ e.season.name }}
+                                        </span>
+                                    {% endif %}
+                                </li>
+                            {% endwith %}
+                        {% endfor %}
+                    </ul>
+                    <p><a href="{% url 'calendar' %}">{% trans "see the calendar" %}</a></p>
+                </section>
+            {% endif %}
+        </div>
+    {% endif %}
+    {% local_graph page %}
+</footer>

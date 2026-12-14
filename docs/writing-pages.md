@@ -50,9 +50,10 @@ A title written without brackets is not a link: the editor lists these
 
 ### Mentioned in
 
-Below a page or a folder, *Mentioned in* lists the pages and the [sessions](campaigns.md) whose
-text links to it, so that a character's page leads to everything written about them. Each reader
-sees those they may read. A link written in a GM note does not appear there, for anyone.
+Below a page or a folder, *Mentioned in* lists the pages whose text links to it, and *Sessions*
+the [sessions](campaigns.md) that link to it or name it among their entities, so that a character's
+page leads to everything written about them. Past twelve pages, the others are folded. Each reader
+sees those they may read. A link written in a GM note does not count, for anyone.
 
 ![The pages and sessions that mention a page](images/backlinks.webp)
 

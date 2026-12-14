@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:53+0100\n"
+"POT-Creation-Date: 2026-12-14 16:13+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -151,7 +151,7 @@ msgstr "Créé par"
 #: apps/campaigns/models.py:115 apps/core/models.py:56 apps/health/models.py:13
 #: apps/maps/models.py:36 apps/notifications/models.py:15
 #: apps/notifications/models.py:35 apps/pages/models.py:217
-#: apps/pages/models.py:396 apps/pages/models.py:470 apps/pages/models.py:502
+#: apps/pages/models.py:396 apps/pages/models.py:488 apps/pages/models.py:520
 msgid "Created at"
 msgstr "Créé le"
 
@@ -238,7 +238,7 @@ msgid "Title"
 msgstr "Titre"
 
 #: apps/campaigns/models.py:18 apps/maps/models.py:16 apps/pages/models.py:26
-#: apps/pages/models.py:145 apps/pages/models.py:468 apps/timeline/models.py:13
+#: apps/pages/models.py:145 apps/pages/models.py:486 apps/timeline/models.py:13
 msgid "Slug"
 msgstr "Slug"
 
@@ -258,7 +258,7 @@ msgstr "Utilisateurs autorisés"
 #: apps/campaigns/models.py:54 apps/campaigns/models.py:94
 #: apps/campaigns/templates/campaign_detail.html:5
 #: apps/campaigns/templates/session_detail.html:10
-#: apps/pages/templates/page.html:106 apps/timeline/templates/calendar.html:57
+#: apps/timeline/templates/calendar.html:57
 msgid "Campaign"
 msgstr "Campagne"
 
@@ -287,26 +287,27 @@ msgstr "Entités"
 #: apps/campaigns/templates/session_detail.html:5
 #: apps/campaigns/templates/session_detail.html:12
 #: apps/campaigns/templates/session_detail.html:25
-#: apps/pages/templates/page.html:99
-#: apps/pages/templates/partials/backlinks.html:20 apps/timeline/models.py:261
+#: apps/pages/templates/partials/page_footer.html:61
+#: apps/timeline/models.py:261
 msgid "Session"
 msgstr "Session"
 
 #: apps/campaigns/models.py:129
-#: apps/campaigns/templates/campaign_detail.html:20 apps/setup/status.py:192
+#: apps/campaigns/templates/campaign_detail.html:20
+#: apps/pages/templates/partials/page_footer.html:57 apps/setup/status.py:192
 #: quillkeep/settings/unfold.py:173
 msgid "Sessions"
 msgstr "Sessions"
 
-#: apps/campaigns/models.py:160 apps/pages/models.py:494
+#: apps/campaigns/models.py:160 apps/pages/models.py:512
 msgid "To page"
 msgstr "Page cible"
 
-#: apps/campaigns/models.py:163 apps/pages/models.py:496
+#: apps/campaigns/models.py:163 apps/pages/models.py:514
 msgid "Target slug"
 msgstr "Adresse cible"
 
-#: apps/campaigns/models.py:166 apps/pages/models.py:499
+#: apps/campaigns/models.py:166 apps/pages/models.py:517
 msgid "Name written"
 msgstr "Nom écrit"
 
@@ -335,12 +336,12 @@ msgid "Involved entities"
 msgstr "Entités impliquées"
 
 #: apps/campaigns/templates/session_detail.html:50
-#: apps/pages/templates/page.html:118
+#: apps/pages/templates/partials/page_footer.html:71
 msgid "In the calendar"
 msgstr "Dans le calendrier"
 
 #: apps/campaigns/templates/session_detail.html:76
-#: apps/pages/templates/page.html:144
+#: apps/pages/templates/partials/page_footer.html:97
 msgid "see the calendar"
 msgstr "voir le calendrier"
 
@@ -622,7 +623,7 @@ msgid "Wiki health"
 msgstr "Santé du wiki"
 
 #: apps/health/models.py:11 apps/maps/models.py:124 apps/pages/models.py:242
-#: apps/pages/models.py:368 apps/pages/models.py:466
+#: apps/pages/models.py:368 apps/pages/models.py:484
 #: apps/timeline/models.py:254
 msgid "Page"
 msgstr "Page"
@@ -1164,7 +1165,7 @@ msgid "Relation"
 msgstr "Relation"
 
 #: apps/pages/admin.py:108 apps/pages/models.py:446
-#: apps/pages/templates/page.html:46
+#: apps/pages/templates/partials/page_footer.html:12
 msgid "Relations"
 msgstr "Relations"
 
@@ -1443,27 +1444,35 @@ msgstr "Source"
 msgid "Target"
 msgstr "Cible"
 
-#: apps/pages/models.py:473
+#: apps/pages/models.py:462
+msgid "Member of"
+msgstr "Membre de"
+
+#: apps/pages/models.py:472
+msgid "Includes"
+msgstr "Comprend"
+
+#: apps/pages/models.py:491
 msgid "Page slug alias"
 msgstr "Alias d'adresse de page"
 
-#: apps/pages/models.py:474
+#: apps/pages/models.py:492
 msgid "Page slug aliases"
 msgstr "Alias d'adresse de page"
 
-#: apps/pages/models.py:486
+#: apps/pages/models.py:504
 msgid "From page"
 msgstr "Page d'origine"
 
-#: apps/pages/models.py:497
+#: apps/pages/models.py:515
 msgid "Label"
 msgstr "Libellé"
 
-#: apps/pages/models.py:505
+#: apps/pages/models.py:523
 msgid "Page link"
 msgstr "Lien de page"
 
-#: apps/pages/models.py:506
+#: apps/pages/models.py:524
 msgid "Page links"
 msgstr "Liens de page"
 
@@ -1477,12 +1486,10 @@ msgid "Versions of the text"
 msgstr "Versions du texte"
 
 #: apps/pages/templates/admin/pages/page/object_history.html:14
-#: apps/pages/templates/page.html:50
 msgid "From"
 msgstr "De"
 
 #: apps/pages/templates/admin/pages/page/object_history.html:15
-#: apps/pages/templates/page.html:70
 msgid "To"
 msgstr "Vers"
 
@@ -1614,13 +1621,16 @@ msgid_plural "%(count)s unlinked mentions"
 msgstr[0] "%(count)s mention sans lien"
 msgstr[1] "%(count)s mentions sans lien"
 
-#: apps/pages/templates/page.html:92
-msgid "Related Sessions"
-msgstr "Sessions liées"
-
-#: apps/pages/templates/partials/backlinks.html:4
+#: apps/pages/templates/partials/page_footer.html:29
 msgid "Mentioned in"
 msgstr "Mentionné dans"
+
+#: apps/pages/templates/partials/page_footer.html:41
+#, python-format
+msgid "Show %(count)s more"
+msgid_plural "Show %(count)s more"
+msgstr[0] "Afficher %(count)s de plus"
+msgstr[1] "Afficher %(count)s de plus"
 
 #: apps/pages/templates/partials/recent_pages.html:6
 msgid "New pages"
@@ -3622,3 +3632,6 @@ msgstr "Actions récentes"
 #: templates/unfold/helpers/history.html:42
 msgid "Unknown content"
 msgstr "Contenu inconnu"
+
+#~ msgid "Related Sessions"
+#~ msgstr "Sessions liées"

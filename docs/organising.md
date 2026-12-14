@@ -28,7 +28,25 @@ navigation*.
 ## Relations
 
 In the *Relations* tab of a page, link it to others: ally, enemy, member, belongs to, parent,
-child, related to, with an optional description. They are listed under both pages.
+child, related to, with an optional description. A relation reads from the page you set it on: on
+the page of Maren, *Parent: Aldous* says that Aldous is her parent, and *Member of: the Guild* that
+she belongs to it. It is listed under both pages, each worded from its side:
+
+| Set on the first page | Shown on the other page |
+|---|---|
+| Parent | Child |
+| Child | Parent |
+| Member of | Member |
+| Belongs to | Includes |
+| Ally, enemy, related to | the same |
+
+## Under a page
+
+Below its text, a page or a folder gathers what the wiki knows about it, in this order: its place
+[on the map](maps.md), its relations, the pages [that mention it](writing-pages.md#mentioned-in),
+its [sessions](campaigns.md), its [calendar](calendar.md) dates and its
+[connections](graph.md). Each reader sees only what they may read, and a part with nothing to show
+is left out.
 
 ## Visibility
 

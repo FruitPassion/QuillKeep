@@ -1,5 +1,6 @@
 """The "Mentioned in" section: the pages and the sessions whose text links to a page."""
 
+from datetime import date
 from io import StringIO
 
 from django.contrib.auth.models import AnonymousUser, Group, User
@@ -122,34 +123,55 @@ class SessionsMentioningTests(BacklinkTestCase):
 
 
 class SectionTests(BacklinkTestCase):
-    def section(self, page=None):
+    def section(self, page=None, name="backlinks"):
         response = self.client.get((page or self.baron).get_absolute_url())
         self.assertEqual(response.status_code, 200)
         html = response.content.decode()
-        start = html.find('<section class="backlinks')
+        start = html.find(f'<section class="page-meta__block {name}"')
         return html[start : html.index("</section>", start)] if start >= 0 else ""
 
     def test_nothing_is_shown_without_a_mention(self):
         self.assertEqual(self.section(), "")
 
-    def test_pages_and_sessions(self):
+    def test_the_pages(self):
         tavern = make("Tavern", "[[Baron]]")
-        session = self.session("[[Baron]]", number=3)
+        self.assertIn(f'data-page-id="{tavern.pk}"', self.section())
+
+    def test_past_twelve_the_others_are_folded(self):
+        for number in range(12):
+            make(f"Inn {number:02}", "[[Baron]]")
+        self.assertNotIn("<details", self.section())
+        make("Inn 12", "[[Baron]]")
+        make("Inn 13", "[[Baron]]")
         section = self.section()
-        self.assertIn(f'data-page-id="{tavern.pk}"', section)
-        self.assertIn(f'href="{session.get_absolute_url()}"', section)
+        shown, folded = section.split("<details")
+        self.assertIn(">Inn 11</a>", shown)
+        self.assertNotIn(">Inn 12</a>", shown)
+        self.assertIn("Show 2 more", folded)
+        self.assertIn(">Inn 13</a>", folded)
+
+    def test_sessions_that_mention_and_related_ones_make_one_list(self):
+        old = self.session("[[Baron]]", title="Old talk", date=date(2026, 1, 1))
+        new = self.session("Quiet.", title="New deed", date=date(2026, 2, 1), number=3)
+        new.entities.add(self.baron)
+        self.session("[[Baron]]", title="Some day")
+        section = self.section(name="related-sessions")
+        self.assertLess(section.index("New deed"), section.index("Old talk"))
+        self.assertLess(section.index("Old talk"), section.index("Some day"))
+        self.assertIn(f'href="{old.get_absolute_url()}"', section)
         self.assertIn("Session 3 -", section)
         self.assertIn("Hidden Road", section)
+        self.assertEqual(self.section(), "")  # not under "Mentioned in"
 
     def test_a_session_already_related_is_not_listed_twice(self):
         session = self.session("[[Baron]]", title="Arrival")
         session.entities.add(self.baron)
-        self.assertEqual(self.section(), "")
+        self.assertEqual(self.section(name="related-sessions").count(">Arrival</a>"), 1)
 
     def test_without_the_campaigns_module_no_session(self):
         make_settings(campaigns_enabled=False)
-        self.session("[[Baron]]", title="Arrival")
-        self.assertEqual(self.section(), "")
+        self.session("[[Baron]]", title="Arrival").entities.add(self.baron)
+        self.assertEqual(self.section(name="related-sessions"), "")
 
     def test_a_folder_shows_them_too(self):
         folder = make("Nobles")

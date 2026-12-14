@@ -1,12 +1,12 @@
 {% load i18n static %}
 {% if data_url %}
     <link rel="stylesheet" href="{% static "css/pages/graph.css" %}">
-    <section class="graph-section section space-y-4 mt-10 pt-6 border-t border-[var(--neutral-200)]"
+    <section class="graph-section space-y-4"
              data-graph="local"
              data-url="{{ data_url }}"
              data-lang="{{ LANGUAGE_CODE }}">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-2xl font-semibold tracking-tight">{% trans "Connections" %}</h2>
+            <h2 class="page-meta__title">{% trans "Connections" %}</h2>
             <div class="graph-depth">
                 <label>
                     <input type="radio" name="graph-depth" value="1" checked>

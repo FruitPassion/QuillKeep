@@ -42,12 +42,17 @@ All notable changes to this project are documented here. The format follows
 - The demo world of `manage.py seed_demo` grows to about a hundred linked pages: places, people,
   factions, history, beliefs and creatures of the island, with game master notes, relations, ten
   map markers, two eras and fourteen dated events, and a campaign of five sessions.
+- What the wiki knows about a page is gathered under its text, in small: the map, relations, the
+  pages that mention it, sessions, calendar dates and connections. Sessions make one list, past
+  twelve mentions the others are folded, and folders show all of it too.
 
 - An image removed from a page is no longer deleted while an earlier version of the page shows it:
   it stays on the server, at the same address, until the page is deleted.
 
 ### Fixed
 
+- A relation shown under the page it points to is worded from that page: a parent reads *Child*
+  from the other side, and *Belongs to* reads *Includes*.
 - A link to a page that does not exist is shown in red, instead of looking like an external link.
 - The table of contents and links to a heading work, and no longer open a new tab.
 - `!page:…` and `!map:…` written in code are shown as written, instead of turning into raw HTML,
