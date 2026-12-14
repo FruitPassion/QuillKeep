@@ -4,10 +4,14 @@ from django.db.models.signals import m2m_changed, post_delete, post_save, pre_sa
 from django.dispatch import receiver
 
 from core import versions
-from core.utils.signal_helper import sync_usages_for_instance
+from core.utils.signal_helper import (
+    forget_usages_of,
+    sync_usages_for_instance,
+    sync_usages_for_revision,
+)
 from maps.models import Map
 from pages import access, search
-from pages.models import NavGroup, Page, PageSlugAlias
+from pages.models import NavGroup, Page, PageRevision, PageSlugAlias
 from pages.utils import rebuild_links_about, rebuild_page_links_for
 
 
@@ -83,6 +87,16 @@ def update_links_on_save(sender, instance: Page, created, **kwargs):
 @receiver(post_save, sender=Page)
 def page_post_save(sender, instance, **kwargs):
     sync_usages_for_instance(instance)
+
+
+@receiver(post_save, sender=PageRevision)
+def revision_post_save(sender, instance, **kwargs):
+    sync_usages_for_revision(instance)
+
+
+@receiver(post_delete, sender=PageRevision)
+def revision_post_delete(sender, instance, **kwargs):
+    forget_usages_of(instance)
 
 
 @receiver(post_save, sender=Page)

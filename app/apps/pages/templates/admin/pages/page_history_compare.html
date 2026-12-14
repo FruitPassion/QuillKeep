@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+    <p>
+        <del>{{ old_label }}</del> → <ins>{{ new_label }}</ins>
+    </p>
+
+    {% for label, rows in changes %}
+        <h2 class="wf-diff__title">{{ label }}</h2>
+        <div class="wf-diff">
+            {% for row in rows %}
+                <div class="wf-diff__line wf-diff__line--{{ row.kind }}">{{ row.html }}</div>
+            {% endfor %}
+        </div>
+    {% empty %}
+        <p>{% trans "These two versions have the same text." %}</p>
+    {% endfor %}
+
+    <div class="wf-report__actions wf-diff__title">
+        {% if restore and changes %}
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="wf-btn wf-btn--primary">{% trans "Restore this version" %}</button>
+            </form>
+        {% endif %}
+        <a class="wf-btn" href="{% url 'admin:pages_page_history' original.pk %}">{% trans "Back to the history" %}</a>
+    </div>
+{% endblock %}

@@ -7,6 +7,7 @@ MARKDOWN_FIELDS = {
     "Page": ["content_md"],
     "Session": ["content_md"],
     "CalendarEntry": ["description_md"],
+    "PageRevision": ["content_md"],  # with its translations, see revision_markdown
 }
 
 
@@ -53,6 +54,19 @@ def sync_field_usages(instance, ct, field_name, md):
 
     if to_remove:
         remove_image_usages(instance, ct, field_name, to_remove)
+
+
+def revision_markdown(content_md: str, translations: dict) -> str:
+    """All the Markdown of a past version of a page, in every language."""
+    texts = [content_md, *(t.get("content_md", "") for t in translations.values())]
+    return "\n".join(texts)
+
+
+def sync_usages_for_revision(revision):
+    """The history keeps its images: restoring a version must not bring back broken ones."""
+    ct = ContentType.objects.get_for_model(type(revision))
+    md = revision_markdown(revision.content_md, revision.translations)
+    sync_field_usages(revision, ct, "content_md", md)
 
 
 def sync_usages_for_translation(translation):

@@ -15,6 +15,14 @@ All notable changes to this project are documented here. The format follows
   nobody has written yet, with a button to create each one. It is part of a new *Wiki health* module,
   on by default (`ENABLE_HEALTH`).
 - *Mentioned in*, below a page or a folder: the pages and sessions whose text links to it.
+- A history of each page, under *History* in the admin: every saved version of its title and text,
+  translations included, with who saved it and when. Compare any two versions and restore one. An
+  older page gets its first version at its next change.
+
+### Changed
+
+- An image removed from a page is no longer deleted while an earlier version of the page shows it:
+  it stays on the server, at the same address, until the page is deleted.
 
 ### Fixed
 

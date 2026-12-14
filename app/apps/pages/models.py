@@ -2,6 +2,7 @@ from colorfield.fields import ColorField
 from django.contrib.auth.models import Group, User
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils import timezone
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from mptt.models import MPTTModel, TreeForeignKey
@@ -337,6 +338,54 @@ class Page(MPTTModel):
         if self.edit_groups.filter(user=user).exists():
             return True
         return False
+
+
+class PageRevision(models.Model):
+    """The texts of a page as they were once saved (see pages.history)."""
+
+    page = models.ForeignKey(
+        Page,
+        related_name="revisions",
+        on_delete=models.CASCADE,
+        verbose_name=_("Page"),
+    )
+    title = models.CharField(max_length=200, verbose_name=_("Title"))
+    content_md = models.TextField(
+        blank=True, default="", verbose_name=_("Content (Markdown)")
+    )
+    # {"fr": {"title": "...", "content_md": "..."}}, as in multilingual.Translation.
+    translations = models.JSONField(
+        blank=True, default=dict, verbose_name=_("Translations")
+    )
+    author = models.ForeignKey(
+        User,
+        null=True,
+        blank=True,
+        related_name="page_revisions",
+        on_delete=models.SET_NULL,
+        verbose_name=_("Author"),
+    )
+    restored_from = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        related_name="+",
+        on_delete=models.SET_NULL,
+        verbose_name=_("Restored from"),
+    )
+    # Not auto_now_add: the first version of an older page is dated from its last change.
+    created_at = models.DateTimeField(
+        default=timezone.now, verbose_name=_("Created at")
+    )
+
+    class Meta:
+        verbose_name = _("Page version")
+        verbose_name_plural = _("Page versions")
+        ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["page", "created_at"])]
+
+    def __str__(self):
+        return f"{self.page_id} @ {self.created_at:%Y-%m-%d %H:%M}"
 
 
 class Relation(models.Model):

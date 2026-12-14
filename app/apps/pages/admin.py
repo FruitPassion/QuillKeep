@@ -1,12 +1,20 @@
 import json
 
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.contrib.admin.models import CHANGE, LogEntry
+from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
 from django.db import models, transaction
+from django.db.models import F, Window
+from django.db.models.functions import Lag, Length
 from django.http import HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import redirect
+from django.template.response import TemplateResponse
 from django.urls import path, reverse
+from django.utils.formats import date_format
 from django.utils.html import format_html
+from django.utils.timezone import template_localtime
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 from mptt.exceptions import InvalidMove
@@ -20,7 +28,8 @@ from core.admin import LoggedModelAdmin, MarkdownAdminMixin
 from core.widgets import IconPreviewWidget
 from multilingual.admin import TranslationAdminMixin, TranslationInlineMixin
 from notifications.utils import log_change as notify_change
-from pages.models import NavGroup, Page, Relation, Tag
+from pages import history
+from pages.models import NavGroup, Page, PageRevision, Relation, Tag
 from pages.reserved import reserved_root_slugs
 
 
@@ -78,6 +87,9 @@ class PageTreeView(UnfoldModelAdminViewMixin, TemplateView):
         context["add_url"] = reverse("admin:pages_page_add")
         context["opts"] = Page._meta
         return context
+
+
+REVISIONS_PER_PAGE = 50
 
 
 class RelationOutInline(TranslationInlineMixin, TabularInline):
@@ -180,6 +192,156 @@ class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
             '<span style="padding-left:{}rem">{}</span>', obj.level * 1.25, obj.title
         )
 
+    # ------------------------------------------------------------------ history
+
+    def save_model(self, request, obj, form, change):
+        if change:
+            history.keep_current(obj.pk)  # before the database is overwritten
+        super().save_model(request, obj, form, change)
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        # Here and not in save_model: the translations are stored just above.
+        history.record(form.instance.pk, author=request.user)
+
+    def history_view(self, request, object_id, extra_context=None):
+        """The saved versions, above Django's list of actions (same permission checks)."""
+        response = super().history_view(request, object_id, extra_context)
+        if not isinstance(response, TemplateResponse):
+            return response  # no such page
+        page = response.context_data["object"]
+        oldest_first = {"order_by": [F("created_at").asc(), F("id").asc()]}
+        revisions = (
+            PageRevision.objects.filter(page=page)
+            .select_related("author", "restored_from")
+            .defer("content_md", "translations")
+            .annotate(
+                size=Length("content_md"),
+                previous_size=Window(Lag(Length("content_md")), **oldest_first),
+                previous_id=Window(Lag("id"), **oldest_first),
+            )
+        )
+        rows = Paginator(revisions, REVISIONS_PER_PAGE).get_page(request.GET.get("rp"))
+        for revision in rows:
+            if revision.previous_size is not None:
+                revision.size_change = revision.size - revision.previous_size
+        latest = PageRevision.objects.filter(page=page).first()
+        response.context_data.update(
+            revisions=rows,
+            latest_is_current=latest is not None
+            and history.same(history.state_of(latest), history.current_state(page.pk)),
+            latest_id=latest.pk if latest else None,
+            can_restore=self.has_change_permission(request, page),
+        )
+        return response
+
+    def _history_context(self, request, page, **extra):
+        return {
+            **self.admin_site.each_context(request),
+            "opts": self.model._meta,
+            "original": page,
+            **extra,
+        }
+
+    def _missing_version(self, request, page):
+        # Never a 404 here: LocaleMiddleware turns a 404 on an unprefixed URL into a redirect.
+        self.message_user(
+            request, _("This version does not exist."), level=messages.ERROR
+        )
+        if page is None:
+            return redirect("admin:pages_page_changelist")
+        return redirect("admin:pages_page_history", page.pk)
+
+    @staticmethod
+    def _revision(page, value):
+        if not str(value).isdigit():
+            return None
+        return PageRevision.objects.filter(page=page, pk=value).first()
+
+    @staticmethod
+    def _version_label(revision):
+        date = date_format(template_localtime(revision.created_at), "DATETIME_FORMAT")
+        author = revision.author.get_username() if revision.author else ""
+        return f"{date} · {author}" if author else date
+
+    def history_compare_view(self, request, pk):
+        page = Page.objects.filter(pk=pk).first()
+        if page is None:
+            return self._missing_version(request, None)
+        if not self.has_view_or_change_permission(request, page):
+            raise PermissionDenied
+        old = self._revision(page, request.GET.get("from"))
+        to = request.GET.get("to", "current")
+        new = None if to == "current" else self._revision(page, to)
+        if old is None or (to != "current" and new is None):
+            return self._missing_version(request, page)
+        # Always read from the older to the newer, whatever was ticked.
+        if new and (new.created_at, new.pk) < (old.created_at, old.pk):
+            old, new = new, old
+        after = history.state_of(new) if new else history.current_state(page.pk)
+        context = self._history_context(
+            request,
+            page,
+            title=gettext("Compare two versions of %(page)s") % {"page": page.title},
+            old_label=self._version_label(old),
+            new_label=self._version_label(new) if new else gettext("Current text"),
+            changes=history.compare(history.state_of(old), after),
+        )
+        return TemplateResponse(
+            request, "admin/pages/page_history_compare.html", context
+        )
+
+    def history_restore_view(self, request, pk, revision_pk):
+        """GET shows what would change; only the POST of that screen restores."""
+        page = Page.objects.filter(pk=pk).first()
+        if page is None:
+            return self._missing_version(request, None)
+        if not self.has_change_permission(request, page):
+            raise PermissionDenied
+        revision = self._revision(page, revision_pk)
+        if revision is None:
+            return self._missing_version(request, page)
+        label = self._version_label(revision)
+
+        if request.method == "POST":
+            with transaction.atomic():
+                restored = history.restore(revision, request.user)
+                if restored:
+                    page.refresh_from_db()
+                    self.log_change(
+                        request,
+                        page,
+                        gettext("Restored the version of %(date)s.") % {"date": label},
+                    )
+                    notify_change(
+                        request.user,
+                        page,
+                        "update",
+                        f"{request.user} has restored Page « {page.title} »",
+                    )
+            if restored:
+                self.message_user(
+                    request,
+                    gettext("Restored the version of %(date)s.") % {"date": label},
+                    level=messages.SUCCESS,
+                )
+            return redirect("admin:pages_page_history", page.pk)
+
+        context = self._history_context(
+            request,
+            page,
+            title=gettext("Restore a version of %(page)s") % {"page": page.title},
+            old_label=gettext("Current text"),
+            new_label=label,
+            changes=history.compare(
+                history.current_state(page.pk), history.state_of(revision)
+            ),
+            restore=True,
+        )
+        return TemplateResponse(
+            request, "admin/pages/page_history_compare.html", context
+        )
+
     # ------------------------------------------------------------------ tree view
 
     @action(description=_("Page tree"), icon="account_tree")
@@ -197,6 +359,16 @@ class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
                 "tree/move/",
                 self.admin_site.admin_view(self.tree_move_view),
                 name="pages_page_tree_move",
+            ),
+            path(
+                "<int:pk>/history/compare/",
+                self.admin_site.admin_view(self.history_compare_view),
+                name="pages_page_history_compare",
+            ),
+            path(
+                "<int:pk>/history/<int:revision_pk>/restore/",
+                self.admin_site.admin_view(self.history_restore_view),
+                name="pages_page_history_restore",
             ),
         ]
         return custom + super().get_urls()

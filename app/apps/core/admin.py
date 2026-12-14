@@ -14,12 +14,13 @@ from core.utils.admin_helper import (
     list_storage_files,
     sanitize_selected,
     scan_model_markdown,
+    scan_revisions,
     scan_translations,
 )
 from core.widgets import MarkdownEditorWidget
 from multilingual.models import Translation
 from notifications.utils import log_change
-from pages.models import Page
+from pages.models import Page, PageRevision
 from timeline.models import CalendarEntry
 
 
@@ -287,6 +288,9 @@ class MarkdownImageAdmin(ModelAdmin):
 
         created_usages += scan_model_markdown(CalendarEntry, ["description_md"])
         scanned_objects += CalendarEntry.objects.count()
+
+        created_usages += scan_revisions()
+        scanned_objects += PageRevision.objects.count()
 
         created_usages += scan_translations()
         scanned_objects += Translation.objects.count()

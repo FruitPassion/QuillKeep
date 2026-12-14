@@ -81,6 +81,24 @@ The admin lists the uploaded images and finds those no text uses any more.
 > Uploaded images are served directly by the web server: anyone who knows the address of an image
 > can see it, even if the page that holds it is private.
 
+## History
+
+Every time a page is saved with a change to its title or its text, in any language, the admin keeps
+that version. *History*, at the top of the page form, lists them with who saved them and when.
+
+![What changed between two versions of a page](images/history.webp)
+
+- *Changes* shows what a version changed. Tick two versions to compare any two of them.
+- *Restore* shows what would change, then puts that title and text back, in every language. It is
+  saved as a new version, so nothing is lost and a restore can itself be undone.
+
+Only the texts are kept: restoring a version does not move the page, nor change who can see it or
+its tags. Its address stays as it is, even if the title changes. A page written before the history
+existed gets its first version at its next change.
+
+An image shown by any version of a page is kept until the page is deleted, even once it is removed
+from the current text.
+
 ## GM notes
 
 Write a note for the game master between two lines, `:::gm` and `:::` (the editor has a button):

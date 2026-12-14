@@ -2,6 +2,7 @@ from django.contrib.contenttypes.models import ContentType
 
 from core.models import MarkdownImage, MarkdownImageUsage
 from core.utils.markdown_images import extract_storage_names
+from core.utils.signal_helper import revision_markdown
 
 
 def list_storage_files(storage, base_path):
@@ -87,6 +88,24 @@ def scan_translations():
                 buffer.extend(
                     (row.pk, field_name, n) for n in extract_storage_names(md)
                 )
+        if len(buffer) >= 500:
+            created += flush_usage_buffer(ct, buffer)
+            buffer.clear()
+    if buffer:
+        created += flush_usage_buffer(ct, buffer)
+    return created
+
+
+def scan_revisions():
+    """The same for the past versions of the pages. Returns the usages created."""
+    from pages.models import PageRevision
+
+    ct = ContentType.objects.get_for_model(PageRevision)
+    buffer, created = [], 0
+    rows = PageRevision.objects.values_list("pk", "content_md", "translations")
+    for pk, content_md, translations in rows.iterator(chunk_size=500):
+        md = revision_markdown(content_md, translations)
+        buffer.extend((pk, "content_md", n) for n in extract_storage_names(md))
         if len(buffer) >= 500:
             created += flush_usage_buffer(ct, buffer)
             buffer.clear()
