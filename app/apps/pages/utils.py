@@ -5,26 +5,31 @@ from pages import wikilinks
 from pages.models import Page, PageLink
 
 
-def rebuild_page_links_for(page: Page):
-    # Delete existing links
-    PageLink.objects.filter(from_page=page).delete()
+def links_in(text: str, source_id: int | None = None):
+    """The links of a text to pages, as ``(id of the page or None, its address, the name
+    written between brackets, what is shown)``. ``source_id``: the page the text belongs to.
 
-    # A link written inside a GM note is not a link of the page.
-    text = strip_gm_notes(page.content_md or "")
-    found = []  # (id of the page or None, its address, the name written, the label)
+    A link written inside a GM note is not counted.
+    """
+    text = strip_gm_notes(text or "")
     for m in PAGE_MENTION_RE.finditer(text):
         label, slug = m.group(1).strip(), m.group(2).strip()
-        found.append((wikilinks.by_slug(slug), slug, "", label))
+        yield wikilinks.by_slug(slug), slug, "", label
     for link in wikilinks_in(text):
-        if not link.name:  # a heading of the page itself
+        if not link.name:  # a heading of the text itself
             continue
-        pk = wikilinks.resolve(link.name, page.pk)
+        pk = wikilinks.resolve(link.name, source_id)
         slug = (
             wikilinks.slug_for_missing(link.name)
             if pk is None
             else wikilinks.slug_of(pk)
         )
-        found.append((pk, slug, link.name, link.text))
+        yield pk, slug, link.name, link.text
+
+
+def rebuild_page_links_for(page: Page):
+    # Delete existing links
+    PageLink.objects.filter(from_page=page).delete()
 
     PageLink.objects.bulk_create(
         PageLink(
@@ -34,7 +39,7 @@ def rebuild_page_links_for(page: Page):
             target_title=title[:200],
             label=label[:200],
         )
-        for pk, slug, title, label in found
+        for pk, slug, title, label in links_in(page.content_md, page.pk)
     )
 
 

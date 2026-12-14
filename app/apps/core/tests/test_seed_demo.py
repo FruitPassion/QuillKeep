@@ -50,7 +50,7 @@ class SeedDemoTests(TestCase):
         for page in Page.objects.all():
             html = render_markdown(page.content_md)
             self.assertNotIn(
-                "page-missing", html, page.slug
+                "wikilink--missing", html, page.slug
             )  # a link to a missing page
             self.assertNotIn("map-missing", html, page.slug)
 

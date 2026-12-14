@@ -72,7 +72,8 @@ class WikilinkSyntaxTests(InstanceTestCase):
 
     def test_a_page_that_does_not_exist(self):
         html = render_markdown("[[Nowhere|over there]]", cache=False)
-        self.assertIn('class="page-missing"', html)
+        self.assertIn('class="wikilink--missing"', html)
+        self.assertNotIn("data-page-id", html)  # no preview on hover
         self.assertIn(">over there</a>", html)
         self.assertNotIn("external-link", html)
 

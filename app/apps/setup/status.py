@@ -148,6 +148,7 @@ def _instance(section, config):
             (_("Campaigns"), config.campaigns_enabled),
             (_("Calendar"), config.calendar_enabled),
             (_("Maps"), config.maps_enabled),
+            (_("Wiki health"), config.health_enabled),
             (_("Multilingual"), config.multilingual_enabled),
         )
         if on

@@ -75,6 +75,9 @@ Back up first (*Download a backup*), then `git pull && docker compose up -d --bu
 `WIKI_IMAGE` set). Database migrations run at start. Read the
 [changelog](../CHANGELOG.md) before.
 
+When updating from 0.1, run `rebuild_page_links` once (see below), so that the `[[links]]` already
+written in your pages are recorded.
+
 ## Instance status
 
 *Instance status* in the admin (same permission as *Instance settings*) shows the version, database

@@ -135,6 +135,12 @@ class ConfigureForm(BaseUserCreationForm):
         initial=True,
         help_text=_("Interactive maps made from your own images, with markers."),
     )
+    health_enabled = forms.BooleanField(
+        label=_("Wiki health"),
+        required=False,
+        initial=True,
+        help_text=_("Lists the pages that are linked to but not written yet."),
+    )
 
     multilingual_enabled = forms.BooleanField(
         label=_("Multilingual"),
@@ -162,6 +168,7 @@ class ConfigureForm(BaseUserCreationForm):
         "campaigns_enabled",
         "calendar_enabled",
         "maps_enabled",
+        "health_enabled",
         "multilingual_enabled",
     )
 
@@ -176,6 +183,7 @@ class ConfigureForm(BaseUserCreationForm):
         "campaigns_enabled",
         "calendar_enabled",
         "maps_enabled",
+        "health_enabled",
         "multilingual_enabled",
     )
 

@@ -11,11 +11,19 @@ All notable changes to this project are documented here. The format follows
 - Links between pages written `[[Title]]`, as in Obsidian: shown text (`[[Title|text]]`), links to
   a heading (`[[Title#Heading]]`), and folders to tell apart pages of the same title. The editor
   lists the pages as you type `[[`. The former `!page:Label:slug` still works.
+- *Wanted pages*, in the admin: the pages that pages, sessions and calendar entries link to but
+  nobody has written yet, with a button to create each one. It is part of a new *Wiki health* module,
+  on by default (`ENABLE_HEALTH`).
 
 ### Fixed
 
 - A link to a page that does not exist is shown in red, instead of looking like an external link.
 - The table of contents and links to a heading work, and no longer open a new tab.
+
+### Upgrade notes
+
+- Run `python manage.py rebuild_page_links` once, so that the `[[links]]` already written in your
+  pages are recorded.
 
 ## [0.1.1] - 2026-12-14
 

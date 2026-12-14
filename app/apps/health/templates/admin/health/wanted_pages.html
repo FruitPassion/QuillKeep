@@ -1,0 +1,58 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+    <p class="wf-wanted__intro">
+        {% trans "The texts of the wiki link to these pages, which nobody has written yet." %}
+    </p>
+    {% if rows %}
+        <table class="wf-wanted">
+            <thead>
+                <tr>
+                    <th scope="col">{% trans "Name" %}</th>
+                    <th scope="col">{% trans "Address" %}</th>
+                    <th scope="col">{% trans "Linked from" %}</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td>
+                            <strong>{{ row.title }}</strong>
+                        </td>
+                        <td>
+                            <code>{{ row.slug }}</code>
+                        </td>
+                        <td>
+                            <details>
+                                <summary>
+                                    {% blocktrans count count=row.sources|length %}{{ count }} text{% plural %}{{ count }} texts{% endblocktrans %}
+                                </summary>
+                                <ul>
+                                    {% for source in row.sources %}
+                                        <li>
+                                            {% if source.url %}
+                                                <a href="{{ source.url }}">{{ source.name }}</a>
+                                            {% else %}
+                                                {{ source.name }}
+                                            {% endif %}
+                                            <small>{{ source.kind|capfirst }}</small>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </details>
+                        </td>
+                        <td class="wf-wanted__action">
+                            {% if row.create_url %}
+                                <a class="wf-btn" href="{{ row.create_url }}">{% trans "Create this page" %}</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>{% trans "Every link leads to a page." %}</p>
+    {% endif %}
+{% endblock %}

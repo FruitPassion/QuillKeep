@@ -170,7 +170,7 @@ class _GMAdmonitionExtension(AdmonitionExtension):
 def _page_attributes(url: str | None, page_id: int | None = None) -> dict[str, str]:
     """The attributes of a link to a page; no address: the page does not exist."""
     if url is None:
-        return {"href": "#", "class": "page-missing"}
+        return {"href": "#", "class": "wikilink--missing"}
     attributes = {"href": url, "class": "wikilink"}
     if page_id is not None:  # what the preview on hover asks for
         attributes["data-page-id"] = str(page_id)
@@ -433,7 +433,7 @@ def lazy_link_html(html_text: str) -> str:
     """Opens the external links in a new tab. Links to pages (found or not) and to a heading of
     the same page are left alone."""
     pattern = (
-        r'<a(?![^>]*\bclass="[^"]*\b(?:wikilink|page-missing)\b[^"]*")'
+        r'<a(?![^>]*\bclass="[^"]*\bwikilink\b[^"]*")'
         r'([^>]*?)href="(?!#)([^"]+)"([^>]*?)>'
     )
     replacement = (

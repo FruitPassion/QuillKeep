@@ -19,11 +19,20 @@ def _perm(permission, module=None, when=None):
     return allowed
 
 
-def _item(title, icon, url_name, permission, active=None, module=None, when=None):
+def _item(
+    title,
+    icon,
+    url_name,
+    permission,
+    active=None,
+    module=None,
+    when=None,
+    namespace="admin:",
+):
     item = {
         "title": title,
         "icon": icon,
-        "link": reverse_lazy(f"admin:{url_name}"),
+        "link": reverse_lazy(f"{namespace}{url_name}"),
         "permission": _perm(permission, module, when),
     }
     if active:
@@ -122,6 +131,14 @@ UNFOLD = {
                         "sell",
                         "pages_tag_changelist",
                         "pages.view_tag",
+                    ),
+                    _item(
+                        _("Wanted pages"),
+                        "link_off",
+                        "health-wanted-pages",
+                        "pages.change_page",
+                        module="health",
+                        namespace="",
                     ),
                 ],
             },

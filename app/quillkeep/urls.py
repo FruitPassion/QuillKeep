@@ -25,6 +25,7 @@ from django.views.i18n import JavaScriptCatalog
 
 from accounts.invitations import accept_invitation
 from core import views
+from health import views as health_views
 from pages import views as pages_views
 from setup.views import healthz
 
@@ -53,6 +54,11 @@ def shared():
         ),
         path("admin/easymde/preview/", views.easymde_preview, name="easymde-preview"),
         path("admin/easymde/targets/", views.easymde_targets, name="easymde-targets"),
+        path(
+            "admin/health/wanted-pages/",
+            admin.site.admin_view(health_views.wanted_pages),
+            name="health-wanted-pages",
+        ),
         path("admin/login/", redirect_to_allauth_login),
         path("admin/", admin.site.urls),
         path(

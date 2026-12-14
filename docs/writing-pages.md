@@ -38,7 +38,7 @@ that holds it. To choose another one, give its folders; a leading `/` starts fro
 tree. The editor writes this for you.
 
 A link to a page that does not exist is shown in red. It starts working as soon as the page is
-created. Links written in a GM note or in code are not counted as links of the page.
+created; the [wanted pages](health.md#wanted-pages) list them all. Links written in a GM note or in code are not counted as links of the page.
 
 `![[picture.png]]`, the way Obsidian embeds a file, is not supported yet: it is shown as a missing
 image.

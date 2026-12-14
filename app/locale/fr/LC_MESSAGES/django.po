@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 11:29+0100\n"
+"POT-Creation-Date: 2026-12-14 12:01+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -80,7 +80,7 @@ msgstr "Invitation créée : copiez son lien ci-dessous."
 msgid "Role"
 msgstr "Rôle"
 
-#: apps/accounts/apps.py:8 quillkeep/settings/unfold.py:239
+#: apps/accounts/apps.py:8 quillkeep/settings/unfold.py:256
 msgid "Authentication"
 msgstr "Authentification"
 
@@ -129,7 +129,7 @@ msgstr "Note"
 msgid "Allowed Discord user"
 msgstr "Utilisateur Discord autorisé"
 
-#: apps/accounts/models.py:25 quillkeep/settings/unfold.py:250
+#: apps/accounts/models.py:25 quillkeep/settings/unfold.py:267
 msgid "Allowed Discord users"
 msgstr "Utilisateurs Discord autorisés"
 
@@ -173,7 +173,7 @@ msgstr "Utilisée le"
 msgid "Invitation"
 msgstr "Invitation"
 
-#: apps/accounts/models.py:92 quillkeep/settings/unfold.py:256
+#: apps/accounts/models.py:92 quillkeep/settings/unfold.py:273
 msgid "Invitations"
 msgstr "Invitations"
 
@@ -222,7 +222,7 @@ msgstr "Contenu (Markdown)"
 #: apps/campaigns/templates/campaign_list.html:7
 #: apps/campaigns/templates/campaign_list.html:11 apps/setup/forms.py:121
 #: apps/setup/models.py:278 apps/setup/status.py:148
-#: quillkeep/settings/unfold.py:129 quillkeep/settings/unfold.py:134
+#: quillkeep/settings/unfold.py:146 quillkeep/settings/unfold.py:151
 #: templates/base.html:72
 msgid "Campaigns"
 msgstr "Campagnes"
@@ -288,8 +288,8 @@ msgid "Session"
 msgstr "Session"
 
 #: apps/campaigns/models.py:129
-#: apps/campaigns/templates/campaign_detail.html:20 apps/setup/status.py:190
-#: quillkeep/settings/unfold.py:141
+#: apps/campaigns/templates/campaign_detail.html:20 apps/setup/status.py:191
+#: quillkeep/settings/unfold.py:158
 msgid "Sessions"
 msgstr "Sessions"
 
@@ -360,13 +360,13 @@ msgstr "Rescanner les utilisations - Images Markdown"
 msgid "Administration"
 msgstr "Administration"
 
-#: apps/core/apps.py:9 quillkeep/settings/unfold.py:206
+#: apps/core/apps.py:9 quillkeep/settings/unfold.py:223
 msgid "Media"
 msgstr "Médias"
 
 #: apps/core/models.py:12
 #: apps/core/templates/admin/markdownimage_report.html:71
-#: apps/setup/status.py:169
+#: apps/setup/status.py:170
 msgid "File"
 msgstr "Fichier"
 
@@ -382,7 +382,7 @@ msgstr "Envoyée par"
 msgid "Markdown image"
 msgstr "Image Markdown"
 
-#: apps/core/models.py:25 quillkeep/settings/unfold.py:211
+#: apps/core/models.py:25 quillkeep/settings/unfold.py:228
 msgid "Markdown images"
 msgstr "Images Markdown"
 
@@ -524,8 +524,8 @@ msgstr "Annuler"
 #: apps/core/templates/empty_homepage.html:8 apps/pages/admin.py:68
 #: apps/pages/apps.py:8 apps/pages/models.py:229
 #: apps/pages/templates/empty_homepage.html:4
-#: apps/pages/templates/empty_homepage.html:8 apps/setup/status.py:189
-#: quillkeep/settings/unfold.py:103 quillkeep/settings/unfold.py:108
+#: apps/pages/templates/empty_homepage.html:8 apps/setup/status.py:190
+#: quillkeep/settings/unfold.py:112 quillkeep/settings/unfold.py:117
 msgid "Pages"
 msgstr "Pages"
 
@@ -573,12 +573,12 @@ msgstr "Ce fichier n'est pas une image PNG, JPEG, WebP ou GIF."
 msgid "Public"
 msgstr "Publique"
 
-#: apps/core/visibility.py:10 quillkeep/settings/unfold.py:247
+#: apps/core/visibility.py:10 quillkeep/settings/unfold.py:264
 msgid "Groups"
 msgstr "Groupes"
 
-#: apps/core/visibility.py:11 apps/setup/status.py:191
-#: quillkeep/settings/unfold.py:244
+#: apps/core/visibility.py:11 apps/setup/status.py:192
+#: quillkeep/settings/unfold.py:261
 msgid "Users"
 msgstr "Utilisateurs"
 
@@ -589,6 +589,51 @@ msgstr "Privé (personnel/superutilisateur)"
 #: apps/core/widgets.py:84
 msgid "(no preview: unknown icon class?)"
 msgstr "(prévisualisation introuvable : classe inconnue ?)"
+
+#: apps/health/apps.py:8 apps/setup/forms.py:139 apps/setup/models.py:299
+#: apps/setup/status.py:151
+msgid "Wiki health"
+msgstr "Santé du wiki"
+
+#: apps/health/templates/admin/health/wanted_pages.html:6
+msgid ""
+"The texts of the wiki link to these pages, which nobody has written yet."
+msgstr "Les textes du wiki renvoient vers ces pages, que personne n'a encore écrites."
+
+#: apps/health/templates/admin/health/wanted_pages.html:12
+#: apps/maps/models.py:57 apps/pages/models.py:24 apps/pages/models.py:50
+#: apps/setup/models.py:356 apps/setup/status.py:120 apps/timeline/models.py:12
+#: apps/timeline/models.py:78 apps/timeline/models.py:307
+#: apps/timeline/models.py:418
+msgid "Name"
+msgstr "Nom"
+
+#: apps/health/templates/admin/health/wanted_pages.html:13
+msgid "Address"
+msgstr "Adresse"
+
+#: apps/health/templates/admin/health/wanted_pages.html:14
+msgid "Linked from"
+msgstr "Liée depuis"
+
+#: apps/health/templates/admin/health/wanted_pages.html:30
+#, python-format
+msgid "%(count)s text"
+msgid_plural "%(count)s texts"
+msgstr[0] "%(count)s texte"
+msgstr[1] "%(count)s textes"
+
+#: apps/health/templates/admin/health/wanted_pages.html:48
+msgid "Create this page"
+msgstr "Créer cette page"
+
+#: apps/health/templates/admin/health/wanted_pages.html:56
+msgid "Every link leads to a page."
+msgstr "Tous les liens mènent à une page."
+
+#: apps/health/views.py:37 quillkeep/settings/unfold.py:136
+msgid "Wanted pages"
+msgstr "Pages demandées"
 
 #: apps/maps/admin.py:73
 msgid "Zoom"
@@ -620,7 +665,7 @@ msgstr "Éditeur de carte"
 
 #: apps/maps/apps.py:8 apps/maps/models.py:36 apps/setup/forms.py:133
 #: apps/setup/models.py:292 apps/setup/status.py:150
-#: quillkeep/settings/unfold.py:150 quillkeep/settings/unfold.py:155
+#: quillkeep/settings/unfold.py:167 quillkeep/settings/unfold.py:172
 msgid "Maps"
 msgstr "Cartes"
 
@@ -671,13 +716,6 @@ msgstr "Carte"
 msgid "Internal name (e.g., 'castle', 'tree')"
 msgstr "Nom interne (par exemple, 'château', 'arbre')"
 
-#: apps/maps/models.py:57 apps/pages/models.py:24 apps/pages/models.py:50
-#: apps/setup/models.py:348 apps/setup/status.py:120 apps/timeline/models.py:12
-#: apps/timeline/models.py:78 apps/timeline/models.py:307
-#: apps/timeline/models.py:418
-msgid "Name"
-msgstr "Nom"
-
 #: apps/maps/models.py:61
 msgid "Icon image (e.g., 32x32px)"
 msgstr "Image d'icône (par exemple, 32x32px)"
@@ -691,7 +729,7 @@ msgstr "Icône"
 msgid "Marker icon"
 msgstr "Icône de marqueur"
 
-#: apps/maps/models.py:70 quillkeep/settings/unfold.py:162
+#: apps/maps/models.py:70 quillkeep/settings/unfold.py:179
 msgid "Marker icons"
 msgstr "Icônes de marqueurs"
 
@@ -746,8 +784,8 @@ msgstr "Ouvrir le lien"
 msgid "Translation: %(language)s"
 msgstr "Traduction : %(language)s"
 
-#: apps/multilingual/apps.py:8 apps/setup/forms.py:140 apps/setup/models.py:299
-#: apps/setup/status.py:151
+#: apps/multilingual/apps.py:8 apps/setup/forms.py:146 apps/setup/models.py:307
+#: apps/setup/status.py:152
 msgid "Multilingual"
 msgstr "Multilingue"
 
@@ -928,7 +966,7 @@ msgstr "Étiquette"
 #: apps/pages/templates/tag_detail.html:7
 #: apps/pages/templates/tags_index.html:4
 #: apps/pages/templates/tags_index.html:7
-#: apps/pages/templates/tags_index.html:11 quillkeep/settings/unfold.py:121
+#: apps/pages/templates/tags_index.html:11 quillkeep/settings/unfold.py:130
 msgid "Tags"
 msgstr "Étiquettes"
 
@@ -955,7 +993,7 @@ msgstr "Couleur"
 msgid "Navigation group"
 msgstr "Groupe de navigation"
 
-#: apps/pages/models.py:84 quillkeep/settings/unfold.py:115
+#: apps/pages/models.py:84 quillkeep/settings/unfold.py:124
 msgid "Navigation groups"
 msgstr "Groupes de navigation"
 
@@ -1187,7 +1225,7 @@ msgstr "Sessions liées"
 
 #: apps/pages/templates/search.html:4 apps/pages/templates/search.html:7
 #: apps/pages/templates/search.html:11 apps/pages/templates/search.html:22
-#: apps/setup/status.py:441 templates/404.html:11 templates/404.html:13
+#: apps/setup/status.py:442 templates/404.html:11 templates/404.html:13
 #: templates/base.html:157
 msgid "Search"
 msgstr "Recherche"
@@ -1213,7 +1251,7 @@ msgstr "Aucune page visible avec cette étiquette."
 msgid "No tags."
 msgstr "Aucune étiquette."
 
-#: apps/setup/admin.py:58 apps/setup/forms.py:219 apps/setup/models.py:265
+#: apps/setup/admin.py:58 apps/setup/forms.py:227 apps/setup/models.py:265
 msgid "Discord client secret"
 msgstr "Secret client Discord"
 
@@ -1225,7 +1263,7 @@ msgstr "Laissez vide pour conserver le secret actuel."
 msgid "Enter a colour such as #2563eb, or leave empty."
 msgstr "Saisissez une couleur comme #2563eb, ou laissez vide."
 
-#: apps/setup/admin.py:104 quillkeep/settings/unfold.py:231
+#: apps/setup/admin.py:104 quillkeep/settings/unfold.py:248
 msgid "Instance status"
 msgstr "État de l'instance"
 
@@ -1253,21 +1291,21 @@ msgstr ""
 "Personnages, lieux, objets… chaque type a une couleur sur son badge et dans "
 "la navigation. Laissez vide pour la couleur automatique."
 
-#: apps/setup/admin.py:181 apps/setup/status.py:155
+#: apps/setup/admin.py:181 apps/setup/status.py:156
 #: templates/setup/configure.html:35
 msgid "Modules"
 msgstr "Modules"
 
-#: apps/setup/admin.py:192 apps/setup/status.py:440
+#: apps/setup/admin.py:193 apps/setup/status.py:441
 msgid "Backup"
 msgstr "Sauvegarde"
 
-#: apps/setup/admin.py:196 templates/setup/discord.html:3
+#: apps/setup/admin.py:197 templates/setup/discord.html:3
 #: templates/setup/discord.html:4
 msgid "Discord sign-in"
 msgstr "Connexion Discord"
 
-#: apps/setup/admin.py:199
+#: apps/setup/admin.py:200
 msgid ""
 "Optional. Create an application in the Discord developer portal and give it "
 "the redirect URL below."
@@ -1275,11 +1313,11 @@ msgstr ""
 "Facultatif. Créez une application dans le portail développeur de Discord et "
 "indiquez-lui l'URL de redirection ci-dessous."
 
-#: apps/setup/admin.py:220
+#: apps/setup/admin.py:221
 msgid "Redirect URL"
 msgstr "URL de redirection"
 
-#: apps/setup/admin.py:271
+#: apps/setup/admin.py:272
 msgid ""
 "The site language has changed, but the texts already written are not "
 "converted: the existing translations stay as they are, so check that the "
@@ -1289,7 +1327,7 @@ msgstr ""
 "convertis : les traductions existantes restent telles quelles, vérifiez donc "
 "que les textes de chaque langue sont à la bonne place."
 
-#: apps/setup/admin.py:375
+#: apps/setup/admin.py:376
 #, python-format
 msgid "Set by environment variables, so not editable here: %(names)s."
 msgstr ""
@@ -1398,8 +1436,8 @@ msgstr "Bas"
 msgid "Follow the theme"
 msgstr "Suivre le thème"
 
-#: apps/setup/apps.py:8 apps/setup/status.py:437
-#: quillkeep/settings/unfold.py:219
+#: apps/setup/apps.py:8 apps/setup/status.py:438
+#: quillkeep/settings/unfold.py:236
 msgid "Instance"
 msgstr "Instance"
 
@@ -1542,7 +1580,7 @@ msgstr "Les campagnes et leurs séances."
 #: apps/timeline/templates/calendar.html:15
 #: apps/timeline/templates/calendar_overview.html:4
 #: apps/timeline/templates/calendar_overview.html:9
-#: quillkeep/settings/unfold.py:171 templates/base.html:81
+#: quillkeep/settings/unfold.py:188 templates/base.html:81
 msgid "Calendar"
 msgstr "Calendrier"
 
@@ -1554,33 +1592,37 @@ msgstr "Un calendrier pour votre monde, avec ses mois et ses ères."
 msgid "Interactive maps made from your own images, with markers."
 msgstr "Des cartes interactives faites de vos images, avec des marqueurs."
 
-#: apps/setup/forms.py:143
+#: apps/setup/forms.py:142
+msgid "Lists the pages that are linked to but not written yet."
+msgstr "Liste les pages vers lesquelles un lien pointe, mais qui restent à écrire."
+
+#: apps/setup/forms.py:149
 msgid "Write the content in several languages. Can be turned on later."
 msgstr "Écrire le contenu en plusieurs langues. Peut être activé plus tard."
 
-#: apps/setup/forms.py:190
+#: apps/setup/forms.py:198
 msgid "Enter a colour such as #2563eb."
 msgstr "Saisissez une couleur telle que #2563eb."
 
-#: apps/setup/forms.py:216 apps/setup/models.py:262
+#: apps/setup/forms.py:224 apps/setup/models.py:262
 msgid "Discord client ID"
 msgstr "Identifiant client Discord"
 
-#: apps/setup/forms.py:225
+#: apps/setup/forms.py:233
 msgid "Your Discord user ID"
 msgstr "Votre identifiant utilisateur Discord"
 
-#: apps/setup/forms.py:228
+#: apps/setup/forms.py:236
 msgid "A Discord ID is a long number."
 msgstr "Un identifiant Discord est un long nombre."
 
-#: apps/setup/forms.py:230
+#: apps/setup/forms.py:238
 msgid "Optional. Lets you sign in with Discord as this administrator."
 msgstr ""
 "Facultatif. Vous permet de vous connecter avec Discord en tant que cet "
 "administrateur."
 
-#: apps/setup/forms.py:249
+#: apps/setup/forms.py:257
 msgid "Give both the Discord client ID and the client secret, or neither."
 msgstr ""
 "Indiquez à la fois l'identifiant client et le secret client Discord, ou "
@@ -1804,7 +1846,7 @@ msgstr ""
 "Les images téléversées sont toujours servies par le serveur web et restent "
 "accessibles à qui en connaît l'adresse."
 
-#: apps/setup/models.py:268 apps/setup/status.py:156
+#: apps/setup/models.py:268 apps/setup/status.py:157
 msgid "Site language"
 msgstr "Langue du site"
 
@@ -1843,6 +1885,12 @@ msgstr ""
 
 #: apps/setup/models.py:302
 msgid ""
+"Reports on the state of the wiki, such as the pages that are linked to but "
+"not written yet. When off they leave the administration."
+msgstr "Des bilans sur l'état du wiki, comme les pages liées mais pas encore écrites. Désactivés, ils quittent l'administration."
+
+#: apps/setup/models.py:310
+msgid ""
 "Pages, tags, campaigns, maps and the calendar can be written in several "
 "languages, and visitors choose theirs. When off, the site has a single "
 "language; translations are kept."
@@ -1851,11 +1899,11 @@ msgstr ""
 "plusieurs langues, et les visiteurs choisissent la leur. Désactivé, le site "
 "n'a qu'une seule langue ; les traductions sont conservées."
 
-#: apps/setup/models.py:308 apps/setup/status.py:372
+#: apps/setup/models.py:316 apps/setup/status.py:373
 msgid "Automatic backup"
 msgstr "Sauvegarde automatique"
 
-#: apps/setup/models.py:311
+#: apps/setup/models.py:319
 msgid ""
 "Once a day, a copy of the database and of the uploaded files is kept on the "
 "server (the latest few). It is on the same disk as the site: download copies "
@@ -1865,33 +1913,33 @@ msgstr ""
 "sur le serveur (les dernières). Elle est sur le même disque que le site : "
 "téléchargez des copies de temps en temps, ou copiez-les ailleurs."
 
-#: apps/setup/models.py:317
+#: apps/setup/models.py:325
 msgid "Setup completed at"
 msgstr "Installation terminée le"
 
-#: apps/setup/models.py:321 apps/setup/models.py:322 apps/setup/models.py:328
+#: apps/setup/models.py:329 apps/setup/models.py:330 apps/setup/models.py:336
 #: apps/setup/templates/admin/instance_status.html:49
-#: quillkeep/settings/unfold.py:224
+#: quillkeep/settings/unfold.py:241
 msgid "Instance settings"
 msgstr "Réglages de l'instance"
 
-#: apps/setup/models.py:325
+#: apps/setup/models.py:333
 msgid "Can download a backup"
 msgstr "Peut télécharger une sauvegarde"
 
-#: apps/setup/models.py:349
+#: apps/setup/models.py:357
 msgid "Font file"
 msgstr "Fichier de police"
 
-#: apps/setup/models.py:350
+#: apps/setup/models.py:358
 msgid "Added on"
 msgstr "Ajoutée le"
 
-#: apps/setup/models.py:354
+#: apps/setup/models.py:362
 msgid "Custom font"
 msgstr "Police personnelle"
 
-#: apps/setup/models.py:355
+#: apps/setup/models.py:363
 msgid "Custom fonts"
 msgstr "Polices personnelles"
 
@@ -1904,7 +1952,7 @@ msgstr "Page d'exemple"
 msgid "Home page"
 msgstr "Page d'accueil"
 
-#: apps/setup/services.py:234
+#: apps/setup/services.py:236
 msgid ""
 "A wiki for tabletop role-playing worlds: campaigns, maps, calendars and more."
 msgstr ""
@@ -1928,7 +1976,7 @@ msgid "Debug mode shows internal details to visitors: turn it off."
 msgstr ""
 "Le mode debug montre des détails internes aux visiteurs : désactivez-le."
 
-#: apps/setup/status.py:114 apps/setup/status.py:375
+#: apps/setup/status.py:114 apps/setup/status.py:376
 msgid "off"
 msgstr "désactivé"
 
@@ -1952,65 +2000,65 @@ msgstr "oui"
 msgid "no"
 msgstr "non"
 
-#: apps/setup/status.py:170
+#: apps/setup/status.py:171
 msgid "Size"
 msgstr "Taille"
 
-#: apps/setup/status.py:173
+#: apps/setup/status.py:174
 msgid "Write-ahead log"
 msgstr "Journal d'écriture (WAL)"
 
-#: apps/setup/status.py:176
+#: apps/setup/status.py:177
 msgid "The log keeps growing: a long read may be blocking its checkpoint."
 msgstr ""
 "Le journal ne cesse de grossir : une lecture trop longue empêche peut-être "
 "de le replier."
 
-#: apps/setup/status.py:184
+#: apps/setup/status.py:185
 msgid "Journal mode"
 msgstr "Mode de journal"
 
-#: apps/setup/status.py:187
+#: apps/setup/status.py:188
 msgid "Several workers expect the WAL mode."
 msgstr "Plusieurs workers attendent le mode WAL."
 
-#: apps/setup/status.py:197
+#: apps/setup/status.py:198
 msgid "Integrity check"
 msgstr "Vérification d'intégrité"
 
-#: apps/setup/status.py:200
+#: apps/setup/status.py:201
 msgid "Restore the latest backup."
 msgstr "Restaurez la dernière sauvegarde."
 
-#: apps/setup/status.py:240
+#: apps/setup/status.py:241
 msgid "database"
 msgstr "base de données"
 
-#: apps/setup/status.py:243 apps/setup/status.py:252 apps/setup/status.py:258
+#: apps/setup/status.py:244 apps/setup/status.py:253 apps/setup/status.py:259
 msgid "Cache"
 msgstr "Cache"
 
-#: apps/setup/status.py:244
+#: apps/setup/status.py:245
 msgid "no answer"
 msgstr "pas de réponse"
 
-#: apps/setup/status.py:247
+#: apps/setup/status.py:248
 msgid ""
 "The site works without it, but slowly. Check the cache service (CACHE_URL)."
 msgstr ""
 "Le site fonctionne sans lui, mais lentement. Vérifiez le service de cache "
 "(CACHE_URL)."
 
-#: apps/setup/status.py:255
+#: apps/setup/status.py:256
 msgid "The cache answers slowly: is it on the same machine or network?"
 msgstr ""
 "Le cache répond lentement : est-il sur la même machine ou le même réseau ?"
 
-#: apps/setup/status.py:262
+#: apps/setup/status.py:263
 msgid "not set"
 msgstr "non défini"
 
-#: apps/setup/status.py:265
+#: apps/setup/status.py:266
 msgid ""
 "The database is the cache. A Valkey service (see docker-compose.yml) is much "
 "faster when several people read at once."
@@ -2019,181 +2067,181 @@ msgstr ""
 "compose.yml) est bien plus rapide quand plusieurs personnes lisent en même "
 "temps."
 
-#: apps/setup/status.py:272
+#: apps/setup/status.py:273
 msgid "Cache memory"
 msgstr "Mémoire du cache"
 
-#: apps/setup/status.py:275
+#: apps/setup/status.py:276
 msgid "Cache hits"
 msgstr "Réussites du cache"
 
-#: apps/setup/status.py:278
+#: apps/setup/status.py:279
 msgid "Entries dropped for lack of memory"
 msgstr "Entrées supprimées faute de mémoire"
 
-#: apps/setup/status.py:281
+#: apps/setup/status.py:282
 msgid "Raise CACHE_MEMORY: what is dropped has to be computed again."
 msgstr "Augmentez CACHE_MEMORY : ce qui est supprimé doit être recalculé."
 
-#: apps/setup/status.py:289
+#: apps/setup/status.py:290
 msgid "Workers"
 msgstr "Workers"
 
-#: apps/setup/status.py:290
+#: apps/setup/status.py:291
 msgid "threads"
 msgstr "threads"
 
-#: apps/setup/status.py:292
+#: apps/setup/status.py:293
 msgid "WEB_CONCURRENCY and WEB_THREADS change them."
 msgstr "WEB_CONCURRENCY et WEB_THREADS les modifient."
 
-#: apps/setup/status.py:296
+#: apps/setup/status.py:297
 msgid "Database connections"
 msgstr "Connexions à la base"
 
-#: apps/setup/status.py:297
+#: apps/setup/status.py:298
 msgid "kept open"
 msgstr "gardées ouvertes"
 
-#: apps/setup/status.py:297
+#: apps/setup/status.py:298
 msgid "opened for each request"
 msgstr "ouvertes à chaque requête"
 
-#: apps/setup/status.py:302
+#: apps/setup/status.py:303
 msgid "Pages kept for visitors who are not signed in"
 msgstr "Pages gardées pour les visiteurs non connectés"
 
-#: apps/setup/status.py:303
+#: apps/setup/status.py:304
 msgid "not kept"
 msgstr "non gardées"
 
-#: apps/setup/status.py:307
+#: apps/setup/status.py:308
 msgid "PUBLIC_CACHE_SECONDS=10 lets the gateway absorb a crowd."
 msgstr "PUBLIC_CACHE_SECONDS=10 permet à la passerelle d'absorber une foule."
 
-#: apps/setup/status.py:310
+#: apps/setup/status.py:311
 msgid "Pages known to the navigation"
 msgstr "Pages connues de la navigation"
 
-#: apps/setup/status.py:320
+#: apps/setup/status.py:321
 msgid "Rebuilding the access map and the navigation"
 msgstr "Reconstruction de la carte des accès et de la navigation"
 
-#: apps/setup/status.py:323
+#: apps/setup/status.py:324
 msgid "A very large wiki: give it more CPU."
 msgstr "Un très grand wiki : donnez-lui plus de processeur."
 
-#: apps/setup/status.py:330
+#: apps/setup/status.py:331
 msgid "Uploaded files"
 msgstr "Fichiers envoyés"
 
-#: apps/setup/status.py:334
+#: apps/setup/status.py:335
 msgid "Free disk space"
 msgstr "Espace disque libre"
 
-#: apps/setup/status.py:337
+#: apps/setup/status.py:338
 msgid "The disk is almost full."
 msgstr "Le disque est presque plein."
 
-#: apps/setup/status.py:352
+#: apps/setup/status.py:353
 msgid "Last backup"
 msgstr "Dernière sauvegarde"
 
-#: apps/setup/status.py:353
+#: apps/setup/status.py:354
 msgid "never"
 msgstr "jamais"
 
-#: apps/setup/status.py:356
+#: apps/setup/status.py:357
 msgid ""
 "Download one from this page, or turn on the automatic backup in the settings."
 msgstr ""
 "Téléchargez-en une depuis cette page, ou activez la sauvegarde automatique "
 "dans les réglages."
 
-#: apps/setup/status.py:364
+#: apps/setup/status.py:365
 msgid "Copy kept on the server"
 msgstr "Copie gardée sur le serveur"
 
-#: apps/setup/status.py:365
+#: apps/setup/status.py:366
 msgid "Last download"
 msgstr "Dernier téléchargement"
 
-#: apps/setup/status.py:373
+#: apps/setup/status.py:374
 #, python-format
 msgid "every day, %(count)s kept"
 msgstr "chaque jour, %(count)s gardées"
 
-#: apps/setup/status.py:378
+#: apps/setup/status.py:379
 msgid ""
 "The latest copy is older than two days: look at the logs of the application."
 msgstr ""
 "La dernière copie date de plus de deux jours : regardez les journaux de "
 "l'application."
 
-#: apps/setup/status.py:389 apps/setup/status.py:396 apps/setup/status.py:404
+#: apps/setup/status.py:390 apps/setup/status.py:397 apps/setup/status.py:405
 msgid "Search index"
 msgstr "Index de recherche"
 
-#: apps/setup/status.py:390
+#: apps/setup/status.py:391
 msgid "unreadable"
 msgstr "illisible"
 
-#: apps/setup/status.py:392
+#: apps/setup/status.py:393
 msgid "Rebuild it: manage.py rebuild_index"
 msgstr "Reconstruisez-le : manage.py rebuild_index"
 
-#: apps/setup/status.py:400
+#: apps/setup/status.py:401
 msgid ""
 "Some pages are missing from the search. Rebuild it: manage.py rebuild_index"
 msgstr ""
 "Des pages manquent dans la recherche. Reconstruisez l'index : manage.py "
 "rebuild_index"
 
-#: apps/setup/status.py:412
+#: apps/setup/status.py:413
 msgid "E-mail"
 msgstr "E-mail"
 
-#: apps/setup/status.py:413
+#: apps/setup/status.py:414
 msgid "console (nothing is sent)"
 msgstr "console (rien n'est envoyé)"
 
-#: apps/setup/status.py:419
+#: apps/setup/status.py:420
 msgid "configured"
 msgstr "configuré"
 
-#: apps/setup/status.py:419
+#: apps/setup/status.py:420
 msgid "not configured"
 msgstr "non configuré"
 
-#: apps/setup/status.py:422
+#: apps/setup/status.py:423
 msgid "Valid invitations"
 msgstr "Invitations valides"
 
-#: apps/setup/status.py:427 apps/setup/status.py:444
+#: apps/setup/status.py:428 apps/setup/status.py:445
 msgid "Fixed by the environment"
 msgstr "Fixé par l'environnement"
 
-#: apps/setup/status.py:427
+#: apps/setup/status.py:428
 msgid "nothing"
 msgstr "rien"
 
-#: apps/setup/status.py:436
+#: apps/setup/status.py:437
 msgid "Software"
 msgstr "Logiciel"
 
-#: apps/setup/status.py:438
+#: apps/setup/status.py:439
 msgid "Database"
 msgstr "Base de données"
 
-#: apps/setup/status.py:439
+#: apps/setup/status.py:440
 msgid "Files"
 msgstr "Fichiers"
 
-#: apps/setup/status.py:442
+#: apps/setup/status.py:443
 msgid "Performance"
 msgstr "Performance"
 
-#: apps/setup/status.py:443
+#: apps/setup/status.py:444
 msgid "Sign-in and e-mail"
 msgstr "Connexion et e-mail"
 
@@ -2504,7 +2552,7 @@ msgstr "Ex : 'EA' / 'E.A.' / 'Ère Ancienne'"
 msgid "Epoch label"
 msgstr "Libellé de l'ère de référence"
 
-#: apps/timeline/models.py:37 quillkeep/settings/unfold.py:176
+#: apps/timeline/models.py:37 quillkeep/settings/unfold.py:193
 msgid "Calendars"
 msgstr "Calendriers"
 
@@ -2620,7 +2668,7 @@ msgstr "Description (Markdown)"
 msgid "Calendar entry"
 msgstr "Entrée du calendrier"
 
-#: apps/timeline/models.py:269 quillkeep/settings/unfold.py:183
+#: apps/timeline/models.py:269 quillkeep/settings/unfold.py:200
 msgid "Calendar entries"
 msgstr "Entrées du calendrier"
 
@@ -2666,7 +2714,7 @@ msgstr "Ère"
 
 #: apps/timeline/models.py:361
 #: apps/timeline/templates/calendar_overview.html:98
-#: quillkeep/settings/unfold.py:190
+#: quillkeep/settings/unfold.py:207
 msgid "Eras"
 msgstr "Ères"
 
@@ -2692,7 +2740,7 @@ msgstr "Saison"
 
 #: apps/timeline/models.py:428
 #: apps/timeline/templates/calendar_overview.html:70
-#: quillkeep/settings/unfold.py:197
+#: quillkeep/settings/unfold.py:214
 msgid "Seasons"
 msgstr "Saisons"
 
@@ -2810,7 +2858,7 @@ msgstr "Aucune ère définie."
 msgid "No calendar has been defined yet."
 msgstr "Aucun calendrier n'a encore été défini."
 
-#: quillkeep/settings/unfold.py:263
+#: quillkeep/settings/unfold.py:280
 msgid "Social accounts"
 msgstr "Comptes sociaux"
 
@@ -3032,7 +3080,7 @@ msgstr "Compte administrateur"
 msgid "Your wiki"
 msgstr "Votre wiki"
 
-#: templates/setup/configure.html:42
+#: templates/setup/configure.html:43
 msgid ""
 "You can change all of this later in the administration, under Instance "
 "settings."
@@ -3040,7 +3088,7 @@ msgstr ""
 "Vous pourrez tout modifier plus tard dans l'administration, sous Réglages de "
 "l'instance."
 
-#: templates/setup/configure.html:46
+#: templates/setup/configure.html:47
 msgid "Create my wiki"
 msgstr "Créer mon wiki"
 

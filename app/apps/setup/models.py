@@ -295,6 +295,14 @@ class InstanceSettings(models.Model):
             "Interactive maps and their markers. When off they are hidden everywhere; nothing is deleted."
         ),
     )
+    health_enabled = models.BooleanField(
+        _("Wiki health"),
+        default=True,
+        help_text=_(
+            "Reports on the state of the wiki, such as the pages that are linked to but not "
+            "written yet. When off they leave the administration."
+        ),
+    )
     multilingual_enabled = models.BooleanField(
         _("Multilingual"),
         default=False,
