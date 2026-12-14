@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+### Changed
+
+- The READMEs open with why to choose Quillkeep.
+- The roadmap is reorganised: page history comes with the links of v0.2, the import from Obsidian
+  moves up to v0.3, and v0.4 is about what each table knows (reveals, conditional links, mirror
+  pages). Nothing was dropped.
+
 ## [0.1.0] - 2026-12-14
 
 First release.

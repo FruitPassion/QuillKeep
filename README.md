@@ -6,6 +6,19 @@ A self-hosted wiki for tabletop role-playing worlds: linked pages, campaigns and
 interactive maps, custom calendars, and notes only the game master sees. One deployment serves one
 wiki, and everything about it (name, logo, colours, who can sign in) is configuration.
 
+## Why Quillkeep?
+
+- **The self-hosted version is the whole product.** No paid tier and no feature kept for a hosted
+  offer: what you run is what everyone runs, under the AGPL.
+- **Simple to run.** One `docker compose up` and one SQLite database: no database server, no search
+  engine, no outside service, nothing loaded from third parties.
+- **Your world is a folder.** The database and the uploads live in one data folder, so moving to
+  another host means copying it. A backup is downloaded from the admin while the wiki runs, straight
+  to your computer, or made every day if you prefer.
+- **Made for the table.** GM notes are removed on the server, not just hidden in the page, and every
+  page, group and campaign decides who sees it. Next on the [roadmap](ROADMAP.md): a wiki that knows
+  what each table has discovered, and since when.
+
 ![The home page of a wiki](docs/images/home.webp)
 
 ## Features

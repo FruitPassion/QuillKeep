@@ -7,6 +7,20 @@ cartes interactives, calendriers sur mesure et notes visibles du seul MJ. Un dé
 wiki, et tout ce qui le concerne (nom, logo, couleurs, qui peut se connecter) est de la
 configuration.
 
+## Pourquoi Quillkeep ?
+
+- **La version auto-hébergée est le produit complet.** Pas d'offre payante ni de fonction réservée
+  à une version hébergée : ce que vous installez est ce que tout le monde utilise, sous AGPL.
+- **Simple à faire tourner.** Un `docker compose up` et une base SQLite : pas de serveur de base de
+  données, pas de moteur de recherche, aucun service extérieur, rien chargé chez des tiers.
+- **Votre monde tient dans un dossier.** La base et les fichiers envoyés sont dans un seul dossier
+  de données : changer d'hébergeur revient à le copier. Une sauvegarde se télécharge depuis l'admin
+  pendant que le wiki tourne, directement sur votre ordinateur, ou se fait chaque jour si vous
+  préférez.
+- **Pensé pour la table.** Les notes du MJ sont retirées par le serveur, pas seulement masquées dans
+  la page, et chaque page, groupe et campagne décide qui la voit. Prochaine étape de la
+  [feuille de route](ROADMAP.md) : un wiki qui sait ce que chaque table a découvert, et depuis quand.
+
 ![La page d'accueil d'un wiki](docs/images/home.webp)
 
 ## Fonctionnalités
