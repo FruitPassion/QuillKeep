@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The Markdown editor colours the text as it is written, in the light and the dark theme: headings,
+  emphasis, lists, quotes, links, tables and code, plus the syntaxes of the wiki (`[[links]]`,
+  `!page:` and `!map:`, image attributes, GM notes tinted from `:::gm` to `:::`). Code blocks are
+  coloured after their language.
+
+### Changed
+
+- Headings in the Markdown editor keep a size close to the text, instead of growing with the
+  width of the window.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

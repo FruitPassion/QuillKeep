@@ -1,10 +1,23 @@
 // Markdown editor (EasyMDE) for every <textarea data-markdown-editor> of the admin, with the custom
 // toolbar buttons: image (size/position), map, page mention, help, server preview, fullscreen.
-// Typing "[[" lists the pages to link to.
+// Typing "[[" lists the pages to link to. The text is coloured as it is written (markdown-syntax.js),
+// code blocks in the language they announce.
 /* global gettext, interpolate */
+import CodeMirror from "codemirror";
 import EasyMDE from "easymde";
 import "codemirror/addon/hint/show-hint.js";
+// Languages of the code blocks, the ones a wiki is likely to hold (the XML mode comes with EasyMDE).
+import "codemirror/mode/meta.js";
+import "codemirror/mode/css/css.js";
+import "codemirror/mode/htmlmixed/htmlmixed.js";
+import "codemirror/mode/javascript/javascript.js";
+import "codemirror/mode/python/python.js";
+import "codemirror/mode/shell/shell.js";
+import "codemirror/mode/yaml/yaml.js";
 import { button, field, input, openDialog, openSelectionDialog, select } from "./dialogs.js";
+import { defineWikiMode, MODE } from "./markdown-syntax.js";
+
+defineWikiMode(CodeMirror);
 
 const IMAGE_UPLOAD_ENDPOINT = "/admin/easymde/upload-image/";
 const PREVIEW_ENDPOINT = "/admin/easymde/preview/";
@@ -135,6 +148,9 @@ function initEditor(textarea) {
             },
         ],
     });
+
+    // EasyMDE's own overlay option would drop its parsing options: the mode is set here, with them.
+    editor.codemirror.setOption("mode", { ...editor.options.parsingConfig, name: MODE });
 
     completeWikilinks(editor.codemirror);
 

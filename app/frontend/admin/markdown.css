@@ -69,24 +69,184 @@ html.dark .EasyMDEContainer .CodeMirror-gutters {
     background: var(--color-base-900);
     border-color: var(--color-base-700);
 }
-html.dark .EasyMDEContainer .CodeMirror-selected {
-    background: var(--color-primary-900);
+
+/* ---- syntax colouring ----
+   The tokens come from the Markdown mode (cm-header, cm-link...) and from the wiki's own overlay
+   (cm-wf-*, markdown-syntax.js). Colours follow the admin palette: the accent is the instance's.
+   Backgrounds are translucent and tokens take no padding, so that the selection (drawn behind
+   the text) and the cursor stay where they are. */
+.EasyMDEContainer .CodeMirror {
+    --md-accent: var(--color-primary-700);
+    --md-strong: var(--color-base-900);
+    --md-muted: var(--color-base-500);
+    --md-quote: var(--color-base-500);
+    --md-mark-bg: color-mix(in srgb, var(--color-primary-500) 12%, transparent);
+    --md-code-bg: color-mix(in srgb, var(--color-base-500) 12%, transparent);
+    --md-gm-bg: color-mix(in srgb, var(--color-primary-500) 10%, transparent);
+    --md-gm-edge: var(--color-primary-500);
+    --md-gm-dash: color-mix(in srgb, var(--color-primary-500) 55%, transparent);
+    --md-selection: var(--color-primary-200);
+    /* Three more hues, for code and for the wiki's maps and attributes. */
+    --md-c1: #8a3ea8;
+    --md-c2: #1f7a4d;
+    --md-c3: #a8530a;
+    --md-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
-html.dark .EasyMDEContainer .cm-s-easymde .cm-header,
-html.dark .EasyMDEContainer .cm-s-easymde .cm-strong,
-html.dark .EasyMDEContainer .cm-s-easymde .cm-em {
-    color: var(--color-base-50);
+html.dark .EasyMDEContainer .CodeMirror {
+    --md-accent: var(--color-primary-300);
+    --md-strong: var(--color-base-50);
+    --md-muted: var(--color-base-400);
+    --md-quote: var(--color-base-400);
+    --md-mark-bg: color-mix(in srgb, var(--color-primary-400) 18%, transparent);
+    --md-code-bg: color-mix(in srgb, var(--color-base-300) 10%, transparent);
+    --md-gm-bg: color-mix(in srgb, var(--color-primary-500) 18%, transparent);
+    --md-gm-edge: var(--color-primary-400);
+    --md-gm-dash: color-mix(in srgb, var(--color-primary-400) 55%, transparent);
+    --md-selection: var(--color-primary-900);
+    --md-c1: #c79bf0;
+    --md-c2: #7ddba0;
+    --md-c3: #f0b36b;
 }
-html.dark .EasyMDEContainer .cm-s-easymde .cm-quote {
-    color: var(--color-base-300);
+/* Same hues, turned from the accent at a fixed lightness: the contrast does not depend on the
+   colour of the instance. */
+@supports (color: oklch(from red l c h)) {
+    .EasyMDEContainer .CodeMirror {
+        --md-c1: oklch(from var(--color-primary-600) 0.5 0.13 calc(h + 150));
+        --md-c2: oklch(from var(--color-primary-600) 0.5 0.13 calc(h + 210));
+        --md-c3: oklch(from var(--color-primary-600) 0.5 0.13 calc(h + 90));
+    }
+    html.dark .EasyMDEContainer .CodeMirror {
+        --md-c1: oklch(from var(--color-primary-400) 0.78 0.12 calc(h + 150));
+        --md-c2: oklch(from var(--color-primary-400) 0.78 0.12 calc(h + 210));
+        --md-c3: oklch(from var(--color-primary-400) 0.78 0.12 calc(h + 90));
+    }
 }
-html.dark .EasyMDEContainer .cm-s-easymde .cm-link,
-html.dark .EasyMDEContainer .cm-s-easymde .cm-url {
-    color: var(--color-primary-300);
+
+/* Selection (EasyMDE paints it grey). */
+.EasyMDEContainer .CodeMirror .CodeMirror-selected,
+.EasyMDEContainer .CodeMirror.CodeMirror-focused .CodeMirror-selected {
+    background: var(--md-selection);
 }
-html.dark .EasyMDEContainer .cm-s-easymde .cm-comment {
-    background: var(--color-base-800);
-    color: var(--color-base-200);
+
+/* Markdown. Headings: EasyMDE sizes them on the width of the window (a level 1 is twice the text
+   or more); here a fixed scale, close to the text, keeps the lines of a page together. */
+.EasyMDEContainer .cm-s-easymde .cm-header-1 { font-size: 1.5rem; }
+.EasyMDEContainer .cm-s-easymde .cm-header-2 { font-size: 1.3rem; }
+.EasyMDEContainer .cm-s-easymde .cm-header-3 { font-size: 1.15rem; }
+.EasyMDEContainer .cm-s-easymde .cm-header-4 { font-size: 1.05rem; }
+.EasyMDEContainer .cm-s-easymde .cm-header-5,
+.EasyMDEContainer .cm-s-easymde .cm-header-6 { font-size: 1rem; }
+.EasyMDEContainer .cm-s-easymde .cm-header,
+.EasyMDEContainer .cm-s-easymde .cm-link {
+    color: var(--md-accent);
+}
+.EasyMDEContainer .cm-s-easymde .cm-strong,
+.EasyMDEContainer .cm-s-easymde .cm-em {
+    color: var(--md-strong);
+}
+.EasyMDEContainer .cm-s-easymde .cm-strikethrough,
+.EasyMDEContainer .cm-s-easymde .cm-hr,
+.EasyMDEContainer .cm-s-easymde .cm-url,
+.EasyMDEContainer .cm-s-easymde .cm-formatting {
+    color: var(--md-muted);
+}
+.EasyMDEContainer .cm-s-easymde .cm-formatting-list {
+    color: var(--md-accent);
+    font-weight: 700;
+}
+.EasyMDEContainer .cm-s-easymde .cm-quote {
+    color: var(--md-quote);
+}
+.EasyMDEContainer .cm-s-easymde .cm-image-alt-text,
+.EasyMDEContainer .cm-s-easymde .cm-image-marker {
+    color: var(--md-c2);
+}
+.EasyMDEContainer .cm-s-easymde .cm-comment {
+    background: var(--md-code-bg);
+    border-radius: 2px;
+    color: var(--md-strong);
+    font-family: var(--md-mono);
+}
+
+/* HTML in the text, and what a code block holds. */
+.EasyMDEContainer .cm-s-easymde .cm-tag,
+.EasyMDEContainer .cm-s-easymde .cm-builtin,
+.EasyMDEContainer .cm-s-easymde .wf-code-text .cm-keyword {
+    color: var(--md-c1);
+}
+.EasyMDEContainer .cm-s-easymde .cm-string,
+.EasyMDEContainer .cm-s-easymde .cm-string-2 {
+    color: var(--md-c2);
+}
+.EasyMDEContainer .cm-s-easymde .cm-attribute,
+.EasyMDEContainer .cm-s-easymde .cm-number,
+.EasyMDEContainer .cm-s-easymde .cm-atom,
+.EasyMDEContainer .cm-s-easymde .cm-def,
+.EasyMDEContainer .cm-s-easymde .cm-property,
+.EasyMDEContainer .cm-s-easymde .wf-code-text .cm-variable-2,
+.EasyMDEContainer .cm-s-easymde .wf-code-text .cm-variable-3 {
+    color: var(--md-c3);
+}
+.EasyMDEContainer .cm-s-easymde .cm-meta,
+.EasyMDEContainer .cm-s-easymde .cm-bracket,
+.EasyMDEContainer .cm-s-easymde .cm-operator {
+    color: var(--md-muted);
+}
+.EasyMDEContainer .cm-s-easymde .wf-code-text {
+    font-family: var(--md-mono);
+}
+.EasyMDEContainer .cm-s-easymde .wf-code-text .cm-comment {
+    background: none;
+}
+
+/* The wiki: links, maps, attributes, GM notes, tables. */
+.EasyMDEContainer .cm-s-easymde .cm-wf-wikilink,
+.EasyMDEContainer .cm-s-easymde .cm-wf-embed {
+    color: var(--md-accent);
+    background: var(--md-mark-bg);
+}
+.EasyMDEContainer .cm-s-easymde .cm-wf-embed {
+    color: var(--md-c2);
+}
+.EasyMDEContainer .cm-s-easymde .cm-wf-bracket {
+    opacity: 0.65;
+}
+.EasyMDEContainer .cm-s-easymde .cm-wf-map {
+    color: var(--md-c1);
+    background: color-mix(in srgb, var(--md-c1) 14%, transparent);
+}
+.EasyMDEContainer .cm-s-easymde .cm-wf-attr,
+.EasyMDEContainer .cm-s-easymde .cm-wf-table-rule {
+    color: var(--md-muted);
+}
+.EasyMDEContainer .cm-s-easymde .cm-wf-table-pipe {
+    color: var(--md-accent);
+    font-weight: 700;
+}
+.EasyMDEContainer .cm-s-easymde .cm-wf-fence {
+    color: var(--md-accent);
+    font-weight: 700;
+}
+.EasyMDEContainer .cm-s-easymde .cm-wf-fence-title {
+    color: var(--md-accent);
+    font-weight: 600;
+}
+
+/* Blocks are tinted on the background layer of their lines: from the opening line to the closing
+   one (or the end of the text, as the server reads a note that is not closed), blank lines
+   included. Same box as on the site, and as the preview below. */
+.EasyMDEContainer .CodeMirror-linebackground.wf-code {
+    background-image: linear-gradient(var(--md-code-bg), var(--md-code-bg));
+}
+.EasyMDEContainer .CodeMirror-linebackground.wf-gm {
+    background-color: var(--md-gm-bg);
+    border-left: 3px solid var(--md-gm-edge);
+}
+.EasyMDEContainer .CodeMirror-linebackground.wf-gm-open {
+    border-top: 1px dashed var(--md-gm-dash);
+}
+.EasyMDEContainer .CodeMirror-linebackground.wf-gm-close {
+    border-bottom: 1px dashed var(--md-gm-dash);
 }
 
 /* ---- fullscreen: above Unfold's header and sidebar ---- */

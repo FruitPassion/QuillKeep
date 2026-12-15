@@ -4,6 +4,15 @@
 
 In the admin, *Pages* > *Add*. The text is Markdown, in an editor with a toolbar and a preview.
 
+![The editor, with the Markdown coloured as it is written](images/editor.webp)
+
+The editor colours what you write, in the light and the dark theme, in the colour of the
+instance: headings, emphasis, lists, quotes, links, tables and code. The syntaxes of the wiki are
+coloured too: `[[links]]`, `!page:` and `!map:` lines, image attributes (`{: .img-left }`) and GM
+notes, whose block is tinted from `:::gm` to the closing `:::`, as on the site. A fenced code block
+is coloured after the language written next to its opening fence (`css`, `html`, `javascript`,
+`python`, `shell`, `yaml`, `xml`).
+
 Tables, fenced code blocks (highlighted), footnotes, definition lists, abbreviations and
 `!!! note "Title"` boxes work.
 
