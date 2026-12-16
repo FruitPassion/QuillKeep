@@ -23,6 +23,9 @@ Markers can also be dragged. `X` counts from the left edge, `Y` from the **botto
 A marker has a title, an optional short description (plain text), and a link: a page of the wiki, or else
 a web address. *Marker icons* lets you upload your own pins.
 
+A marker without an icon of its own is drawn as a pin in the accent of the site. When the theme
+colours the types of page, a marker that leads to a page takes the colour and the icon of that page.
+
 ## Show it
 
 The *Maps* page, at `/maps/` and in the header, lists the published maps.

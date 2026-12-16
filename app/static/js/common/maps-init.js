@@ -1,3 +1,33 @@
+// The pin of the site, in the colour of the page's type when the instance uses them. It is built
+// from DOM nodes: the icon classes come from a free field and are never read as HTML.
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function sitePin(props) {
+    let pin = document.createElement("div");
+    pin.className = "map-pin" + (props.pageType ? " type-" + props.pageType : "");
+
+    let svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 32 42");
+    svg.setAttribute("aria-hidden", "true");
+    let drop = document.createElementNS(SVG_NS, "path");
+    drop.setAttribute("d", "M16 1.5C8.3 1.5 2 7.6 2 15.2c0 10.2 12.3 24.4 13.1 25.3a1.2 1.2 0 0 0 1.8 0C17.7 39.6 30 25.4 30 15.2 30 7.6 23.7 1.5 16 1.5z");
+    svg.appendChild(drop);
+    pin.appendChild(svg);
+
+    let glyph = document.createElement("i");
+    glyph.className = props.pageIcon ? props.pageIcon : "map-pin__dot";
+    glyph.setAttribute("aria-hidden", "true");
+    pin.appendChild(glyph);
+
+    return L.divIcon({
+        html: pin,
+        className: "map-pin-wrap",
+        iconSize: [32, 42],
+        iconAnchor: [16, 41],
+        popupAnchor: [0, -38]
+    });
+}
+
 function initMap(container) {
     let slug = container.dataset.map;
     if (!slug) {
@@ -71,16 +101,12 @@ function initMap(container) {
                 let coords = feature.geometry.coordinates;
                 let pt = L.latLng(coords[1], coords[0]);
 
-                const iconData = feature?.properties?.icon;
-                const iconName = iconData?.name;
+                const props = feature?.properties || {};
+                const iconName = props.icon?.name;
                 const icon = iconName ? iconsDict[iconName] : null;
 
-                const markerOptions = {};
-                if (icon) {
-                    markerOptions.icon = icon;
-                }
-
-                return L.marker(pt, markerOptions);
+                // An image chosen for the marker is kept; otherwise the pin of the site.
+                return L.marker(pt, {icon: icon || sitePin(props), title: props.title || ""});
             },
 
             onEachFeature: function(feature, layer) {

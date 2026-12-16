@@ -159,14 +159,18 @@ class MapMarker(models.Model):
         link = ""
         if self.page_id:
             link = format_html(
-                '<p><a href="{}">→ {}</a></p>',
+                '<p><a class="map-popup__link" href="{}">'
+                '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i> {}</a></p>',
                 self.page.get_absolute_url(),
                 _("Open page"),
             )
         elif self.url and urlsplit(self.url).scheme in ("http", "https"):
             link = format_html(
-                '<p><a href="{}" target="_blank" rel="noopener">→ {}</a></p>',
+                '<p><a class="map-popup__link" href="{}" target="_blank" rel="noopener">'
+                '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> {}</a></p>',
                 self.url,
                 _("Open link"),
             )
-        return format_html("<h3>{}</h3>{}{}", self.title, body, link)
+        return format_html(
+            '<h3 class="map-popup__title">{}</h3>{}{}', self.title, body, link
+        )

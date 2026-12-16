@@ -24,6 +24,9 @@ All notable changes to this project are documented here. The format follows
 
 - Headings in the Markdown editor keep a size close to the text, instead of growing with the
   width of the window.
+- Markers on a map that have no image of their own are drawn as a pin in the accent of the site,
+  or in the colour and with the icon of the page they lead to when the theme colours the types of
+  page. Their popup is a card of the theme, light or dark, with a button that opens the page.
 - A long breadcrumb is shortened with an ellipsis (the full title shows when hovering it) instead
   of pushing the icons and the search to a second line; on a narrow screen it has a line of its
   own.

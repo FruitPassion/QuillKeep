@@ -59,3 +59,40 @@ class PopupTests(TestCase):
         self.assertEqual(response.status_code, 200)
         popup = response.json()["features"][0]["properties"]["popupHtml"]
         self.assertNotIn("<img", popup)
+
+
+class PinTests(PopupTests):
+    def properties(self):
+        response = self.client.get(reverse("map-markers", args=["map"]))
+        return {
+            feature["properties"]["title"]: feature["properties"]
+            for feature in response.json()["features"]
+        }
+
+    def test_the_pin_of_a_marker_takes_the_icon_of_its_page_or_of_its_type(self):
+        own = Page.objects.create(
+            title="Own", slug="own", content_md="x", icon="fa-solid fa-dragon"
+        )
+        typed = Page.objects.create(
+            title="Typed", slug="typed", content_md="x", type=Page.TYPE_PERSON
+        )
+        place = Page.objects.create(
+            title="Place", slug="place", content_md="x", type=Page.TYPE_PLACE
+        )
+        self.marker(title="own", page=own)
+        self.marker(title="typed", page=typed)
+        self.marker(title="place", page=place)
+        self.marker(title="free")
+        found = self.properties()
+        self.assertEqual(found["own"]["pageIcon"], "fa-solid fa-dragon")
+        self.assertEqual(found["typed"]["pageIcon"], "fa-solid fa-user")
+        self.assertEqual(found["typed"]["pageType"], "person")
+        self.assertEqual(found["place"]["pageIcon"], "")  # not a pin inside a pin
+        self.assertEqual(found["place"]["pageType"], "place")
+        self.assertEqual(found["free"]["pageIcon"], "")
+        self.assertEqual(found["free"]["pageType"], "")
+
+    def test_the_link_of_the_popup_carries_its_style_classes(self):
+        popup = self.marker(url="https://example.org").popup_html
+        self.assertIn('class="map-popup__link"', popup)
+        self.assertIn('class="map-popup__title"', popup)

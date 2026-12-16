@@ -519,6 +519,131 @@ header .ml-auto {
     filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #f59e0b) drop-shadow(0 0 7px #f59e0b);
 }
 
+/* The pin of a marker that has no image of its own: a drop in the accent of the site, or in the
+   colour of the type of its page (<html data-type-colors>), with the icon of the page in it. */
+.map-pin-wrap {
+    background: none;
+    border: 0;
+}
+
+.map-pin {
+    --pin-color: var(--accent-600, #2563eb);
+    position: relative;
+    width: 32px;
+    height: 42px;
+    transform-origin: 50% 100%;
+    transition: transform 0.15s ease;
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4));
+}
+
+html[data-type-colors] .map-pin[class*="type-"] {
+    --pin-color: var(--type-color);
+}
+
+.leaflet-marker-icon .map-pin svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--pin-color);
+    stroke: var(--bg);
+    stroke-width: 2;
+    z-index: 0; /* Leaflet's own stylesheet gives the svg of a pane 200 */
+}
+
+.map-pin i {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: var(--bg); /* the page's own colour: pale on a deep pin (light mode), dark on a pale one */
+    z-index: 1;
+}
+
+.map-pin .map-pin__dot {
+    width: 10px;
+    height: 10px;
+    top: 10px;
+    left: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.leaflet-marker-icon:hover .map-pin,
+.leaflet-marker-icon:focus-visible .map-pin {
+    transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-pin {
+        transition: none;
+    }
+}
+
+/* The popup of a marker: the card of the site, in both modes. The selectors start from the
+   container so that they win over the stylesheet of Leaflet, which comes after this one. */
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.leaflet-container .leaflet-popup-content-wrapper {
+    border-radius: var(--radius-md);
+}
+
+.leaflet-container .leaflet-popup-content {
+    font-family: var(--font-body, inherit);
+    margin: var(--space-12) var(--space-18);
+    line-height: var(--leading-relaxed);
+}
+
+.leaflet-popup-content p {
+    margin: 0.4em 0;
+}
+
+.map-popup__title {
+    margin: 0 1.25rem 0.25rem 0;
+    font-family: var(--font-heading, inherit);
+    font-size: var(--size-lg);
+    font-weight: var(--weight-600);
+    line-height: var(--leading-snug);
+}
+
+.leaflet-container .map-popup__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    color: var(--link-color);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.leaflet-container .map-popup__link:hover {
+    border-color: var(--chip-hover-border);
+    background: var(--chip-hover-bg);
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+    color: var(--muted-fg);
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+    color: var(--text);
+}
+
 .on-the-map__links {
     display: flex;
     flex-wrap: wrap;
