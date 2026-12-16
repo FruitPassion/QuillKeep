@@ -33,11 +33,11 @@ The basics of a wiki: backlinks, [[Title]] links in the Obsidian syntax, wanted 
 
 Moving in and writing: import from Obsidian or a folder of Markdown files, syntax colouring, page templates, consistency checks, favourites.
 
-- [ ] **Import** (High): Import a world from Obsidian or from a folder of Markdown files.
-- [ ] **Markdown syntax colouring** (High): Colour the Markdown while writing, including the blocks of the wiki (GM notes, maps, images).
 - [ ] **Page templates** (Medium): Start a new page from a template so that recurring kinds of content keep the same structure.
 - [ ] **Consistency dashboard** (Medium): Report the pages that lack a summary, tags, a date or a section, with completeness rules per page type.
-- [ ] **Favourites** (Low): Mark a page as a favourite or as "read later" with a personal flag.
+- [x] **Import** (High): Import a world from Obsidian or from a folder of Markdown files.
+- [x] **Markdown syntax colouring** (High): Colour the Markdown while writing, including the blocks of the wiki (GM notes, maps, images).
+- [x] **Favourites** (Low): Mark a page as a favourite or as "read later" with a personal flag.
 
 ## v0.4 – What the table knows
 
