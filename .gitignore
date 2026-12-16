@@ -222,5 +222,8 @@ media/
 node_modules/
 public/
 
+# Written by the front-end build (vite)
+/app/tmp/
+
 # Instance data (database, uploads, search index, generated secret key)
 /app/data/
