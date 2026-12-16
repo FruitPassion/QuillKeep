@@ -24,6 +24,9 @@ All notable changes to this project are documented here. The format follows
 
 - Headings in the Markdown editor keep a size close to the text, instead of growing with the
   width of the window.
+- A long breadcrumb is shortened with an ellipsis (the full title shows when hovering it) instead
+  of pushing the icons and the search to a second line; on a narrow screen it has a line of its
+  own.
 
 ### Fixed
 

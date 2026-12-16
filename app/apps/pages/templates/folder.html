@@ -4,7 +4,8 @@
 {% block breadcrumbs %}
     {% for crumb in breadcrumbs %}
         <a class="text-[var(--neutral-600)] hover:text-[var(--text)]"
-           href="{{ crumb.get_absolute_url }}">{{ crumb.title }}</a>
+           href="{{ crumb.get_absolute_url }}"
+           title="{{ crumb.title }}">{{ crumb.title }}</a>
         {% if not forloop.last %}<span class="mx-1 text-[var(--neutral-400)]">›</span>{% endif %}
     {% endfor %}
 {% endblock %}

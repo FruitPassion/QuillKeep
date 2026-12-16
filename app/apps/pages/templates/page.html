@@ -2,7 +2,7 @@
 {% load markdown_extras nav_sidebar dict_utils page_types static i18n %}
 {% block title %}{{ page.title }}{% endblock %}
 {% block breadcrumbs %}
-    {% for crumb in breadcrumbs %}<a href="{{ crumb.get_absolute_url }}">{{ crumb.title }}</a>{% endfor %}
+    {% for crumb in breadcrumbs %}<a href="{{ crumb.get_absolute_url }}" title="{{ crumb.title }}">{{ crumb.title }}</a>{% endfor %}
 {% endblock %}
 {% block supplementary %}
     {% include "partials/markdown_supplementary.html" %}

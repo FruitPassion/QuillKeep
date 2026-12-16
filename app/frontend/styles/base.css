@@ -246,6 +246,34 @@
     margin: 0 var(--space-12);
 }
 
+/* A long trail shortens (with an ellipsis, the full title in the tooltip) instead of pushing the
+   icons and the search onto a second line: it has no width of its own, it takes what is left. */
+header nav.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+header nav.breadcrumbs > a {
+    flex: 0 1 auto;
+    min-width: 3rem;
+    max-width: 16rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* The links in the middle give way first; the first and the last keep more of their text. */
+header nav.breadcrumbs > a:not(:first-child):not(:last-child) {
+    flex-shrink: 3;
+}
+
+header nav.breadcrumbs > a:last-child:not(:first-child) {
+    color: var(--header-fg);
+}
+
 /* The language menu: the language in use is marked, not dimmed (which read as disabled on a light page). */
 .lang-menu a:hover,
 .lang-menu a:focus-visible {
@@ -377,15 +405,18 @@ header .ml-auto {
     gap: 0.75rem;
 }
 
+/* Too narrow for the trail to share the row with the icons and the search: it has its own. */
+@media (max-width: 1200px) {
+    header nav.breadcrumbs {
+        order: 3;
+        flex: 1 0 100%;
+        margin-top: 0.25rem;
+    }
+}
+
 @media (max-width: 640px) {
     header .container {
         flex-wrap: wrap;
-    }
-
-    header nav.breadcrumbs {
-        order: 3;
-        width: 100%;
-        margin-top: 0.25rem;
     }
 
     header form[role="search"] {
