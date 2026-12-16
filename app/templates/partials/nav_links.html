@@ -39,6 +39,15 @@
         <i class="fa-solid fa-circle-nodes"></i>
     </a>
 {% endif %}
+{% if request.user.is_authenticated %}
+    <a href="{% url 'my-flags' %}"
+       data-nav="favourites"
+       class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
+       aria-label="{% trans "Favourites" %}"
+       title="{% trans "Favourites" %}">
+        <i class="fa-solid fa-star"></i>
+    </a>
+{% endif %}
 <button data-theme-toggle
         class="inline-flex items-center justify-center rounded-full h-9 w-9 hover:bg-[var(--header-fg)]/10 transition"
         type="button"

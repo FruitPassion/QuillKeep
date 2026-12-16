@@ -1,0 +1,50 @@
+{% load i18n %}
+{% comment %}
+    The personal marks of a page (favourite, read later), for a signed-in visitor only: a visitor
+    gets the same page as everybody, which the gateway may keep. Plain forms, no script needed.
+{% endcomment %}
+{% if request.user.is_authenticated %}
+    <div class="page-flags not-prose">
+        <form method="post"
+              action="{% url 'toggle-flag' page.pk 'favourite' %}">
+            {% csrf_token %}
+            {% if "favourite" in page_flags %}
+                <button type="submit"
+                        class="page-flags__button"
+                        aria-pressed="true"
+                        title="{% trans "Remove from favourites" %}">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    <span>{% trans "Favourite" %}</span>
+                </button>
+            {% else %}
+                <button type="submit"
+                        class="page-flags__button"
+                        aria-pressed="false"
+                        title="{% trans "Add to favourites" %}">
+                    <i class="fa-regular fa-star" aria-hidden="true"></i>
+                    <span>{% trans "Favourite" %}</span>
+                </button>
+            {% endif %}
+        </form>
+        <form method="post" action="{% url 'toggle-flag' page.pk 'later' %}">
+            {% csrf_token %}
+            {% if "later" in page_flags %}
+                <button type="submit"
+                        class="page-flags__button"
+                        aria-pressed="true"
+                        title="{% trans "Remove from read later" %}">
+                    <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                    <span>{% trans "Read later" %}</span>
+                </button>
+            {% else %}
+                <button type="submit"
+                        class="page-flags__button"
+                        aria-pressed="false"
+                        title="{% trans "Add to read later" %}">
+                    <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                    <span>{% trans "Read later" %}</span>
+                </button>
+            {% endif %}
+        </form>
+    </div>
+{% endif %}

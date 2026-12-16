@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Personal marks on pages: a signed-in account can mark a page as a favourite (star) or as something
+  to read later (bookmark) with the buttons under its title, and finds its marked pages on the new
+  *Favourites* page, linked by a star in the header. Marks are private to their owner, and a page
+  that can no longer be read leaves the list.
 - *Import*, in the admin under *Pages*, and `manage.py import_markdown <folder or .zip>`: bring in an
   Obsidian vault or any folder of Markdown files. Folders become the tree of pages, `[[links]]` keep
   working (and `[text](note.md)` links become `[[Note|text]]`), the properties give the tags, the type

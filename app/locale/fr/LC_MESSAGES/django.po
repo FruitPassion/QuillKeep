@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 15:53+0100\n"
+"POT-Creation-Date: 2026-12-16 16:24+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -40,6 +40,7 @@ msgstr "Non"
 
 #: apps/accounts/admin.py:52 apps/accounts/models.py:16
 #: apps/accounts/models.py:121 apps/notifications/models.py:13
+#: apps/pages/models.py:513
 #: apps/pages/templates/admin/pages/page/object_history.html:17
 msgid "User"
 msgstr "Utilisateur"
@@ -151,7 +152,8 @@ msgstr "Créé par"
 #: apps/campaigns/models.py:115 apps/core/models.py:56 apps/health/models.py:13
 #: apps/maps/models.py:36 apps/notifications/models.py:15
 #: apps/notifications/models.py:35 apps/pages/models.py:217
-#: apps/pages/models.py:396 apps/pages/models.py:488 apps/pages/models.py:520
+#: apps/pages/models.py:396 apps/pages/models.py:488 apps/pages/models.py:522
+#: apps/pages/models.py:560
 msgid "Created at"
 msgstr "Créé le"
 
@@ -299,15 +301,15 @@ msgstr "Session"
 msgid "Sessions"
 msgstr "Sessions"
 
-#: apps/campaigns/models.py:160 apps/pages/models.py:512
+#: apps/campaigns/models.py:160 apps/pages/models.py:552
 msgid "To page"
 msgstr "Page cible"
 
-#: apps/campaigns/models.py:163 apps/pages/models.py:514
+#: apps/campaigns/models.py:163 apps/pages/models.py:554
 msgid "Target slug"
 msgstr "Adresse cible"
 
-#: apps/campaigns/models.py:166 apps/pages/models.py:517
+#: apps/campaigns/models.py:166 apps/pages/models.py:557
 msgid "Name written"
 msgstr "Nom écrit"
 
@@ -630,7 +632,9 @@ msgstr "Archive ZIP"
 msgid ""
 "An Obsidian vault, or a folder of Markdown files, zipped. 20 MB at most: use "
 "the import_markdown command for more."
-msgstr "Un coffre Obsidian, ou un dossier de fichiers Markdown, compressé. 20 Mo au maximum : utilisez la commande import_markdown pour davantage."
+msgstr ""
+"Un coffre Obsidian, ou un dossier de fichiers Markdown, compressé. 20 Mo au "
+"maximum : utilisez la commande import_markdown pour davantage."
 
 #: apps/exchange/forms.py:22
 msgid "Import under"
@@ -639,7 +643,8 @@ msgstr "Importer sous"
 #: apps/exchange/forms.py:26
 msgid ""
 "The address of a page, such as world/places. Empty: at the top of the wiki."
-msgstr "L'adresse d'une page, par exemple monde/lieux. Vide : à la racine du wiki."
+msgstr ""
+"L'adresse d'une page, par exemple monde/lieux. Vide : à la racine du wiki."
 
 #: apps/exchange/forms.py:30
 msgid "Who can read the pages"
@@ -657,7 +662,9 @@ msgstr "Tous ceux qui peuvent lire le wiki"
 msgid ""
 "Notes often hold what players must not read: look at them before opening "
 "them."
-msgstr "Des notes contiennent souvent ce que les joueurs ne doivent pas lire : relisez-les avant de les ouvrir."
+msgstr ""
+"Des notes contiennent souvent ce que les joueurs ne doivent pas lire : "
+"relisez-les avant de les ouvrir."
 
 #: apps/exchange/forms.py:42
 msgid "A page already has that address"
@@ -717,7 +724,9 @@ msgstr "%(pages)d pages, %(folders)d dossiers et %(images)d images importés."
 #, python-format
 msgid ""
 "The properties at the top of %(file)s could not be read: they were left out."
-msgstr "Les propriétés en tête de %(file)s n'ont pas pu être lues : elles ont été laissées de côté."
+msgstr ""
+"Les propriétés en tête de %(file)s n'ont pas pu être lues : elles ont été "
+"laissées de côté."
 
 #: apps/exchange/markdown_import.py:260
 #, python-format
@@ -727,7 +736,8 @@ msgstr "%(file)s : le type « %(type)s » est inconnu, la page n'a pas de type."
 #: apps/exchange/markdown_import.py:541
 #, python-format
 msgid "%(file)s is too large to be a page: it was left out."
-msgstr "%(file)s est trop volumineux pour être une page : il a été laissé de côté."
+msgstr ""
+"%(file)s est trop volumineux pour être une page : il a été laissé de côté."
 
 #: apps/exchange/markdown_import.py:598
 #, python-format
@@ -739,7 +749,9 @@ msgstr "%(file)s : l'image « %(image)s » n'est pas dans le dossier."
 msgid ""
 "%(file)s: “%(name)s” is embedded, which the wiki cannot do: it is kept as "
 "written."
-msgstr "%(file)s : « %(name)s » est incorporé, ce que le wiki ne sait pas faire : le texte est gardé tel qu'écrit."
+msgstr ""
+"%(file)s : « %(name)s » est incorporé, ce que le wiki ne sait pas faire : le "
+"texte est gardé tel qu'écrit."
 
 #: apps/exchange/markdown_import.py:817
 #, python-format
@@ -772,7 +784,9 @@ msgstr "Cette archive est trop volumineuse une fois décompressée."
 msgid ""
 "Nothing is imported yet. This would create %(pages)s pages, %(folders)s "
 "folders and %(images)s images."
-msgstr "Rien n'est encore importé. Cela créerait %(pages)s pages, %(folders)s dossiers et %(images)s images."
+msgstr ""
+"Rien n'est encore importé. Cela créerait %(pages)s pages, %(folders)s "
+"dossiers et %(images)s images."
 
 #: apps/exchange/templates/admin/exchange/_preview.html:5
 #, python-format
@@ -845,7 +859,12 @@ msgid ""
 "Markdown files, sent as a ZIP archive. Folders become the tree of pages, and "
 "links written <code>[[like this]]</code> keep working. You see what would "
 "happen before anything is imported."
-msgstr "Importez un monde écrit ailleurs : un coffre Obsidian, ou n'importe quel dossier de fichiers Markdown, envoyé en archive ZIP. Les dossiers deviennent l'arborescence des pages, et les liens écrits <code>[[comme ceci]]</code> continuent de fonctionner. Vous voyez ce qui se passerait avant que quoi que ce soit soit importé."
+msgstr ""
+"Importez un monde écrit ailleurs : un coffre Obsidian, ou n'importe quel "
+"dossier de fichiers Markdown, envoyé en archive ZIP. Les dossiers deviennent "
+"l'arborescence des pages, et les liens écrits <code>[[comme ceci]]</code> "
+"continuent de fonctionner. Vous voyez ce qui se passerait avant que quoi que "
+"ce soit soit importé."
 
 #: apps/exchange/templates/admin/exchange/import.html:27
 msgid "Preview the import"
@@ -856,7 +875,9 @@ msgstr "Prévisualiser l'import"
 msgid ""
 "This import has more than %(max)d pages: import it with the import_markdown "
 "command."
-msgstr "Cet import compte plus de %(max)d pages : importez-le avec la commande import_markdown."
+msgstr ""
+"Cet import compte plus de %(max)d pages : importez-le avec la commande "
+"import_markdown."
 
 #: apps/exchange/views.py:51 quillkeep/settings/unfold.py:159
 msgid "Import"
@@ -876,7 +897,7 @@ msgid "Wiki health"
 msgstr "Santé du wiki"
 
 #: apps/health/models.py:11 apps/maps/models.py:124 apps/pages/models.py:242
-#: apps/pages/models.py:368 apps/pages/models.py:484
+#: apps/pages/models.py:368 apps/pages/models.py:484 apps/pages/models.py:519
 #: apps/timeline/models.py:254
 msgid "Page"
 msgstr "Page"
@@ -1098,11 +1119,11 @@ msgstr "Marqueur de carte"
 msgid "Map markers"
 msgstr "Marqueurs de carte"
 
-#: apps/maps/models.py:164
+#: apps/maps/models.py:165
 msgid "Open page"
 msgstr "Ouvrir la page"
 
-#: apps/maps/models.py:170
+#: apps/maps/models.py:172
 msgid "Open link"
 msgstr "Ouvrir le lien"
 
@@ -1725,19 +1746,41 @@ msgstr "Alias d'adresse de page"
 msgid "Page slug aliases"
 msgstr "Alias d'adresse de page"
 
-#: apps/pages/models.py:504
+#: apps/pages/models.py:505 apps/pages/templates/partials/page_flags.html:17
+#: apps/pages/templates/partials/page_flags.html:25
+msgid "Favourite"
+msgstr "Favori"
+
+#: apps/pages/models.py:506 apps/pages/templates/partials/page_flags.html:37
+#: apps/pages/templates/partials/page_flags.html:45
+msgid "Read later"
+msgstr "À relire"
+
+#: apps/pages/models.py:521
+msgid "Kind"
+msgstr "Type"
+
+#: apps/pages/models.py:525
+msgid "Page flag"
+msgstr "Repère de page"
+
+#: apps/pages/models.py:526
+msgid "Page flags"
+msgstr "Repères de page"
+
+#: apps/pages/models.py:544
 msgid "From page"
 msgstr "Page d'origine"
 
-#: apps/pages/models.py:515
+#: apps/pages/models.py:555
 msgid "Label"
 msgstr "Libellé"
 
-#: apps/pages/models.py:523
+#: apps/pages/models.py:563
 msgid "Page link"
 msgstr "Lien de page"
 
-#: apps/pages/models.py:524
+#: apps/pages/models.py:564
 msgid "Page links"
 msgstr "Liens de page"
 
@@ -1875,16 +1918,32 @@ msgstr "Ajouter une page enfant"
 msgid "View on site"
 msgstr "Voir sur le site"
 
-#: apps/pages/templates/folder.html:30
+#: apps/pages/templates/folder.html:32
 msgid "No sub-pages yet."
 msgstr "Pas encore de sous-pages."
 
-#: apps/pages/templates/page.html:35
+#: apps/pages/templates/page.html:36
 #, python-format
 msgid "%(count)s unlinked mention"
 msgid_plural "%(count)s unlinked mentions"
 msgstr[0] "%(count)s mention sans lien"
 msgstr[1] "%(count)s mentions sans lien"
+
+#: apps/pages/templates/partials/page_flags.html:15
+msgid "Remove from favourites"
+msgstr "Retirer des favoris"
+
+#: apps/pages/templates/partials/page_flags.html:23
+msgid "Add to favourites"
+msgstr "Ajouter aux favoris"
+
+#: apps/pages/templates/partials/page_flags.html:35
+msgid "Remove from read later"
+msgstr "Retirer des pages à relire"
+
+#: apps/pages/templates/partials/page_flags.html:43
+msgid "Add to read later"
+msgstr "Ajouter aux pages à relire"
 
 #: apps/pages/templates/partials/page_footer.html:29
 msgid "Mentioned in"
@@ -3770,11 +3829,39 @@ msgstr "Déconnexion"
 msgid "Powered by"
 msgstr "Propulsé par"
 
-#: templates/partials/nav_links.html:45
+#: templates/favourites.html:4 templates/favourites.html:7
+#: templates/favourites.html:11 templates/partials/nav_links.html:46
+#: templates/partials/nav_links.html:47
+msgid "Favourites"
+msgstr "Favoris"
+
+#: templates/favourites.html:18
+msgid "Favourite pages"
+msgstr "Pages favorites"
+
+#: templates/favourites.html:20
+msgid "Pages to read later"
+msgstr "Pages à relire"
+
+#: templates/favourites.html:40
+msgid "Remove"
+msgstr "Retirer"
+
+#: templates/favourites.html:47
+msgid "No favourite yet: use the star under the title of a page."
+msgstr ""
+"Aucun favori pour l'instant : utilisez l'étoile sous le titre d'une page."
+
+#: templates/favourites.html:49
+msgid "Nothing to read later: use the bookmark under the title of a page."
+msgstr ""
+"Rien à relire plus tard : utilisez le marque-page sous le titre d'une page."
+
+#: templates/partials/nav_links.html:54
 msgid "Toggle theme"
 msgstr "Changer le thème"
 
-#: templates/partials/nav_links.html:57
+#: templates/partials/nav_links.html:66
 msgid "Change language"
 msgstr "Changer de langue"
 

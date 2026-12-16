@@ -18,6 +18,7 @@
     {% endif %}
     <section class="folder space-y-4">
         <h1 class="text-2xl font-semibold tracking-tight">{{ page.title }}</h1>
+        {% include "partials/page_flags.html" %}
         {% if children %}
             <ul class="child-list grid gap-2">
                 {% for child in children %}

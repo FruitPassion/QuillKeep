@@ -496,6 +496,46 @@ class PageSlugAlias(models.Model):
         return f"{self.slug} -> {self.page_id}"
 
 
+class PageFlag(models.Model):
+    """A personal mark on a page: a favourite, or something to read later. Only its owner sees it."""
+
+    FAVOURITE = "favourite"
+    LATER = "later"
+    KIND_CHOICES = [
+        (FAVOURITE, _("Favourite")),
+        (LATER, _("Read later")),
+    ]
+
+    user = models.ForeignKey(
+        User,
+        related_name="page_flags",
+        on_delete=models.CASCADE,
+        verbose_name=_("User"),
+    )
+    page = models.ForeignKey(
+        Page,
+        related_name="flags",
+        on_delete=models.CASCADE,
+        verbose_name=_("Page"),
+    )
+    kind = models.CharField(max_length=10, choices=KIND_CHOICES, verbose_name=_("Kind"))
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_("Created at"))
+
+    class Meta:
+        verbose_name = _("Page flag")
+        verbose_name_plural = _("Page flags")
+        ordering = ["-created_at", "-pk"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "page", "kind"], name="unique_page_flag"
+            )
+        ]
+        indexes = [models.Index(fields=["user", "kind"])]
+
+    def __str__(self):
+        return f"{self.user_id} {self.kind} {self.page_id}"
+
+
 class PageLink(models.Model):
     from_page = models.ForeignKey(
         Page,

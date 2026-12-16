@@ -1,8 +1,10 @@
 from datetime import date
 
-from django.http import Http404, JsonResponse
+from django.contrib.auth.decorators import login_required
+from django.http import Http404, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, render
-from django.views.decorators.http import require_GET
+from django.urls import reverse
+from django.views.decorators.http import require_GET, require_POST
 
 from accounts.roles import can_see_gm_notes
 from campaigns.links import sessions_mentioning
@@ -12,7 +14,7 @@ from multilingual import context as content_language
 from multilingual.decorators import content_language_from_query
 from pages import access
 from pages import search as page_search
-from pages.models import Page, Relation, Tag
+from pages.models import Page, PageFlag, Relation, Tag
 from pages.recent import recent_pages
 from pages.services import pages_mentioning, resolve_page_by_path_for_user
 from pages.utils import extract_first_image_url, extract_first_paragraph
@@ -34,6 +36,15 @@ def _unlinked_mentions(page, request) -> int:
     if content_language.active():  # the editor works on the main language
         text = Page.objects.values_list("content_md", flat=True).get(pk=page.pk)
     return mentions.count_for(page, text)
+
+
+def _flags_of(user, page) -> set[str]:
+    """The marks the visitor put on the page (none for a visitor who is not signed in)."""
+    if not user.is_authenticated:
+        return set()
+    return set(
+        PageFlag.objects.filter(user=user, page=page).values_list("kind", flat=True)
+    )
 
 
 def _relations(outs, ins, user) -> list[dict]:
@@ -111,6 +122,7 @@ def page_detail(request, path=""):
         "calendar_entries": calendar_entries,
         "backlink_pages": pages_mentioning(page, request.user),
         "unlinked_mentions": 0 if is_folder else _unlinked_mentions(page, request),
+        "page_flags": _flags_of(request.user, page),
     }
     is_home = page.slug == "home" and page.parent_id is None
     if is_home and get_instance_settings(request).show_recent_pages:
@@ -181,3 +193,46 @@ def search(request):
             if page and page.is_published:
                 results.append({"page": page, "snippet": excerpts.get(pk, "")})
     return render(request, "search.html", {"q": q, "results": results})
+
+
+FLAG_KINDS = {kind for kind, _label in PageFlag.KIND_CHOICES}
+
+
+@require_POST
+@login_required
+def toggle_flag(request, pk: int, kind: str):
+    """Put a mark on a page, or take it off. Answers 404 for a page the visitor may not read, as
+    for one that does not exist."""
+    if kind not in FLAG_KINDS or pk not in access.visible_page_ids(request.user):
+        raise Http404
+    page = get_object_or_404(Page.objects.reachable(), pk=pk)
+    flag, created = PageFlag.objects.get_or_create(
+        user=request.user, page=page, kind=kind
+    )
+    if not created:
+        flag.delete()
+    # Two fixed places, never an address taken from the request.
+    where = reverse("my-flags") if request.POST.get("next") == "list" else None
+    return HttpResponseRedirect(where or page.get_absolute_url(), status=303)
+
+
+@require_GET
+@login_required
+def my_flags(request):
+    """The pages the visitor marked, by kind, newest mark first. Read again at each visit: a page
+    that became unreadable (or unpublished) since is left out, and the mark is kept."""
+    flags = list(PageFlag.objects.filter(user=request.user))
+    readable = access.visible_page_ids(request.user)
+    pages = Page.objects.reachable().filter(
+        pk__in={f.page_id for f in flags if f.page_id in readable}
+    )
+    by_id = {page.pk: page for page in pages.select_related("parent")}
+    sections = []
+    for kind, label in PageFlag.KIND_CHOICES:
+        rows = [
+            {"page": by_id[f.page_id], "since": f.created_at}
+            for f in flags
+            if f.kind == kind and f.page_id in by_id
+        ]
+        sections.append({"kind": kind, "title": label, "rows": rows})
+    return render(request, "favourites.html", {"sections": sections})

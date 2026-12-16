@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load page_types i18n %}
+{% block title %}
+    {% trans "Favourites" %}
+{% endblock %}
+{% block breadcrumbs %}
+    {% trans "Favourites" %}
+{% endblock %}
+{% block content %}
+    <section class="space-y-8">
+        <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Favourites" %}</h1>
+        {% for section in sections %}
+            <div class="space-y-3">
+                <h2 class="text-2xl font-semibold tracking-tight">
+                    <i class="{% if section.kind == "favourite" %}fa-solid fa-star{% else %}fa-solid fa-bookmark{% endif %} text-[var(--link-color)]"
+                       aria-hidden="true"></i>
+                    {% if section.kind == "favourite" %}
+                        {% trans "Favourite pages" %}
+                    {% else %}
+                        {% trans "Pages to read later" %}
+                    {% endif %}
+                </h2>
+                {% if section.rows %}
+                    <ul class="card list-clean list-divider overflow-hidden">
+                        {% for row in section.rows %}
+                            <li class="p-4 flex items-center justify-between gap-4 {% type_class row.page.type %}">
+                                <div class="min-w-0">
+                                    {% type_icon row.page.type %}
+                                    <a href="{{ row.page.get_absolute_url }}"
+                                       class="font-medium text-[var(--text)] hover:underline text-lg">{{ row.page.title }}</a>
+                                    {% if row.page.parent %}<span class="muted text-sm">· {{ row.page.parent.title }}</span>{% endif %}
+                                </div>
+                                <form method="post"
+                                      class="shrink-0"
+                                      action="{% url 'toggle-flag' row.page.pk section.kind %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="list">
+                                    <button type="submit" class="page-flags__button">
+                                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                        <span>{% trans "Remove" %}</span>
+                                    </button>
+                                </form>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% elif section.kind == "favourite" %}
+                    <p class="text-[var(--neutral-600)]">{% trans "No favourite yet: use the star under the title of a page." %}</p>
+                {% else %}
+                    <p class="text-[var(--neutral-600)]">{% trans "Nothing to read later: use the bookmark under the title of a page." %}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </section>
+{% endblock %}

@@ -274,6 +274,40 @@ header nav.breadcrumbs > a:last-child:not(:first-child) {
     color: var(--header-fg);
 }
 
+/* The personal marks of a page (favourite, read later) and the buttons of the list of them. */
+.page-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.page-flags__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--chip-border);
+    background: transparent;
+    color: var(--muted-fg);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: var(--easing-fast);
+}
+
+.page-flags__button:hover {
+    color: var(--text);
+    border-color: var(--chip-hover-border);
+    background: var(--chip-hover-bg);
+}
+
+.page-flags__button[aria-pressed="true"] {
+    color: var(--link-color);
+    border-color: var(--chip-hover-border);
+    background: var(--chip-bg);
+}
+
 /* The language menu: the language in use is marked, not dimmed (which read as disabled on a light page). */
 .lang-menu a:hover,
 .lang-menu a:focus-visible {
