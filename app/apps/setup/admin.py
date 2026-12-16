@@ -187,6 +187,7 @@ class InstanceSettingsAdmin(TranslationAdminMixin, ModelAdmin):
                     "maps_enabled",
                     "health_enabled",
                     "network_enabled",
+                    "exchange_enabled",
                     "multilingual_enabled",
                 )
             },

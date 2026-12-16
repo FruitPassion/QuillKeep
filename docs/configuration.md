@@ -43,7 +43,7 @@ read-only in the admin.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `ENABLE_CAMPAIGNS`, `ENABLE_CALENDAR`, `ENABLE_MAPS`, `ENABLE_HEALTH`, `ENABLE_NETWORK` | `true` | `false`: hide that module everywhere (data is kept) |
+| `ENABLE_CAMPAIGNS`, `ENABLE_CALENDAR`, `ENABLE_MAPS`, `ENABLE_HEALTH`, `ENABLE_NETWORK`, `ENABLE_EXCHANGE` | `true` | `false`: hide that module everywhere (data is kept) |
 | `ENABLE_MULTILINGUAL` | `false` | `true`: content in several languages, see [Several languages](multilingual.md) |
 | `REGISTRATION_MODE` | `closed` | `closed`, `invite` or `open`: see [Accounts](accounts.md) |
 | `PUBLIC_READ` | `true` | `false`: visitors must sign in to read anything |

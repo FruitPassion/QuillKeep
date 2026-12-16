@@ -14,6 +14,7 @@
 - [Organising the wiki](organising.md): page tree, navigation, tags, relations, visibility, recent pages
 - [Wiki health](health.md): the pages that are linked to but not written yet, those nothing refers to, and the names written without a link
 - [Connection graph](graph.md): how pages connect, around each page and for the whole wiki
+- [Import](import.md): bring in an Obsidian vault or a folder of Markdown files
 - [Maps](maps.md)
 - [Calendar](calendar.md)
 - [Campaigns and sessions](campaigns.md)

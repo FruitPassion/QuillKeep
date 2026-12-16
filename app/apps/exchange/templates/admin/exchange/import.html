@@ -1,0 +1,32 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+    <div class="wf-import">
+        {% if result %}
+            {% include "admin/exchange/_result.html" %}
+        {% elif plan %}
+            {% include "admin/exchange/_preview.html" %}
+        {% else %}
+            <p class="wf-import__intro">
+                {% blocktrans %}Bring in a world written elsewhere: an Obsidian vault, or any folder of Markdown files, sent as a ZIP archive. Folders become the tree of pages, and links written <code>[[like this]]</code> keep working. You see what would happen before anything is imported.{% endblocktrans %}
+            </p>
+            <form method="post" enctype="multipart/form-data" class="wf-form">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                {% for field in form.visible_fields %}
+                    <div class="wf-field">
+                        <label class="wf-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+                {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+                <div>
+                    <button type="submit" class="wf-btn wf-btn--primary">{% trans "Preview the import" %}</button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1477,4 +1477,4 @@ test = ["pytest", "ruff"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13,<4.0"
-content-hash = "c9f32bae58e9db17710e941538b7c58e61718ae57ecefb350fdb9d797161aa14"
+content-hash = "6b6e669d603aed9a06f7e9b241884ed96a850262652714700e43202873fa7bc6"

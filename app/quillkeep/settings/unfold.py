@@ -155,6 +155,14 @@ UNFOLD = {
                         "health.view_ignoredtitle",
                         module="health",
                     ),
+                    _item(
+                        _("Import"),
+                        "upload_file",
+                        "exchange-import",
+                        "pages.add_page",
+                        module="exchange",
+                        namespace="",
+                    ),
                 ],
             },
             {

@@ -10,32 +10,14 @@ from django.utils import translation
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET, require_POST
-from PIL import Image
 
-from core.models import MarkdownImage
-from core.utils.convert import convert_to_webp
 from core.utils.markdown import render_markdown
+from core.utils.markdown_images import MAX_IMAGE_BYTES, ImageRejected, store_upload
 from maps.models import Map
 from pages import nav, wikilinks
 from pages.models import Page
 from pages.views import page_detail
 from setup.modules import MAPS, MULTILINGUAL, is_enabled, module_required
-
-MAX_IMAGE_BYTES = 20 * 1024 * 1024
-IMAGE_FORMATS = {"PNG", "JPEG", "WEBP", "GIF"}
-
-
-def _image_format(upload: UploadedFile) -> str | None:
-    """The format of an uploaded image, or None if it is not a readable image of a known kind."""
-    try:
-        with Image.open(upload.file) as image:
-            image.verify()
-            image_format = image.format
-    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
-        return None
-    finally:
-        upload.file.seek(0)
-    return image_format if image_format in IMAGE_FORMATS else None
 
 
 @staff_member_required
@@ -52,29 +34,10 @@ def easymde_image_upload(request):
         return JsonResponse(
             {"error": _("No file received (missing 'image' key).")}, status=400
         )
-    if upload.size > MAX_IMAGE_BYTES:
-        return JsonResponse(
-            {"error": _("This image is too large (20 MB at most).")}, status=400
-        )
-    # What the file claims to be (its name, its content type) proves nothing: look at the content.
-    image_format = _image_format(upload)
-    not_an_image = JsonResponse(
-        {"error": _("This file is not a PNG, JPEG, WebP or GIF image.")}, status=400
-    )
-    if image_format is None:
-        return not_an_image
-    if image_format in ("PNG", "JPEG"):
-        try:
-            convert_to_webp(upload)
-        except (OSError, ValueError, Image.DecompressionBombError):
-            return not_an_image
-    # A GIF keeps its animation and its format; the others are WebP.
-    upload.name = MarkdownImage.filename("gif" if image_format == "GIF" else "webp")
-
-    img = MarkdownImage.objects.create(
-        file=upload,
-        uploaded_by=request.user if request.user.is_authenticated else None,
-    )
+    try:
+        img = store_upload(upload, request.user, max_bytes=MAX_IMAGE_BYTES)
+    except ImageRejected as rejected:
+        return JsonResponse({"error": str(rejected)}, status=400)
 
     return JsonResponse({"data": {"filePath": img.url}})
 

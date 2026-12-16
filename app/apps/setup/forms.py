@@ -149,6 +149,15 @@ class ConfigureForm(BaseUserCreationForm):
         help_text=_("Shows how pages connect through their links and relations."),
     )
 
+    exchange_enabled = forms.BooleanField(
+        label=_("Import and export"),
+        required=False,
+        initial=True,
+        help_text=_(
+            "Bring in a world written in Obsidian or in a folder of Markdown files."
+        ),
+    )
+
     multilingual_enabled = forms.BooleanField(
         label=_("Multilingual"),
         required=False,
@@ -177,6 +186,7 @@ class ConfigureForm(BaseUserCreationForm):
         "maps_enabled",
         "health_enabled",
         "network_enabled",
+        "exchange_enabled",
         "multilingual_enabled",
     )
 
@@ -193,6 +203,7 @@ class ConfigureForm(BaseUserCreationForm):
         "maps_enabled",
         "health_enabled",
         "network_enabled",
+        "exchange_enabled",
         "multilingual_enabled",
     )
 

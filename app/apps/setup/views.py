@@ -104,6 +104,7 @@ def configure(request):
             "maps_enabled": config.maps_enabled,
             "health_enabled": config.health_enabled,
             "network_enabled": config.network_enabled,
+            "exchange_enabled": config.exchange_enabled,
             "multilingual_enabled": config.multilingual_enabled,
         },
         locked=config.locked,
@@ -127,6 +128,7 @@ def configure(request):
             row.maps_enabled = form.cleaned_data["maps_enabled"]
             row.health_enabled = form.cleaned_data["health_enabled"]
             row.network_enabled = form.cleaned_data["network_enabled"]
+            row.exchange_enabled = form.cleaned_data["exchange_enabled"]
             row.multilingual_enabled = form.cleaned_data["multilingual_enabled"]
             row.default_language = request.session.get(LANGUAGE_SESSION_KEY, "")
             row.setup_completed_at = timezone.now()

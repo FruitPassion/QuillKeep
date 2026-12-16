@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- *Import*, in the admin under *Pages*, and `manage.py import_markdown <folder or .zip>`: bring in an
+  Obsidian vault or any folder of Markdown files. Folders become the tree of pages, `[[links]]` keep
+  working (and `[text](note.md)` links become `[[Note|text]]`), the properties give the tags, the type
+  and the other names of each page, and the images that notes show are stored as the editor's are.
+  A preview says what would be created, which links lead nowhere and which pages already exist; the
+  import is all or nothing. Pages arrive private unless you choose otherwise. It is a new optional
+  module, on by default (`ENABLE_EXCHANGE`).
 - The Markdown editor colours the text as it is written, in the light and the dark theme: headings,
   emphasis, lists, quotes, links, tables and code, plus the syntaxes of the wiki (`[[links]]`,
   `!page:` and `!map:`, image attributes, GM notes tinted from `:::gm` to `:::`). Code blocks are

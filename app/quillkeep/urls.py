@@ -25,6 +25,7 @@ from django.views.i18n import JavaScriptCatalog
 
 from accounts.invitations import accept_invitation
 from core import views
+from exchange import views as exchange_views
 from health import views as health_views
 from pages import views as pages_views
 from setup.views import healthz
@@ -78,6 +79,11 @@ def shared():
             "admin/health/unlinked-mentions/citing/<int:pk>/",
             admin.site.admin_view(health_views.citing_texts),
             name="health-citing",
+        ),
+        path(
+            "admin/exchange/import/",
+            admin.site.admin_view(exchange_views.import_pages),
+            name="exchange-import",
         ),
         path("admin/login/", redirect_to_allauth_login),
         path("admin/", admin.site.urls),

@@ -14,6 +14,7 @@ from .services import get_instance_settings
 
 CAMPAIGNS = "campaigns"
 CALENDAR = "calendar"
+EXCHANGE = "exchange"
 HEALTH = "health"
 MAPS = "maps"
 MULTILINGUAL = "multilingual"
@@ -23,6 +24,7 @@ NETWORK = "network"
 APPS = {
     CAMPAIGNS: "campaigns",
     CALENDAR: "timeline",
+    EXCHANGE: "exchange",
     HEALTH: "health",
     MAPS: "maps",
     MULTILINGUAL: "multilingual",

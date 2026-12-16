@@ -150,6 +150,7 @@ def _instance(section, config):
             (_("Maps"), config.maps_enabled),
             (_("Wiki health"), config.health_enabled),
             (_("Connection graph"), config.network_enabled),
+            (_("Import and export"), config.exchange_enabled),
             (_("Multilingual"), config.multilingual_enabled),
         )
         if on

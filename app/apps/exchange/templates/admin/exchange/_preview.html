@@ -1,0 +1,50 @@
+{% load i18n %}
+<p class="wf-import__intro">
+    {% blocktrans with pages=plan.new_pages folders=plan.new_folders images=plan.images|length %}Nothing is imported yet. This would create {{ pages }} pages, {{ folders }} folders and {{ images }} images.{% endblocktrans %}
+    {% if plan.reused_folders %}
+        {% blocktrans count count=plan.reused_folders %}One folder already exists in the wiki: its pages go inside it.{% plural %}{{ count }} folders already exist in the wiki: their pages go inside them.{% endblocktrans %}
+    {% endif %}
+    {% if plan.ignored %}
+        {% blocktrans count count=plan.ignored %}One file that is neither a note nor an image is left out.{% plural %}{{ count }} files that are neither notes nor images are left out.{% endblocktrans %}
+    {% endif %}
+</p>
+{% if plan.skipped %}
+    <h2>{% trans "Not imported: the address is taken" %}</h2>
+    <ul>
+        {% for conflict in plan.skipped %}<li>{{ conflict.title }} <code>{{ conflict.slug }}</code></li>{% endfor %}
+    </ul>
+{% endif %}
+{% if plan.renamed %}
+    <h2>{% trans "Imported under another address" %}</h2>
+    <ul>
+        {% for conflict in plan.renamed %}<li>{{ conflict.title }} <code>{{ conflict.slug }}</code></li>{% endfor %}
+    </ul>
+{% endif %}
+{% if plan.unresolved %}
+    <h2>{% blocktrans count count=plan.unresolved|length %}One link leads nowhere{% plural %}{{ count }} links lead nowhere{% endblocktrans %}</h2>
+    <p>{% trans "They will be listed in the wanted pages, ready to be written." %}</p>
+    <ul>
+        {% for name, times in plan.unresolved_list %}
+            {% if forloop.counter <= 30 %}<li>{{ name }}{% if times > 1 %} (×{{ times }}){% endif %}</li>{% endif %}
+        {% endfor %}
+    </ul>
+{% endif %}
+{% if plan.warnings %}
+    <h2>{% trans "To know" %}</h2>
+    <ul>
+        {% for warning in plan.warnings|slice:":30" %}<li>{{ warning }}</li>{% endfor %}
+    </ul>
+{% endif %}
+<form method="post" class="wf-form">
+    {% csrf_token %}
+    {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+    {{ form.under.as_hidden }}
+    {{ form.visibility.as_hidden }}
+    {{ form.on_conflict.as_hidden }}
+    <input type="hidden" name="confirm" value="1">
+    {% if too_large %}<p class="errorlist">{{ too_large_message }}</p>{% endif %}
+    <div class="wf-import__actions">
+        <a class="wf-btn" href="">{% trans "Start again" %}</a>
+        {% if not too_large %}<button type="submit" class="wf-btn wf-btn--primary">{% trans "Import now" %}</button>{% endif %}
+    </div>
+</form>

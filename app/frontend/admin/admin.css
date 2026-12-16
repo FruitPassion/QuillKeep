@@ -927,6 +927,39 @@ html.dark .wf-wanted td {
     border-color: var(--color-base-700);
 }
 
+/* Import (apps/exchange). */
+.wf-import {
+    max-width: 46rem;
+}
+.wf-import__intro {
+    margin-bottom: 1.25rem;
+}
+.wf-import h2 {
+    margin: 1.5rem 0 0.4rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+.wf-import ul {
+    margin: 0 0 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+.wf-import li {
+    margin: 0.15rem 0;
+}
+.wf-import small {
+    opacity: 0.65;
+}
+.wf-import__actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+.wf-import .errorlist {
+    color: var(--color-red-600);
+    font-size: 0.8125rem;
+}
+
 /* ------------------------------------------------------------------ page history */
 .wf-history {
     margin-bottom: 1.5rem;

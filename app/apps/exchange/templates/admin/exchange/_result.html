@@ -1,0 +1,30 @@
+{% load i18n %}
+<p class="wf-import__intro">
+    {% blocktrans with pages=result.pages folders=result.folders images=result.images %}Imported: {{ pages }} pages, {{ folders }} folders and {{ images }} images.{% endblocktrans %}
+</p>
+{% if result.skipped %}
+    <h2>{% trans "Not imported: the address is taken" %}</h2>
+    <ul>
+        {% for conflict in result.skipped %}<li>{{ conflict.title }} <code>{{ conflict.slug }}</code></li>{% endfor %}
+    </ul>
+{% endif %}
+{% if result.unresolved %}
+    <h2>{% blocktrans count count=result.unresolved|length %}One link leads nowhere{% plural %}{{ count }} links lead nowhere{% endblocktrans %}</h2>
+    <ul>
+        {% for name, times in result.unresolved_list %}
+            {% if forloop.counter <= 30 %}<li>{{ name }}{% if times > 1 %} (×{{ times }}){% endif %}</li>{% endif %}
+        {% endfor %}
+    </ul>
+{% endif %}
+{% if result.warnings %}
+    <h2>{% trans "To know" %}</h2>
+    <ul>
+        {% for warning in result.warnings|slice:":30" %}<li>{{ warning }}</li>{% endfor %}
+    </ul>
+{% endif %}
+<p class="wf-import__actions">
+    <a class="wf-btn wf-btn--primary" href="{{ page_tree }}">{% trans "See the pages" %}</a>
+    {% if first_url %}
+        <a class="wf-btn" href="{{ first_url }}">{% trans "Open the first page" %}</a>
+    {% endif %}
+</p>

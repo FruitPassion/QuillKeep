@@ -319,6 +319,14 @@ class InstanceSettings(models.Model):
             "it is hidden everywhere."
         ),
     )
+    exchange_enabled = models.BooleanField(
+        _("Import and export"),
+        default=True,
+        help_text=_(
+            "Bring in a world written elsewhere, such as an Obsidian vault. When off it is "
+            "hidden everywhere."
+        ),
+    )
     multilingual_enabled = models.BooleanField(
         _("Multilingual"),
         default=False,

@@ -578,3 +578,47 @@ class NotificationTests(ModuleTestCase):
         self.switch(campaigns_enabled=False, calendar_enabled=False)
         html = self.client.get("/fire/").content.decode()
         self.assertIn(">3</span>", html)
+
+
+class ExchangeModuleTests(ModuleTestCase):
+    """Import and export: a screen of the admin, with its entry in the menu."""
+
+    def setUp(self):
+        super().setUp()
+        self.login_admin()
+        self.url = reverse("exchange-import")
+
+    def menu_links(self):
+        groups = self.client.get(reverse("admin:index")).context["sidebar_navigation"]
+        return [
+            str(item["link"])
+            for group in groups
+            for item in group["items"]
+            if item["has_permission"]
+        ]
+
+    def test_on_by_default(self):
+        self.assertTrue(get_instance_settings().exchange_enabled)
+        self.assertEqual(self.client.get(self.url).status_code, 200)
+        self.assertIn(self.url, self.menu_links())
+
+    def test_off_it_is_gone_from_the_menu_and_answers_404(self):
+        self.switch(exchange_enabled=False)
+        self.assertEqual(self.client.get(self.url).status_code, 404)
+        self.assertEqual(self.client.post(self.url).status_code, 404)
+        self.assertNotIn(self.url, self.menu_links())
+        # The other modules and the pages are untouched.
+        self.assertEqual(self.client.get("/fire/").status_code, 200)
+        self.assertEqual(self.client.get("/campaigns/").status_code, 200)
+
+    def test_back_on_it_returns(self):
+        self.switch(exchange_enabled=False)
+        self.switch(exchange_enabled=True)
+        self.assertEqual(self.client.get(self.url).status_code, 200)
+
+    @override_settings(INSTANCE_OVERRIDES={"exchange_enabled": False})
+    def test_the_environment_wins(self):
+        self.assertEqual(self.client.get(self.url).status_code, 404)
+        self.assertEqual(
+            get_instance_settings().locked["exchange_enabled"], "ENABLE_EXCHANGE"
+        )
