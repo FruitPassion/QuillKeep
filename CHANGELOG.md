@@ -25,6 +25,11 @@ All notable changes to this project are documented here. The format follows
 - Headings in the Markdown editor keep a size close to the text, instead of growing with the
   width of the window.
 
+### Fixed
+
+- In the language menu, the language in use is ticked and highlighted: on a light page it looked
+  disabled.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

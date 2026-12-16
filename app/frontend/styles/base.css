@@ -246,6 +246,27 @@
     margin: 0 var(--space-12);
 }
 
+/* The language menu: the language in use is marked, not dimmed (which read as disabled on a light page). */
+.lang-menu a:hover,
+.lang-menu a:focus-visible {
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.lang-menu a[aria-current] {
+    font-weight: var(--weight-600);
+    color: var(--link-color);
+    background: color-mix(in srgb, var(--link-color) 12%, transparent);
+}
+
+.lang-menu__check {
+    width: 1em;
+    visibility: hidden;
+}
+
+.lang-menu a[aria-current] .lang-menu__check {
+    visibility: visible;
+}
+
 /* =====================
    Notification badge
 ===================== */
