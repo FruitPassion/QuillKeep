@@ -121,6 +121,12 @@ UNFOLD = {
                         active=_pages_active,
                     ),
                     _item(
+                        _("Page templates"),
+                        "content_copy",
+                        "pages_pagetemplate_changelist",
+                        "pages.view_pagetemplate",
+                    ),
+                    _item(
                         _("Navigation groups"),
                         "menu",
                         "pages_navgroup_changelist",

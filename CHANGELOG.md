@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Page templates: in the admin, under *Pages*, write a template (text, type, icon and tags, with its
+  translations) and start a new page from it with the *Start from a template* list at the top of the
+  *Add* form. The title, the address and the parent stay yours. The *Make a template* button on the
+  form of a page copies it into a new template to name and adjust; *Make a template from the selected
+  pages*, in the list of pages, does it for several at once.
 - Personal marks on pages: a signed-in account can mark a page as a favourite (star) or as something
   to read later (bookmark) with the buttons under its title, and finds its marked pages on the new
   *Favourites* page, linked by a star in the header. Marks are private to their owner, and a page
@@ -39,6 +44,12 @@ All notable changes to this project are documented here. The format follows
 
 - In the language menu, the language in use is ticked and highlighted: on a light page it looked
   disabled.
+
+### Upgrade notes
+
+- Accounts that are not superusers need the *Page template* permissions (*Users* or *Groups* in the
+  admin) to write templates and to use the *Make a template* button. Every account that can add
+  pages can already start a page from a template.
 
 ## [0.2.0] - 2026-12-14
 

@@ -1,20 +1,21 @@
 import json
 
 from django.contrib import admin, messages
-from django.contrib.admin.models import CHANGE, LogEntry
+from django.contrib.admin.models import ADDITION, CHANGE, LogEntry
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import models, transaction
 from django.db.models import F, Window
 from django.db.models.functions import Lag, Length
-from django.http import HttpResponseNotAllowed, JsonResponse
+from django.http import Http404, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import redirect
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
 from django.utils.formats import date_format
 from django.utils.html import format_html
+from django.utils.http import urlencode
 from django.utils.timezone import template_localtime
-from django.utils.translation import gettext
+from django.utils.translation import gettext, ngettext
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 from mptt.exceptions import InvalidMove
@@ -26,10 +27,16 @@ from unfold.widgets import UnfoldAdminTextareaWidget
 
 from core.admin import LoggedModelAdmin, MarkdownAdminMixin
 from core.widgets import IconPreviewWidget
-from multilingual.admin import TranslationAdminMixin, TranslationInlineMixin
+from multilingual.admin import (
+    TranslationAdminMixin,
+    TranslationInlineMixin,
+    field_name,
+    languages_for,
+)
+from multilingual.services import store, texts_of
 from notifications.utils import log_change as notify_change
 from pages import history
-from pages.models import NavGroup, Page, PageRevision, Relation, Tag
+from pages.models import NavGroup, Page, PageRevision, PageTemplate, Relation, Tag
 from pages.reserved import reserved_root_slugs
 
 
@@ -92,6 +99,18 @@ class PageTreeView(UnfoldModelAdminViewMixin, TemplateView):
 REVISIONS_PER_PAGE = 50
 
 
+def free_template_name(title):
+    """The title, or else "title (2)", "title (3)"... : template names are unique."""
+    limit = PageTemplate._meta.get_field("name").max_length
+    base = title[:limit]
+    name, number = base, 1
+    while PageTemplate.objects.filter(name=name).exists():
+        number += 1
+        suffix = f" ({number})"
+        name = base[: limit - len(suffix)] + suffix
+    return name
+
+
 class RelationOutInline(TranslationInlineMixin, TabularInline):
     """Relations going out of the page (the ones listed in "Relations" on the public page)."""
 
@@ -114,7 +133,10 @@ class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
     unlinked_mentions = "page"
     form = PageAdminForm
     actions_list = ["open_tree"]
+    actions_detail = ["make_template_from_page"]
+    actions = ["make_template"]
     inlines = [RelationOutInline]
+    change_form_before_template = "admin/pages/page/template_picker.html"
 
     list_display = (
         "indented_title",
@@ -192,6 +214,115 @@ class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
         return format_html(
             '<span style="padding-left:{}rem">{}</span>', obj.level * 1.25, obj.title
         )
+
+    # ------------------------------------------------------------------ templates
+
+    @staticmethod
+    def _requested_template(request):
+        """The template named by ``?template=<id>`` (``None``: no such one, or none asked)."""
+        value = request.GET.get("template", "")
+        if not value.isdigit():
+            return None
+        return PageTemplate.objects.filter(pk=int(value)).first()
+
+    def get_changeform_initial_data(self, request):
+        """A new page starts from the template asked for; what the address says wins."""
+        initial = super().get_changeform_initial_data(request)
+        template = self._requested_template(request)
+        if template is None:
+            return initial
+        filled = {
+            "content_md": template.content_md,
+            "type": template.type,
+            "icon": template.icon,
+            "tags": list(template.tags.values_list("pk", flat=True)),
+        }
+        for code, _name in languages_for(request, Page):
+            text = texts_of(template, code).get("content_md", "")
+            filled[field_name(code, "content_md")] = text
+        for name, value in filled.items():
+            initial.setdefault(name, value)
+        return initial
+
+    def add_view(self, request, form_url="", extra_context=None):
+        templates = list(PageTemplate.objects.only("pk", "name", "description"))
+        chosen = self._requested_template(request)
+        extra_context = {
+            **(extra_context or {}),
+            "page_templates": templates,
+            "selected_template": chosen.pk if chosen else None,
+        }
+        return super().add_view(request, form_url, extra_context)
+
+    @admin.action(
+        description=_("Make a template from the selected pages"),
+        permissions=["add_template"],
+    )
+    def make_template(self, request, queryset):
+        """Copies the text, type, icon and tags (and the translated texts) of each page."""
+        made = []
+        with transaction.atomic():  # all the templates, or none
+            for page in queryset.prefetch_related("tags"):
+                template = PageTemplate.objects.create(
+                    name=free_template_name(page.title),
+                    content_md=page.content_md,
+                    type=page.type,
+                    icon=page.icon,
+                )
+                template.tags.set(page.tags.all())
+                for code, _name in languages_for(request, Page):
+                    texts = texts_of(page, code)
+                    store(
+                        template,
+                        code,
+                        {
+                            "name": texts.get("title", ""),
+                            "content_md": texts.get("content_md", ""),
+                        },
+                    )
+                LogEntry.objects.log_actions(
+                    user_id=request.user.pk,
+                    queryset=[template],
+                    action_flag=ADDITION,
+                    change_message=gettext("Made from the page « %(title)s ».")
+                    % {"title": page.title},
+                    single_object=True,
+                )
+                made.append(template)
+        if len(made) == 1:
+            self.message_user(
+                request,
+                _("The template « %(name)s » was made: adjust it here.")
+                % {"name": made[0].name},
+            )
+            return redirect("admin:pages_pagetemplate_change", made[0].pk)
+        self.message_user(
+            request,
+            ngettext(
+                "%(count)d template was made.",
+                "%(count)d templates were made.",
+                len(made),
+            )
+            % {"count": len(made)},
+        )
+        return None
+
+    @action(
+        description=_("Make a template"),
+        icon="content_copy",
+        permissions=["pages.add_pagetemplate"],
+    )
+    def make_template_from_page(self, request, object_id):
+        """The button of the page: opens the form of a new template filled in from this page,
+        to name and adjust before saving (nothing is created by this click)."""
+        if not Page.objects.filter(pk=object_id).exists():
+            raise Http404
+        return redirect(
+            f"{reverse('admin:pages_pagetemplate_add')}?{urlencode({'from_page': object_id})}"
+        )
+
+    def has_add_template_permission(self, request):
+        return request.user.has_perm("pages.add_pagetemplate")
 
     # ------------------------------------------------------------------ history
 
@@ -472,6 +603,46 @@ class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
             )
             if first_root:
                 node.move_to(first_root, "left")
+
+
+@admin.register(PageTemplate)
+class PageTemplateAdmin(TranslationAdminMixin, MarkdownAdminMixin, ModelAdmin):
+    list_display = ("name", "type", "updated_at")
+    list_filter = ("type",)
+    search_fields = ("name", "description", "content_md")
+    filter_horizontal = ("tags",)
+    fieldsets = (
+        (None, {"fields": ("name", "description", "type", "icon", "tags")}),
+        (_("Content (Markdown)"), {"fields": ("content_md",)}),
+    )
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name == "icon":
+            kwargs["widget"] = IconPreviewWidget
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+    def get_changeform_initial_data(self, request):
+        """``?from_page=<id>`` (the button of a page): a new template starts as a copy of it."""
+        initial = super().get_changeform_initial_data(request)
+        value = request.GET.get("from_page", "")
+        page = Page.objects.filter(pk=value).first() if value.isdigit() else None
+        # Copying a page is reading it: not for an account that may not see pages.
+        if page is None or not request.user.has_perm("pages.view_page"):
+            return initial
+        filled = {
+            "name": free_template_name(page.title),
+            "content_md": page.content_md,
+            "type": page.type,
+            "icon": page.icon,
+            "tags": list(page.tags.values_list("pk", flat=True)),
+        }
+        for code, _name in languages_for(request, PageTemplate):
+            texts = texts_of(page, code)
+            filled[field_name(code, "name")] = texts.get("title", "")
+            filled[field_name(code, "content_md")] = texts.get("content_md", "")
+        for name, val in filled.items():
+            initial.setdefault(name, val)
+        return initial
 
 
 @admin.register(Relation)

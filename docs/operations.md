@@ -85,6 +85,10 @@ for their publication, and their history gives when their text last changed. Not
 It also makes the thumbnails of the existing maps, shown in the list of the [maps](maps.md). Nothing
 to run.
 
+When updating to the version that brings [page templates](writing-pages.md#templates), give the
+*Page template* permissions to the groups that write them (*Groups* in the admin): the update does
+not add them to any group, and only superusers have them until then.
+
 ## Instance status
 
 *Instance status* in the admin (same permission as *Instance settings*) shows the version, database

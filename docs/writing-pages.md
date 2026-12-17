@@ -20,6 +20,34 @@ A page **without any text** is shown as a folder: the list of its sub-pages.
 
 The page whose slug is `home`, at the root of the tree, is the home page of the wiki.
 
+## Templates
+
+A template is the starting point of a kind of page that comes back often (a character, a place, a
+session report): its text, type, icon and tags. *Pages* > *Page templates* > *Add*: give it a name,
+a description (shown in the list), and write its text like any page, with the headings you want to
+find in every page of that kind. GM notes work, and so do the translations when the wiki has
+[several languages](multilingual.md).
+
+To use one, open *Pages* > *Add* and choose it in *Start from a template*, at the top of the form.
+The form is filled in with the text, the type, the icon, the tags and the translated texts of the
+template; the title, the address and the parent are never taken from it, and what you had already
+typed in them is kept. Choose the template before writing: changing it reloads the form. A page
+made this way is an ordinary page, and later changes to the template do not reach it.
+
+![The add form, started from a template](images/page-templates.webp)
+
+To turn a page you already like into a template, open it in the admin and press *Make a template*
+at the top of its form: the form of a new template opens, filled in with the text, type, icon, tags
+and translations of the page, ready to be named and adjusted. Nothing is created until you save.
+*Make a template from the selected pages*, in the list of pages, does the same for several pages at
+once and creates the templates straight away.
+
+Whoever can add pages can start from any template. Writing templates, and the *Make a template*
+buttons, need the *Page template* permissions, which superusers have and which can be given to a
+group.
+
+A template is not a page: it is not in the tree, the search, the links or the recent pages.
+
 ## Links between pages
 
 ```markdown

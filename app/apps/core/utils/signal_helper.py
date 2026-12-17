@@ -7,6 +7,7 @@ MARKDOWN_FIELDS = {
     "Page": ["content_md"],
     "Session": ["content_md"],
     "CalendarEntry": ["description_md"],
+    "PageTemplate": ["content_md"],
     "PageRevision": ["content_md"],  # with its translations, see revision_markdown
 }
 

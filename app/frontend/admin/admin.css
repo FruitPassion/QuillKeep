@@ -1051,3 +1051,12 @@ html.dark .wf-diff ins {
     background: #166534;
     color: #fff;
 }
+
+/* ------------------------------------------------------------------ page templates */
+.wf-template-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 24rem;
+    margin-bottom: 1.5rem;
+}

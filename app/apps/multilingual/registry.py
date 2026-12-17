@@ -18,6 +18,9 @@ class Spec:
 
 REGISTRY: dict[str, Spec] = {
     "pages.page": Spec(("title", "content_md"), primary="content_md"),
+    "pages.pagetemplate": Spec(
+        ("name", "description", "content_md"), primary="content_md"
+    ),
     "pages.tag": Spec(("name", "description"), primary="name"),
     "pages.navgroup": Spec(("name",)),
     "pages.relation": Spec(("description",)),

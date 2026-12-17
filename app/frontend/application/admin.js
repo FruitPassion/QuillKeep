@@ -34,6 +34,10 @@ async function boot() {
         (await import('../admin/map-markers-editor.js')).initMapEditor();
     }
 
+    if (document.querySelector('[data-template-select]')) {
+        (await import('../admin/page-template-picker.js')).initTemplatePicker();
+    }
+
     if (document.querySelector('[data-page-tree]')) {
         (await import('../admin/page-tree.js')).initPageTree();
     }

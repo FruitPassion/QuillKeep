@@ -20,7 +20,7 @@ from core.utils.admin_helper import (
 from core.widgets import MarkdownEditorWidget
 from multilingual.models import Translation
 from notifications.utils import log_change
-from pages.models import Page, PageRevision
+from pages.models import Page, PageRevision, PageTemplate
 from setup.modules import HEALTH, is_enabled
 from timeline.models import CalendarEntry
 
@@ -294,6 +294,9 @@ class MarkdownImageAdmin(ModelAdmin):
 
         created_usages += scan_model_markdown(Page, ["content_md"])
         scanned_objects += Page.objects.count()
+
+        created_usages += scan_model_markdown(PageTemplate, ["content_md"])
+        scanned_objects += PageTemplate.objects.count()
 
         created_usages += scan_model_markdown(Session, ["content_md"])
         scanned_objects += Session.objects.count()

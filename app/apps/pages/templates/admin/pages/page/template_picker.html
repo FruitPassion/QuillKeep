@@ -1,0 +1,23 @@
+{% load i18n %}
+{% comment %}
+    Unfold's change_form_before_template of the page form: shown on the add form only, and only
+    while there are templates. Driven by frontend/admin/page-template-picker.js, which reloads the
+    form with ?template=<id>, keeping the title, the address and the parent already typed.
+{% endcomment %}
+{% if page_templates %}
+    <div class="wf-template-picker" data-template-picker>
+        <label class="wf-label" for="wf-template-select">{% trans "Start from a template" %}</label>
+        <select id="wf-template-select"
+                class="wf-input wf-template-picker__select"
+                data-template-select>
+            <option value="">{% trans "Blank page" %}</option>
+            {% for template in page_templates %}
+                <option value="{{ template.pk }}"
+                        {% if template.pk == selected_template %}selected{% endif %}
+                        {% if template.description %}title="{{ template.description }}"{% endif %}>
+                    {{ template.name }}{% if template.description %} — {{ template.description|truncatechars:70 }}{% endif %}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+{% endif %}

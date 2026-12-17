@@ -358,6 +358,55 @@ class Page(MPTTModel):
         return False
 
 
+class PageTemplate(models.Model):
+    """A starting point for new pages: the text, type, icon and tags a new page begins with.
+
+    Not a page: it has no place in the tree, nor in the search, the links or the recent pages.
+    """
+
+    name = models.CharField(max_length=100, unique=True, verbose_name=_("Name"))
+    description = models.TextField(
+        blank=True,
+        default="",
+        help_text=_("Says what the template is for, in the list of templates."),
+        verbose_name=_("Description"),
+    )
+    content_md = models.TextField(
+        blank=True, default="", verbose_name=_("Content (Markdown)")
+    )
+    type = models.CharField(
+        max_length=20,
+        choices=Page.TYPE_CHOICES,
+        default=Page.TYPE_GENERIC,
+        verbose_name=_("Type"),
+    )
+    icon = models.CharField(
+        max_length=50,
+        blank=True,
+        help_text=_(
+            "From the RPG-Awesome list (e.g., 'ra-dragon') or FontAwesome (e.g., 'fa-solid fa-dragon')"
+        ),
+        verbose_name=_("Icon"),
+    )
+    tags = models.ManyToManyField(
+        Tag, blank=True, related_name="templates", verbose_name=_("Tags")
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_("Created at"))
+    updated_at = models.DateTimeField(auto_now=True, verbose_name=_("Updated at"))
+
+    objects = TranslatableManager()
+
+    class Meta:
+        base_manager_name = "objects"
+        verbose_name = _("Page template")
+        verbose_name_plural = _("Page templates")
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+
 class PageRevision(models.Model):
     """The texts of a page as they were once saved (see pages.history)."""
 
