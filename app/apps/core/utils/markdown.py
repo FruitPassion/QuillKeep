@@ -5,7 +5,7 @@ import xml.etree.ElementTree as etree
 from html import escape
 from html.parser import HTMLParser
 
-import bleach
+import nh3
 from django.core.cache import cache as django_cache
 from django.utils.translation import gettext
 from markdown import Markdown
@@ -293,6 +293,58 @@ class _MapProcessor(InlineProcessor):
         return _map_html(self.md, m.group(1)), m.start(0), m.end(0)
 
 
+# ---------------------------------------------------------------- bare addresses
+#
+# "https://example.org" and "www.example.org" written in a text become links; "readme.md" or
+# "node.js" do not (a dotted name is not an address). Written in code, they stay as they are.
+_BARE_ADDRESS = rf"(?<![\w/@.=\"'>-])((?i:https?://|www\.)[^\s<>\"{STX}\x03]+)"
+# What ends a sentence rather than an address, and the brackets it does not close.
+_ADDRESS_END = ".,;:!?*_~'"
+_ADDRESS_BRACKETS = {")": "(", "]": "["}
+
+
+def _end_of_address(address: str) -> str:
+    while address:
+        last = address[-1]
+        opening = _ADDRESS_BRACKETS.get(last)
+        if last in _ADDRESS_END or (
+            opening and address.count(last) > address.count(opening)
+        ):
+            address = address[:-1]
+        else:
+            break
+    return address
+
+
+class _AutolinkProcessor(InlineProcessor):
+    ANCESTOR_EXCLUDES = ("a",)
+
+    def handleMatch(self, m, data):
+        # (A link written in HTML: its text is not one more link.)
+        before = data[: m.start(0)]
+        if before.rfind("<a ") > before.rfind("</a>"):
+            return None, None, None
+        address = _end_of_address(m.group(1))
+        host = address.split("://", 1)[-1]
+        if host.lower().startswith("www."):
+            host = host[4:]
+        if not host or host[0] in "/?#:":
+            return None, None, None
+        element = etree.Element(
+            "a", {"href": address if "://" in address else f"https://{address}"}
+        )
+        element.text = AtomicString(address)
+        return element, m.start(0), m.start(0) + len(address)
+
+
+class _AutolinkExtension(Extension):
+    def extendMarkdown(self, md):
+        # After the links, the images and <https://...> (120), before the raw HTML and the emphasis.
+        md.inlinePatterns.register(
+            _AutolinkProcessor(_BARE_ADDRESS, md), "bare_address", 115
+        )
+
+
 class _ShortcodeExtension(Extension):
     def extendMarkdown(self, md):
         self.md = md
@@ -336,6 +388,7 @@ def _extensions(gm_notes: bool):
         _GMAdmonitionExtension(gm_notes),
         _WikilinkExtension(),
         _ShortcodeExtension(),
+        _AutolinkExtension(),
     ]
 
 
@@ -403,54 +456,68 @@ def plain_text(md_text: str) -> str:
     return unescape(strip_tags(render_markdown(md_text or "")))
 
 
-_ALLOWED_TAGS = bleach.sanitizer.ALLOWED_TAGS.union(
+_ALLOWED_TAGS = frozenset(
     {
-        "p",
-        "pre",
+        "a",
+        "abbr",
+        "acronym",
+        "b",
+        "blockquote",
         "code",
-        "span",
+        "details",
+        "div",
+        "em",
         "h1",
         "h2",
         "h3",
         "h4",
         "h5",
         "h6",
-        "table",
-        "thead",
-        "tbody",
-        "tr",
-        "th",
-        "td",
-        "ul",
-        "ol",
-        "li",
-        "i",
-        "blockquote",
         "hr",
+        "i",
         "img",
-        "details",
+        "li",
+        "ol",
+        "p",
+        "pre",
+        "span",
+        "strong",
         "summary",
-        "div",
+        "table",
+        "tbody",
+        "td",
+        "th",
+        "thead",
+        "tr",
+        "ul",
     }
 )
 
-
-def _is_missing_mark(tag: str, name: str, value: str) -> bool:
-    return name == "class" and value in ("map-missing", "image-missing")
-
-
+# What a tag may carry. Nothing else passes: no ``style``, no ``on*``, no unknown ``data-*``.
 _ALLOWED_ATTRS = {
-    **bleach.sanitizer.ALLOWED_ATTRIBUTES,
+    "abbr": {"title"},
+    "acronym": {"title"},
     # What "[[Page#Heading]]" and the table of contents point to.
-    **{f"h{level}": ["id"] for level in range(1, 7)},
-    "span": _is_missing_mark,
+    **{f"h{level}": {"id"} for level in range(1, 7)},
+    # The class is checked by ``_attribute_filter``.
+    "span": {"class"},
     "img": {"src", "alt", "title", "class", "width", "height", "loading", "decoding"},
-    "a": ["href", "title", "target", "rel", "class", "data-page-id"],
-    "p": ["data-gm-label"],
-    "i": ["class", "aria-hidden"],
-    "div": ["id", "class"]
-    + [f"data-{k}" for k in ["map", "lat", "lng", "zoom", "geojson", "error"]],
+    "a": {"href", "title", "target", "rel", "class", "data-page-id"},
+    "p": {"data-gm-label"},
+    "i": {"class", "aria-hidden"},
+    "div": {"id", "class"}
+    | {f"data-{k}" for k in ["map", "lat", "lng", "zoom", "geojson", "error"]},
 }
+# A link may lead to a page of the wiki, to the web or to a mail address; not to a script.
+_URL_SCHEMES = {"http", "https", "mailto"}
+# The only classes of a <span>: the marks of a link or an image that points nowhere.
+_MISSING_MARKS = {"map-missing", "image-missing"}
+
+
+def _attribute_filter(tag: str, name: str, value: str) -> str | None:
+    if tag == "span" and name == "class" and value not in _MISSING_MARKS:
+        return None
+    return value
 
 
 def lazy_image_html(html_text: str) -> str:
@@ -462,15 +529,15 @@ def lazy_image_html(html_text: str) -> str:
 
 
 def lazy_link_html(html_text: str) -> str:
-    """Opens the external links in a new tab. Links to pages (found or not) and to a heading of
-    the same page are left alone."""
+    """Opens the external links in a new tab and tells the search engines not to follow them.
+    Links to pages (found or not) and to a heading of the same page are left alone."""
     pattern = (
         r'<a(?![^>]*\bclass="[^"]*\bwikilink\b[^"]*")'
         r'([^>]*?)href="(?!#)([^"]+)"([^>]*?)>'
     )
     replacement = (
         r'<a\1href="\2" class="external-link" target="_blank" '
-        r'rel="noopener noreferrer"\3>'
+        r'rel="noopener noreferrer nofollow"\3>'
     )
     html = re.sub(pattern, replacement, html_text)
     html = re.sub(
@@ -580,16 +647,22 @@ def _render(md_text: str, gm_notes: bool, source: int | None = None) -> str:
     html = lazy_image_html(html)
     html = lazy_link_html(html)
 
-    cleaned = bleach.clean(
+    return nh3.clean(
         html,
-        tags=_ALLOWED_TAGS.union({"a"}),
+        tags=_ALLOWED_TAGS,
+        clean_content_tags={"script", "style"},
         attributes=_ALLOWED_ATTRS,
-        strip=True,
+        attribute_filter=_attribute_filter,
+        strip_comments=True,
+        link_rel=None,  # ``rel`` is allowed above, set by ``lazy_link_html``
+        url_schemes=_URL_SCHEMES,
     )
-    return bleach.linkify(cleaned)
 
 
 RENDER_TTL = 86400
+# Part of the key of a kept result. Bump it when the HTML of a text changes without the text
+# changing (another sanitiser, a new rule): the old results are then never served again.
+RENDER_VERSION = "md2"
 
 
 def render_markdown(
@@ -617,7 +690,7 @@ def render_markdown(
         is_enabled(MAPS)
     )  # the setting can change with the environment, not only a save
     key = (
-        f"md:{versions.links.get()}:{render_key()}:{maps}:{int(gm_notes)}:"
+        f"{RENDER_VERSION}:{versions.links.get()}:{render_key()}:{maps}:{int(gm_notes)}:"
         f"{source or ''}:{digest}"
     )
     html = django_cache.get(key)

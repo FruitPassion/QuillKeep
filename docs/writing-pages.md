@@ -85,6 +85,15 @@ The older form, `!page:Label:slug`, still works.
 A title written without brackets is not a link: the editor lists these
 [unlinked mentions](health.md#unlinked-mentions) and links them for you.
 
+### Links to the web
+
+`[text](https://example.org)` links to another site, and so does an address written alone: one that
+starts with `https://`, `http://` or `www.` becomes a link by itself. A name with a dot but no start
+(`readme.md`, `example.com`) is left as text. Links to other sites open in a new tab and carry
+`rel="nofollow"`; links between pages do not. The HTML a text may hold is limited to what the wiki
+uses: scripts, styles, event attributes (`onclick`) and addresses other than `http`, `https` and
+`mailto` are removed when the page is shown.
+
 ### Mentioned in
 
 Below a page or a folder, *Mentioned in* lists the pages whose text links to it, and *Sessions*

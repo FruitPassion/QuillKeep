@@ -23,7 +23,7 @@ The exact versions and licenses are in `app/package-lock.json`.
 [Django](https://www.djangoproject.com/) (BSD-3-Clause),
 [django-unfold](https://github.com/unfoldadmin/django-unfold) (MIT),
 [django-allauth](https://allauth.org/) (MIT), django-mptt,
-django-colorfield, django-vite, django-environ, Markdown, bleach, Pygments,
+django-colorfield, django-vite, django-environ, Markdown, nh3, Pygments,
 gunicorn, redis-py and hiredis (the client of the cache) and their dependencies. Versions and hashes are in `poetry.lock`; each package carries
 its own license.
 

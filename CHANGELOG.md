@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- A web address written alone in a page becomes a link only when it starts with `https://`,
+  `http://` or `www.`. A name such as `readme.md` or `example.com` is no longer turned into a link
+  to a site that does not exist.
+- Only links to other sites ask search engines not to follow them (`rel="nofollow"`); links between
+  pages no longer do.
+- The text of a `<script>` or `<style>` block written in a page is no longer shown: it is removed
+  with its tags.
+
+### Security
+
+- The HTML of the pages is cleaned by nh3, which is maintained, instead of bleach, which is not
+  anymore. Pages render faster (up to three times on a long page), and so does the live preview of the editor.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

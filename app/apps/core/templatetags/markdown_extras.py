@@ -25,7 +25,7 @@ def page_markdown(page, request=None):
     html = render_markdown(
         page.content_md or "", gm_notes=can_see_gm_notes(user), source=page.pk
     )
-    return mark_safe(html)  # cleaned by bleach
+    return mark_safe(html)  # cleaned by nh3 (see core.utils.markdown)
 
 
 @register.filter(name="plain_text")

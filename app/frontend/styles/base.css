@@ -1458,7 +1458,7 @@ a.external-link {
    `!!! gm` in the Markdown renders as <div class="admonition gm">. Only game masters receive it
    (see core.utils.markdown). It has to look like a note the table must not read aloud: tinted
    with the accent of the instance, dashed frame, a crossed-out eye and a label. The title is the
-   first <p> (bleach drops its class). */
+   first <p> (the sanitiser drops its class). */
 .admonition.gm {
     position: relative;
     margin: var(--space-24, 1.5rem) 0;
