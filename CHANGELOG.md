@@ -38,6 +38,12 @@ All notable changes to this project are documented here. The format follows
   anymore. Pages render faster (up to three times on a long page), and so does the live preview of
   the editor.
 
+### Performance
+
+- Pages are faster for signed-in members, and a server serves about twice as many of them: what
+  links to a page and the sessions that mention it are kept instead of being looked up on every
+  visit, and unlinked mentions are only counted for staff, the only ones who can fix them.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

@@ -36,5 +36,8 @@ links = Version("links:version")
 # dates (see network.graph).
 graph = Version("graph:version")
 
+# Which sessions link to which page (see campaigns.links).
+session_links = Version("campaigns:session-links")
+
 # The titles whose mentions are not reported (see health.mentions).
 ignored_titles = Version("health:ignored")

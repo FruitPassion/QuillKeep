@@ -1,7 +1,13 @@
+from django.core.cache import cache
 from django.http import Http404
 from django.utils.translation import gettext_lazy as _
 
-from pages.models import Page
+from core import versions
+from pages import access
+from pages.models import Page, PageLink
+
+_TTL = 3600
+_local = (None, None)  # (key, index) of this worker
 
 
 def resolve_page_by_path_for_user(path: str, user) -> Page:
@@ -27,15 +33,50 @@ def resolve_page_by_path_for_user(path: str, user) -> Page:
 
 def pages_mentioning(page: Page, user) -> list[Page]:
     """The published pages whose text links to ``page``, by title, those ``user`` may read."""
-    # Under an unpublished page the address answers 404: its title must not show either.
-    found = (
-        Page.objects.reachable()
-        .filter(outgoing_links__to_page=page)
-        .exclude(pk=page.pk)
-        .defer("content_md")
-        .distinct()
-    )
+    visible = access.visible_page_ids(user)
+    found = [pk for pk in _linked_from().get(page.pk, ()) if pk in visible]
+    if not found:  # most pages: no query
+        return []
     return sorted(
-        (other for other in found if other.has_access(user)),
+        Page.objects.filter(pk__in=found).defer("content_md"),
         key=lambda other: other.title.casefold(),
     )
+
+
+def _linked_from() -> dict[int, tuple[int, ...]]:
+    """For each page, the pages whose text links to it. Read for the whole wiki at once (two
+    queries) and kept, in the shared cache and in each worker, under the versions of the pages
+    (``pages.access``) and of the links (``core.versions.graph``)."""
+    global _local
+    key = f"backlinks:{access.version()}:{versions.graph.get()}"
+    if _local[0] == key:
+        return _local[1]
+    found = cache.get(key)
+    if found is None:
+        found = _build_linked_from()
+        cache.set(key, found, _TTL)
+    _local = (key, found)
+    return found
+
+
+def _build_linked_from() -> dict[int, tuple[int, ...]]:
+    # Under an unpublished page the address answers 404: such a page is nobody's backlink.
+    # Parents come before their children.
+    reachable = set()
+    rows = Page.objects.order_by("tree_id", "lft").values_list(
+        "pk", "parent_id", "is_published"
+    )
+    for pk, parent_id, published in rows:
+        if published and (parent_id is None or parent_id in reachable):
+            reachable.add(pk)
+    found: dict = {}
+    links = (
+        PageLink.objects.exclude(to_page=None)
+        .values_list("from_page_id", "to_page_id")
+        .order_by()
+        .distinct()
+    )
+    for source, target in links:
+        if source != target and source in reachable:
+            found.setdefault(target, []).append(source)
+    return {target: tuple(sources) for target, sources in found.items()}

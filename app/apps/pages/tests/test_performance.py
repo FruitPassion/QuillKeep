@@ -84,6 +84,38 @@ class QueriesDoNotGrowWithTheWikiTests(TestCase):
         self.assertEqual(small["member"], big["member"])
         self.assertLess(big["anonymous"], 15)
 
+    def test_what_links_to_a_page_is_kept(self):
+        """The pages and sessions that link to a page, and whether a reader who is not staff may
+        fix its unlinked mentions, cost no query once kept."""
+        url = self.add("Lonely", None, "Nobody links here.").get_absolute_url()
+        self.grow(3)
+        self.client.force_login(self.member)
+        self.client.get(url)
+        with CaptureQueriesContext(connection) as queries:
+            self.assertEqual(self.client.get(url).status_code, 200)
+        sql = " ".join(query["sql"] for query in queries)
+        for table in ("pages_pagelink", "campaigns_sessionlink", "auth_permission"):
+            self.assertNotIn(table, sql)
+
+    def test_the_settings_are_read_once_per_request(self):
+        from django.core.cache import cache
+
+        url = self.root.get_absolute_url()
+        self.client.get(url)
+        asked = []
+        real = cache.get
+
+        def counting(key, *args, **kwargs):
+            asked.append(key)
+            return real(key, *args, **kwargs)
+
+        cache.get = counting
+        try:
+            self.client.get(url)
+        finally:
+            del cache.get
+        self.assertEqual(asked.count("instance:version"), 1)
+
     def test_the_sidebar_sends_the_open_branch_only(self):
         self.grow(7)
         read = self.add("Deep leaf", Page.objects.get(slug="child-0"))

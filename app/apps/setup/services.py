@@ -3,6 +3,7 @@
 Also the first-start state: has the setup been done, and the token that protects it.
 """
 
+import contextvars
 import secrets
 import time
 from dataclasses import dataclass, field
@@ -316,24 +317,55 @@ def _build() -> InstanceConfig:
 _VERSION_KEY = "instance:version"
 _local: dict = {}
 
+# A request reads the version once, though the middlewares, the context processor and every test
+# of a module ask for the configuration (``SetupRequiredMiddleware`` opens this memory; outside a
+# request there is none).
+_memo: contextvars.ContextVar[dict | None] = contextvars.ContextVar(
+    "instance_memo", default=None
+)
+
 
 def _config_version() -> int:
+    memo = _memo.get()
+    if memo is not None and "version" in memo:
+        return memo["version"]
     version = cache.get(_VERSION_KEY)
     if version is None:
         version = time.time_ns()
         if not cache.add(_VERSION_KEY, version, None):
             version = cache.get(_VERSION_KEY) or version
+    if memo is not None:
+        memo["version"] = version
     return version
+
+
+def _forget_version() -> None:
+    if (memo := _memo.get()) is not None:
+        memo.clear()
+
+
+def remember_for_the_request():
+    """Opens the memory of the version for one request; returns what ``forget`` takes."""
+    return _memo.set({})
+
+
+def forget(token) -> None:
+    _memo.reset(token)
 
 
 def invalidate_instance_config(**kwargs) -> None:
     """The settings (or what they are made of) have changed: build the configuration again."""
     cache.set(_VERSION_KEY, time.time_ns(), None)
     _local.clear()
+    _forget_version()
     # Once more when the change is committed: a worker that read the old row in between must not
     # keep it under the new version.
     transaction.on_commit(
-        lambda: (cache.set(_VERSION_KEY, time.time_ns(), None), _local.clear())
+        lambda: (
+            cache.set(_VERSION_KEY, time.time_ns(), None),
+            _local.clear(),
+            _forget_version(),
+        )
     )
 
 
@@ -345,6 +377,7 @@ def settings_changed(**kwargs) -> None:
     global _settings_epoch
     _settings_epoch += 1
     _local.clear()
+    _forget_version()
 
 
 def _cached_build() -> InstanceConfig:

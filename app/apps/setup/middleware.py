@@ -19,7 +19,7 @@ from django.utils.http import urlencode
 from multilingual import context as content_language
 
 from .languages import browser_language, detect_setup_language
-from .services import get_instance_settings
+from .services import forget, get_instance_settings, remember_for_the_request
 
 
 class SetupRequiredMiddleware:
@@ -36,12 +36,18 @@ class SetupRequiredMiddleware:
         return path.startswith(("/setup/", "/healthz", "/i18n/", settings.STATIC_URL))
 
     def __call__(self, request):
-        if (
-            not self._exempt(request.path_info)
-            and not get_instance_settings(request).setup_complete
-        ):
-            return redirect("setup:welcome")
-        return self.get_response(request)
+        # The first of the middlewares of the project: what follows reads the version of the
+        # settings once (see ``setup.services``).
+        token = remember_for_the_request()
+        try:
+            if (
+                not self._exempt(request.path_info)
+                and not get_instance_settings(request).setup_complete
+            ):
+                return redirect("setup:welcome")
+            return self.get_response(request)
+        finally:
+            forget(token)
 
 
 class LanguageMiddleware(LocaleMiddleware):

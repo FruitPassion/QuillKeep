@@ -65,6 +65,19 @@ class PagesMentioningTests(BacklinkTestCase):
         self.assertEqual(self.pages(), [])
         self.assertEqual(self.pages(self.staff), ["Secret"])
 
+    def test_what_changes_after_the_links_were_read(self):
+        tavern = make("Tavern", "[[Baron]]")
+        self.assertEqual(self.pages(), ["Tavern"])  # the links of the wiki are now kept
+        make("Abbey", "[[Baron]]")
+        self.assertEqual(self.pages(), ["Abbey", "Tavern"])
+        tavern.is_published = False
+        tavern.save()
+        self.assertEqual(self.pages(), ["Abbey"])
+        tavern.is_published = True
+        tavern.content_md = "No link any more."
+        tavern.save()
+        self.assertEqual(self.pages(), ["Abbey"])
+
     def test_a_link_in_a_gm_note_is_nobody_s_backlink(self):
         make("Tavern", ":::gm\n[[Baron]]\n:::\n")
         self.session("!!! gm\n    [[Baron]]\n")
@@ -82,6 +95,16 @@ class SessionsMentioningTests(BacklinkTestCase):
         self.session("!page:him:baron", title="Plot twist", campaign=hidden)
         self.assertEqual(self.sessions(), ["Arrival"])
         self.assertEqual(sorted(self.sessions(self.staff)), ["Arrival", "Plot twist"])
+
+    def test_what_changes_after_the_sessions_were_read(self):
+        self.assertEqual(self.sessions(), [])  # nothing links to the page: kept as such
+        session = self.session("[[Baron]] arrives.", title="Arrival")
+        self.assertEqual(self.sessions(), ["Arrival"])
+        session.content_md = "He left."
+        session.save()
+        self.assertEqual(self.sessions(), [])
+        self.session("[[Baron]] is back.", title="Return").delete()
+        self.assertEqual(self.sessions(), [])
 
     def test_readable_campaigns_agree_with_has_access(self):
         member = User.objects.create_user("member", password="x")

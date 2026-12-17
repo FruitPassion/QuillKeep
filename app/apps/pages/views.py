@@ -26,8 +26,11 @@ from timeline.utils import label_entries
 
 def _unlinked_mentions(page, request) -> int:
     """How many pages the text names without linking to them, for whoever can link them."""
+    # The count leads to the admin: staff only. Tested first, as it costs nothing, while asking
+    # for a permission loads all those of the visitor (two queries).
     if not (
-        is_enabled(HEALTH, request)
+        request.user.is_staff
+        and is_enabled(HEALTH, request)
         and request.user.has_perm("pages.change_page")
         and page.can_edit(request.user)
     ):
