@@ -1,6 +1,6 @@
 [project]
 name = "quillkeep"
-version = "0.2.0"
+version = "0.3.0"
 description = "Self-hosted wiki for tabletop role-playing worlds: pages, campaigns, maps and calendars."
 license = "AGPL-3.0-or-later"
 authors = [
