@@ -177,6 +177,19 @@ class ImportScreenTests(ExchangeCase):
         self.assertEqual(len(list(views._folder().glob("*.zip"))), 1)
         self.assertNotIn(kept[0], list(views._folder().glob("*.zip")))
 
+    def test_an_account_keeps_one_archive_at_a_time(self):
+        other = get_user_model().objects.create_user("other", "o@example.com", "pw")
+        theirs = views._kept(other, "a" * 32)
+        theirs.write_bytes(b"PK")
+        self.addCleanup(
+            theirs.unlink, missing_ok=True
+        )  # the folder is shared by the tests
+        self.preview()
+        self.preview()
+        mine = list(views._folder().glob(f"{self.root.pk}-*.zip"))
+        self.assertEqual(len(mine), 1)
+        self.assertTrue(theirs.exists())  # nobody else's is touched
+
     def test_whoever_may_not_add_pages_may_not_import(self):
         staff = User.objects.create_user("staff", "s@example.com", "pw", is_staff=True)
         self.client.force_login(staff)
@@ -270,3 +283,17 @@ class WebLimitTests(ExchangeCase):
             forced = self.post(token=token, confirm="1")
         self.assertContains(forced, "import_markdown command")
         self.assertFalse(Page.objects.exists())
+
+    def test_a_vault_with_too_many_images_is_not_imported_from_here(self):
+        files = {"A.md": b"![[a.png]] ![[b.png]]", "a.png": png(), "b.png": png()}
+        with mock.patch.object(views, "MAX_WEB_IMAGES", 1):
+            response = self.post(archive=archive(files))
+            self.assertContains(response, "import_markdown command")
+            self.assertNotContains(response, "Import now")
+            token = response.context["form"]["token"].value()
+            forced = self.post(token=token, confirm="1")
+        self.assertContains(forced, "import_markdown command")
+        self.assertFalse(Page.objects.exists())
+
+    def test_the_largest_archive_is_the_one_the_gateway_lets_through(self):
+        self.assertEqual(views.MAX_ARCHIVE_BYTES, 20 * 1024 * 1024)

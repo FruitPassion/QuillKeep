@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 11:58+0100\n"
+"POT-Creation-Date: 2026-12-17 12:10+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -217,7 +217,7 @@ msgid "Info"
 msgstr "Info"
 
 #: apps/campaigns/admin.py:55 apps/campaigns/models.py:106
-#: apps/pages/admin.py:183 apps/pages/admin.py:616 apps/pages/models.py:156
+#: apps/pages/admin.py:183 apps/pages/admin.py:619 apps/pages/models.py:156
 #: apps/pages/models.py:375 apps/pages/models.py:421
 msgid "Content (Markdown)"
 msgstr "Contenu (Markdown)"
@@ -588,7 +588,7 @@ msgstr "Carte introuvable : %(slug)s"
 msgid "The map could not be loaded."
 msgstr "La carte n'a pas pu être chargée."
 
-#: apps/core/utils/markdown_images.py:81 apps/exchange/markdown_import.py:715
+#: apps/core/utils/markdown_images.py:81 apps/exchange/markdown_import.py:719
 msgid "This image is too large (20 MB at most)."
 msgstr "Cette image est trop volumineuse (20 Mo au maximum)."
 
@@ -722,7 +722,7 @@ msgstr "Essai à blanc : rien n'a été importé."
 msgid "Imported %(pages)d pages, %(folders)d folders and %(images)d images."
 msgstr "%(pages)d pages, %(folders)d dossiers et %(images)d images importés."
 
-#: apps/exchange/markdown_import.py:245
+#: apps/exchange/markdown_import.py:249
 #, python-format
 msgid ""
 "The properties at the top of %(file)s could not be read: they were left out."
@@ -730,23 +730,23 @@ msgstr ""
 "Les propriétés en tête de %(file)s n'ont pas pu être lues : elles ont été "
 "laissées de côté."
 
-#: apps/exchange/markdown_import.py:260
+#: apps/exchange/markdown_import.py:264
 #, python-format
 msgid "%(file)s: the type “%(type)s” is not known, the page has no type."
 msgstr "%(file)s : le type « %(type)s » est inconnu, la page n'a pas de type."
 
-#: apps/exchange/markdown_import.py:541
+#: apps/exchange/markdown_import.py:545
 #, python-format
 msgid "%(file)s is too large to be a page: it was left out."
 msgstr ""
 "%(file)s est trop volumineux pour être une page : il a été laissé de côté."
 
-#: apps/exchange/markdown_import.py:598
+#: apps/exchange/markdown_import.py:602
 #, python-format
 msgid "%(file)s: the image “%(image)s” is not in the folder."
 msgstr "%(file)s : l'image « %(image)s » n'est pas dans le dossier."
 
-#: apps/exchange/markdown_import.py:604
+#: apps/exchange/markdown_import.py:608
 #, python-format
 msgid ""
 "%(file)s: “%(name)s” is embedded, which the wiki cannot do: it is kept as "
@@ -755,7 +755,7 @@ msgstr ""
 "%(file)s : « %(name)s » est incorporé, ce que le wiki ne sait pas faire : le "
 "texte est gardé tel qu'écrit."
 
-#: apps/exchange/markdown_import.py:817
+#: apps/exchange/markdown_import.py:821
 #, python-format
 msgid "There is no page at “%(path)s”."
 msgstr "Il n'y a pas de page à l'adresse « %(path)s »."
@@ -872,24 +872,24 @@ msgstr ""
 msgid "Preview the import"
 msgstr "Prévisualiser l'import"
 
-#: apps/exchange/views.py:46
+#: apps/exchange/views.py:49
 #, python-format
 msgid ""
-"This import has more than %(max)d pages: import it with the import_markdown "
-"command."
+"This import has more than %(pages)d pages or %(images)d images: import it "
+"with the import_markdown command."
 msgstr ""
-"Cet import compte plus de %(max)d pages : importez-le avec la commande "
-"import_markdown."
+"Cet import compte plus de %(pages)d pages ou %(images)d images : importez-le "
+"avec la commande import_markdown."
 
-#: apps/exchange/views.py:51 quillkeep/settings/unfold.py:165
+#: apps/exchange/views.py:55 quillkeep/settings/unfold.py:165
 msgid "Import"
 msgstr "Import"
 
-#: apps/exchange/views.py:105
+#: apps/exchange/views.py:112
 msgid "This archive is too large."
 msgstr "Cette archive est trop volumineuse."
 
-#: apps/exchange/views.py:113
+#: apps/exchange/views.py:123
 msgid "The archive is no longer there: send it again."
 msgstr "L'archive n'est plus là : envoyez-la de nouveau."
 
@@ -1482,63 +1482,63 @@ msgid_plural "%(count)d templates were made."
 msgstr[0] "%(count)d modèle a été créé."
 msgstr[1] "%(count)d modèles ont été créés."
 
-#: apps/pages/admin.py:311
+#: apps/pages/admin.py:313
 msgid "Make a template"
 msgstr "Faire un modèle"
 
-#: apps/pages/admin.py:381
+#: apps/pages/admin.py:384
 msgid "This version does not exist."
 msgstr "Cette version n’existe pas."
 
-#: apps/pages/admin.py:417
+#: apps/pages/admin.py:420
 #, python-format
 msgid "Compare two versions of %(page)s"
 msgstr "Comparer deux versions de %(page)s"
 
-#: apps/pages/admin.py:419 apps/pages/admin.py:466
+#: apps/pages/admin.py:422 apps/pages/admin.py:469
 msgid "Current text"
 msgstr "Texte actuel"
 
-#: apps/pages/admin.py:446 apps/pages/admin.py:457
+#: apps/pages/admin.py:449 apps/pages/admin.py:460
 #, python-format
 msgid "Restored the version of %(date)s."
 msgstr "Version du %(date)s restaurée."
 
-#: apps/pages/admin.py:465
+#: apps/pages/admin.py:468
 #, python-format
 msgid "Restore a version of %(page)s"
 msgstr "Restaurer une version de %(page)s"
 
-#: apps/pages/admin.py:479
+#: apps/pages/admin.py:482
 msgid "Page tree"
 msgstr "Arborescence des pages"
 
-#: apps/pages/admin.py:522 apps/pages/admin.py:535
+#: apps/pages/admin.py:525 apps/pages/admin.py:538
 msgid "Permission denied."
 msgstr "Permission refusée."
 
-#: apps/pages/admin.py:529 apps/pages/admin.py:542
+#: apps/pages/admin.py:532 apps/pages/admin.py:545
 msgid "Invalid request."
 msgstr "Requête invalide."
 
-#: apps/pages/admin.py:533 apps/pages/admin.py:540
+#: apps/pages/admin.py:536 apps/pages/admin.py:543
 msgid "Page not found."
 msgstr "Page introuvable."
 
-#: apps/pages/admin.py:546
+#: apps/pages/admin.py:549
 msgid "This address is taken by the site itself: choose another one."
 msgstr ""
 "Cette adresse est prise par le site lui-même : choisissez-en une autre."
 
-#: apps/pages/admin.py:554
+#: apps/pages/admin.py:557
 msgid "A page with the same slug already exists at this level."
 msgstr "Une page avec le même identifiant (slug) existe déjà à ce niveau."
 
-#: apps/pages/admin.py:573
+#: apps/pages/admin.py:576
 msgid "Moved in the page tree."
 msgstr "Déplacée dans l'arborescence des pages."
 
-#: apps/pages/admin.py:583
+#: apps/pages/admin.py:586
 msgid "A page cannot be moved inside itself."
 msgstr "Une page ne peut pas être déplacée dans elle-même."
 

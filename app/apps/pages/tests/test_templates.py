@@ -358,6 +358,21 @@ class PageButtonTests(TemplateTestMixin, MultilingualTestCase):
         self.assertNotIn("content_md", response.context["adminform"].form.initial)
         self.assertNotContains(response, "Mara sails.")
 
+    def test_the_address_of_the_button_is_closed_without_the_right(self):
+        url = self.button_url()
+        self.assertEqual(self.client.get(url).status_code, 302)
+        editor = get_user_model().objects.create_user("ed", "e@example.com", "pw")
+        editor.is_staff = True
+        editor.save()
+        editor.user_permissions.set(
+            Permission.objects.filter(
+                content_type__app_label="pages",
+                codename__in=["view_page", "change_page"],
+            )
+        )
+        self.client.force_login(editor)
+        self.assertEqual(self.client.get(url).status_code, 403)
+
     def test_no_button_without_the_right_to_add_templates(self):
         editor = get_user_model().objects.create_user("ed", "e@example.com", "pw")
         editor.is_staff = True

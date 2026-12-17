@@ -23,9 +23,10 @@ screen and the command disappear; pages already imported stay.
 
 ![The preview](images/import-preview.webp)
 
-The archive is kept for an hour for the preview, then forgotten. 20 MB at most through the web
-server, and 1000 pages at most: the server gives up on a request after 30 seconds. For a larger
-vault use the command, which has no limit.
+The archive is kept for an hour for the preview, then forgotten (an account keeps one at a time).
+20 MB at most through the web server, with 1000 pages and 150 images at most: the gateway gives up
+on a request after 30 seconds, and a larger import would go on without telling you how it ended. For
+a larger vault use the command, which has no limit.
 
 ## From the command line
 

@@ -48,7 +48,7 @@ def map_markers_geojson(request, slug):
     which the default pin shows: only for pages the visitor may see (``visible_markers``)."""
     m = get_object_or_404(Map, slug=slug, is_published=True)
     features = []
-    for mk in visible_markers(request.user, m.markers.select_related("page")):
+    for mk in visible_markers(request.user, m.markers.select_related("page", "icon")):
         features.append(
             {
                 "type": "Feature",

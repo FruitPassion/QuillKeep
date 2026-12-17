@@ -307,10 +307,12 @@ class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
         )
         return None
 
+    # "add_template", not "pages.add_pagetemplate": Unfold checks a permission written with its app
+    # against the database, and warns while the tables are not there (the deployment check of the CI).
     @action(
         description=_("Make a template"),
         icon="content_copy",
-        permissions=["pages.add_pagetemplate"],
+        permissions=["add_template"],
     )
     def make_template_from_page(self, request, object_id):
         """The button of the page: opens the form of a new template filled in from this page,
@@ -321,7 +323,8 @@ class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
             f"{reverse('admin:pages_pagetemplate_add')}?{urlencode({'from_page': object_id})}"
         )
 
-    def has_add_template_permission(self, request):
+    def has_add_template_permission(self, request, obj=None):
+        # ``obj``: Unfold asks it of the action of a page with the id of that page.
         return request.user.has_perm("pages.add_pagetemplate")
 
     # ------------------------------------------------------------------ history

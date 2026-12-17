@@ -18,10 +18,13 @@ from setup.modules import EXCHANGE, module_required
 
 # The archive of a preview, kept until it is confirmed (or for an hour).
 KEEP_SECONDS = 3600
-MAX_ARCHIVE_BYTES = 200 * 1024 * 1024
-# About 15 ms a page, and the server gives up on a request after 30 seconds: a larger import is
-# made with the command, which has no time limit.
+# What the gateway lets through (client_max_body_size in nginx.conf.template).
+MAX_ARCHIVE_BYTES = 20 * 1024 * 1024
+# About 15 ms a page and, for a PNG or a JPEG, a conversion to WebP: the gateway gives up on a
+# request after 30 seconds, while the import goes on in the application. A larger one is made with
+# the command, which has no time limit.
 MAX_WEB_PAGES = 1000
+MAX_WEB_IMAGES = 150
 _TOKEN = re.compile(r"[0-9a-f]{32}")
 
 
@@ -43,8 +46,9 @@ def _kept(user, token: str) -> Path:
 
 def _too_large_message():
     return _(
-        "This import has more than %(max)d pages: import it with the import_markdown command."
-    ) % {"max": MAX_WEB_PAGES}
+        "This import has more than %(pages)d pages or %(images)d images: import it with the "
+        "import_markdown command."
+    ) % {"pages": MAX_WEB_PAGES, "images": MAX_WEB_IMAGES}
 
 
 class ImportView(UnfoldModelAdminViewMixin, TemplateView):
@@ -72,7 +76,10 @@ class ImportView(UnfoldModelAdminViewMixin, TemplateView):
                 "on_conflict": form.cleaned_data["on_conflict"],
             }
             plan = plan_import(vault, **options)
-            too_large = plan.new_pages + plan.new_folders > MAX_WEB_PAGES
+            too_large = (
+                plan.new_pages + plan.new_folders > MAX_WEB_PAGES
+                or len(plan.images) > MAX_WEB_IMAGES
+            )
             if request.POST.get("confirm") and form.cleaned_data["token"]:
                 if too_large:
                     raise ImportProblem(_too_large_message())
@@ -105,6 +112,9 @@ class ImportView(UnfoldModelAdminViewMixin, TemplateView):
                 raise ImportProblem(_("This archive is too large."))
             vault = Vault.from_zip(upload)  # refused here if it is not a ZIP
             token = uuid4().hex
+            # One archive at a time for each account: the earlier previews are of no use now.
+            for earlier in _folder().glob(f"{request.user.pk}-*.zip"):
+                earlier.unlink(missing_ok=True)
             with _kept(request.user, token).open("wb") as kept:
                 for chunk in upload.chunks():
                     kept.write(chunk)

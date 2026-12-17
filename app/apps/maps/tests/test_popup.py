@@ -1,7 +1,9 @@
+from django.db import connection
 from django.test import TestCase
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
-from maps.models import Map, MapMarker
+from maps.models import Map, MapMarker, MapMarkerIcon
 from pages.models import Page
 from setup.tests.utils import make_settings
 
@@ -96,3 +98,34 @@ class PinTests(PopupTests):
         popup = self.marker(url="https://example.org").popup_html
         self.assertIn('class="map-popup__link"', popup)
         self.assertIn('class="map-popup__title"', popup)
+
+
+class QueriesTests(TestCase):
+    def test_the_markers_cost_the_same_queries_whatever_their_number(self):
+        make_settings()
+        carte = Map.objects.create(
+            title="Map", slug="map", image="x.png", width_px=10, height_px=10
+        )
+        url = reverse("map-markers", args=["map"])
+
+        def count():
+            with CaptureQueriesContext(connection) as queries:
+                self.assertEqual(self.client.get(url).status_code, 200)
+            return len(queries)
+
+        def add(n):
+            for i in range(n):
+                icon = MapMarkerIcon.objects.create(
+                    name=f"i{i}-{carte.markers.count()}", icon="i.png"
+                )
+                page = Page.objects.create(
+                    title=f"P{i}-{icon.pk}", slug=f"p{i}-{icon.pk}"
+                )
+                MapMarker.objects.create(
+                    map=carte, x=1, y=1, title="M", icon=icon, page=page
+                )
+
+        add(1)
+        few = count()
+        add(10)
+        self.assertEqual(count(), few)
