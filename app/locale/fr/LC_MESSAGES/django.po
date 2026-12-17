@@ -546,6 +546,18 @@ msgstr "Spéculatif"
 msgid "Rumour"
 msgstr "Rumeur"
 
+#: apps/core/certainty.py:22
+msgid "Likely, but not established."
+msgstr "Vraisemblable, mais pas établi."
+
+#: apps/core/certainty.py:23
+msgid "What is believed, not known."
+msgstr "Ce que l'on croit savoir."
+
+#: apps/core/certainty.py:24
+msgid "What is said, without proof."
+msgstr "Ce que l'on dit, sans preuve."
+
 #: apps/core/models.py:12
 #: apps/core/templates/admin/markdownimage_report.html:71
 #: apps/setup/status.py:173
@@ -1842,6 +1854,15 @@ msgstr ""
 "De la liste RPG-Awesome (par exemple, 'ra-dragon') ou FontAwesome (par "
 "exemple, 'fa-solid fa-dragon')"
 
+#: apps/pages/models.py:195
+msgid ""
+"How sure the wiki is of what the page says. Confirmed pages have no mark."
+msgstr "Le degré de certitude du wiki sur ce que dit la page. Une page confirmée n'a pas de marque."
+
+#: apps/pages/models.py:197
+msgid "Certainty"
+msgstr "Certitude"
+
 #: apps/pages/models.py:217
 msgid "Edit groups"
 msgstr "Groupes pouvant modifier"
@@ -2175,6 +2196,10 @@ msgstr "Recherche"
 #: templates/base.html:118
 msgid "Search…"
 msgstr "Recherche…"
+
+#: apps/pages/templates/search.html:29
+msgid "Confirmed only"
+msgstr "Confirmé seulement"
 
 #: apps/pages/templates/search.html:46
 msgid "No results."

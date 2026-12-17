@@ -1147,6 +1147,21 @@ summary.page-meta__title {
     white-space: nowrap;
 }
 
+/* How sure the wiki is of a page (Page.certainty): a mark that does not shout, next to the type. */
+.certainty-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 1.75rem;
+    padding: 0 var(--space-10);
+    border: 1px dashed color-mix(in srgb, currentColor 55%, transparent);
+    border-radius: var(--radius-lg);
+    font-size: var(--size-xxs);
+    font-style: italic;
+    font-weight: var(--weight-600);
+    line-height: 1;
+    white-space: nowrap;
+}
+
 .cal-title a {
     color: var(--link-on-light);
 }

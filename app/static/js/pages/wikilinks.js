@@ -47,13 +47,22 @@
         return await r.json();
     }
 
+    function escapeHtml(text) {
+        const node = document.createElement('span');
+        node.textContent = text;
+        return node.innerHTML;
+    }
+
     function htmlFromPreview(p) {
         const thumb = p.thumb_url ? `<img class="wl-thumb" src="${p.thumb_url}" alt="">` : "";
+        const certainty = p.certainty
+            ? ` <span class="wl-certainty" title="${escapeHtml(p.certainty_hint || "")}">${escapeHtml(p.certainty)}</span>`
+            : "";
         return `
       <div class="wl-row bg-[var(--neutral-200)]">
         ${thumb}
         <div class="wl-col">
-          <div class="wl-title">${p.title}</div>
+          <div class="wl-title">${p.title}${certainty}</div>
           <div class="wl-summary">${p.content_html}</div>
         </div>
       </div>

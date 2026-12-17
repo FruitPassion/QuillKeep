@@ -27,7 +27,7 @@ configuration.
 
 - **Pages** en Markdown, en arborescence, avec étiquettes, relations, et liens `[[Titre]]` avec aperçu, rétroliens et mentions sans lien, comme dans Obsidian, un historique pour comparer et restaurer, et des modèles pour les types de pages récurrents
 - **Notes du MJ** dans une page, retirées par le serveur pour tous les autres
-- **Points de vue** : un même passage raconté par chaque faction, en onglets, réservé au MJ si vous le souhaitez
+- **Points de vue et certitude** : un même passage raconté par chaque faction, en onglets, avec le degré de certitude de chaque version
 - **Cartes** à partir de vos images, avec des marqueurs reliés aux pages, et chaque lieu montré sur
   sa page
 - **Import** d'un coffre Obsidian ou d'un dossier de fichiers Markdown, avec un aperçu avant import

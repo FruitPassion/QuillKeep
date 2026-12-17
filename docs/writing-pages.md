@@ -207,6 +207,17 @@ narrator. When printed, all of them are shown.
 
 ![The versions of a passage, as tabs](images/pov-tabs.webp)
 
+## Certainty
+
+Not everything the wiki says is established. A page has a *Certainty* (in the admin, under
+*Details*): **Confirmed** (the default, no mark), **Probable**, **Speculative** or **Rumour**. Any
+other level shows as a mark next to the title of the page, in the results of the search and in the
+preview of its links.
+
+The search has a *Confirmed only* box that leaves out everything else. In the admin, the list of
+pages can be filtered by certainty. For one version of a passage rather than a whole page, see
+[Points of view](#points-of-view).
+
 ## Search
 
 The search covers titles and texts, ignores accents ("epee" finds "épée") and matches the

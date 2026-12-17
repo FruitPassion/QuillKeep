@@ -102,6 +102,7 @@ class Command(BaseCommand):
                 content_md=text,
                 nav_group=groups[group],
                 type=kind,
+                certainty=world.CERTAINTY.get(slug, ""),
                 parent=pages[parent] if parent else None,
                 icon=icon,
             )

@@ -21,6 +21,13 @@
             <button class="btn btn-primary">
                 <i class="fa-solid fa-magnifying-glass"></i> {% trans "Search" %}
             </button>
+            <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox"
+                       name="confirmed"
+                       value="1"
+                       {% if confirmed %}checked{% endif %}>
+                {% trans "Confirmed only" %}
+            </label>
         </form>
         {% if results %}
             <ul class="card list-clean list-divider overflow-hidden search-results">
@@ -28,6 +35,9 @@
                     <li class="p-4">
                         <a href="{{ r.page.get_absolute_url }}"
                            class="font-medium text-[var(--text)] hover:underline text-lg">{{ r.page.title }}</a>
+                        {% if r.page.certainty %}
+                            <span class="certainty-badge" title="{{ r.page.certainty_hint }}">{{ r.page.get_certainty_display }}</span>
+                        {% endif %}
                         {% if r.snippet %}<div class="mt-1 text-sm text-[var(--neutral-600)]">{{ r.snippet }}</div>{% endif %}
                     </li>
                 {% endfor %}

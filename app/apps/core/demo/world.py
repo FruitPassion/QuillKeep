@@ -24,6 +24,12 @@ WORLD_MAP = """
 !map:veyra
 """
 
+# Pages that are not established facts: slug -> certainty (the others are confirmed)
+CERTAINTY = {
+    "rumours-of-salt-hollow": "rumour",
+    "the-slate-wyrm": "speculative",
+}
+
 # (slug, title, group, type, parent slug, tags, icon, text)
 PAGES = [
     # ---- World -------------------------------------------------------------------------------

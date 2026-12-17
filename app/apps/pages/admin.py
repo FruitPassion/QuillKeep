@@ -151,7 +151,14 @@ class PageAdmin(
         "updated_at",
     )
     list_display_links = ("indented_title",)
-    list_filter = ("type", "is_published", "nav_group", "visibility", "tags")
+    list_filter = (
+        "type",
+        "certainty",
+        "is_published",
+        "nav_group",
+        "visibility",
+        "tags",
+    )
     list_per_page = 500
     ordering = ("tree_id", "lft")
     search_fields = ("title", "slug", "content_md")
@@ -174,6 +181,7 @@ class PageAdmin(
                     "nav_group",
                     "parent",
                     "type",
+                    "certainty",
                     "icon",
                     "cover_image",
                     "is_published",

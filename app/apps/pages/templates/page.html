@@ -21,6 +21,10 @@
             {% if page.get_type_display != "" %}
                 <span class="type-badge {% type_class page.type %} -translate-y-2 ">{{ page.get_type_display }}</span>
             {% endif %}
+            {% if page.certainty %}
+                <span class="certainty-badge -translate-y-2"
+                      title="{{ page.certainty_hint }}">{{ page.get_certainty_display }}</span>
+            {% endif %}
         </h1>
         {% include "partials/page_flags.html" %}
         {% if page.tags.all %}

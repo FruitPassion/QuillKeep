@@ -14,6 +14,10 @@ All notable changes to this project are documented here. The format follows
   narrator in one group chooses it in the others; without script they are listed one under the
   other. A `[[link]]` as the narrator puts the page among the pages that mention the narrator's.
   `| gm` makes a version that only game masters receive, removed on the server like a GM note.
+- **Certainty**: a page can be marked *Probable*, *Speculative* or *Rumour* (*Confirmed* by
+  default). The mark shows next to the title, in the search results and in the previews of links, and
+  the search has a *Confirmed only* box. A version of a passage takes `| probable`, `| speculative`
+  or `| rumour` too.
 - **Discord announcements** (a module, off by default: `ENABLE_ANNOUNCEMENTS`). Webhooks, made in the
   admin, post a new page, a changed page or a new session in a Discord channel, with a link to the
   wiki. A general channel only gets what every visitor can read; the webhook of a campaign is the

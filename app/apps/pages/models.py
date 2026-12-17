@@ -7,6 +7,7 @@ from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from mptt.models import MPTTModel, TreeForeignKey
 
+from core.certainty import CERTAINTY_CHOICES, CERTAINTY_HINTS, CONFIRMED
 from core.utils.convert import optimize_image
 from core.visibility import (
     VIS_GROUPS,
@@ -185,6 +186,16 @@ class Page(MPTTModel):
     type = models.CharField(
         max_length=20, choices=TYPE_CHOICES, default=TYPE_PERSON, verbose_name=_("Type")
     )
+    certainty = models.CharField(
+        max_length=12,
+        choices=CERTAINTY_CHOICES,
+        default=CONFIRMED,
+        blank=True,
+        help_text=_(
+            "How sure the wiki is of what the page says. Confirmed pages have no mark."
+        ),
+        verbose_name=_("Certainty"),
+    )
 
     visibility = models.CharField(
         max_length=10,
@@ -263,6 +274,11 @@ class Page(MPTTModel):
     @property
     def path(self):
         return "/".join(self.path_segments)
+
+    @property
+    def certainty_hint(self) -> str:
+        """A few words on what the certainty of the page means; empty for a confirmed page."""
+        return str(CERTAINTY_HINTS.get(self.certainty, ""))
 
     def get_absolute_url(self):
         # From the structure of the wiki kept in memory (pages.nav): a list of fifty links

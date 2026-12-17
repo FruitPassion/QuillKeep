@@ -8,6 +8,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from accounts.roles import can_see_gm_notes
 from campaigns.links import sessions_mentioning
+from core.certainty import CONFIRMED
 from core.utils.markdown import common_text, render_markdown, strip_gm_notes
 from health import mentions
 from multilingual import context as content_language
@@ -156,6 +157,8 @@ def page_preview(request, pk: int):
             "url": page.get_absolute_url(),
             "content_html": content_html,
             "thumb_url": thumb,
+            "certainty": page.get_certainty_display() if page.certainty else "",
+            "certainty_hint": page.certainty_hint,
         }
     )
 
@@ -179,19 +182,30 @@ def tag_detail(request, slug):
 
 def search(request):
     q = (request.GET.get("q") or "").strip()
+    confirmed = request.GET.get("confirmed") == "1"
     results = []
     if q:
         # Only what the visitor may read, best match first; the excerpts and the pages are
         # fetched for the fifty shown, not for everything found.
         readable = access.visible_page_ids(request.user)
-        ids = [pk for pk in page_search.find(q) if pk in readable][:50]
+        found = [pk for pk in page_search.find(q) if pk in readable]
+        if confirmed:
+            sure = set(
+                Page.objects.filter(pk__in=found, certainty=CONFIRMED).values_list(
+                    "pk", flat=True
+                )
+            )
+            found = [pk for pk in found if pk in sure]
+        ids = found[:50]
         excerpts = page_search.snippets(q, ids)
         pages = Page.objects.defer("content_md").in_bulk(ids)
         for pk in ids:
             page = pages.get(pk)
             if page and page.is_published:
                 results.append({"page": page, "snippet": excerpts.get(pk, "")})
-    return render(request, "search.html", {"q": q, "results": results})
+    return render(
+        request, "search.html", {"q": q, "confirmed": confirmed, "results": results}
+    )
 
 
 FLAG_KINDS = {kind for kind, _label in PageFlag.KIND_CHOICES}
