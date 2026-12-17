@@ -188,3 +188,19 @@ class Command(BaseCommand):
                 content_md=text,
             )
             session.entities.add(*(pages[slug] for slug in involved))
+            self.date_session(session, world.SESSION_DATES.get(number))
+
+    def date_session(self, session: Session, when) -> None:
+        """Puts a session on the calendar, if there is one and the session has a day."""
+        calendar = Calendar.objects.first()
+        if calendar is None or when is None:
+            return
+        year, month, day = when
+        start = CalendarInstant.objects.get_or_create(
+            calendar=calendar,
+            year=year,
+            month=calendar.months.get(order=month),
+            day=day,
+        )[0]
+        span = CalendarSpan.objects.create(calendar=calendar, start=start)
+        CalendarEntry.objects.create(calendar=calendar, span=span, session=session)

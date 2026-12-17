@@ -1156,38 +1156,36 @@ summary.page-meta__title {
 }
 
 /* =====================
-   Mini timeline
+   Views of the calendar: list, timeline, overview
 ===================== */
-.mini-timeline {
-    position: relative;
+.cal-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    font-size: 0.875rem;
 }
 
-.mini-timeline .mt-line {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--space-6);
-    width: var(--line-2px);
-    background: var(--mini-line);
+.cal-tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 999px;
+    color: var(--neutral-600);
+    text-decoration: none;
 }
 
-.mini-timeline .mt-item {
-    position: relative;
+.cal-tabs a:hover {
+    background: var(--neutral-100);
+    color: var(--text);
 }
 
-.mini-timeline .mt-dot {
-    position: relative;
-    top: var(--space-5);
-    min-width: var(--dot);
-    height: var(--dot);
-    border-radius: var(--radius-lg);
-    background: var(--mini-dot);
-    display: inline-block;
-    box-shadow: 0 0 0 3px var(--mini-dot-ring);
-}
-
-.mini-timeline .mt-label {
-    flex: 1;
+.cal-tabs a[aria-current="page"] {
+    border-color: var(--neutral-300);
+    background: var(--neutral-100);
+    color: var(--text);
+    font-weight: 600;
 }
 
 .cal-link-list li {

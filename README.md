@@ -28,7 +28,7 @@ wiki, and everything about it (name, logo, colours, who can sign in) is configur
 - **Maps** from your own images, with markers linked to pages, and each place shown on its page
 - **Import** of an Obsidian vault or a folder of Markdown files, with a preview
 - **A connection graph** around each page and for the whole wiki, filtered by relation or period
-- **A calendar** with your months, weekdays, eras and seasons
+- **A calendar** with your months, weekdays, eras and seasons, and a zoomable timeline of its history
 - **Campaigns** and sessions that point at the pages they involve
 - **Visibility** per page, navigation group and campaign
 - **Full-text search**, French and English interface; **content in several languages** (optional)

@@ -6,8 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A timeline of the calendar, next to the list: the eras as coloured bands, the entries as points or
+  stretches of time, the lives of characters (birth to death) and the sessions on their own lines.
+  Zoom from centuries to days, drag to move, filter by type of page, tag and campaign; touching
+  entries too close to show their names are gathered into a numbered pill, and a click on it zooms in. It shows what the visitor
+  may read, and no session when the campaigns module is off.
+
 ### Changed
 
+- A calendar entry may be linked to a page of any type, not only an event: a character entry with an
+  end date is drawn as a life on the timeline.
+- The compact timeline under the list of the calendar is replaced by the new *Timeline* view.
 - A web address written alone in a page becomes a link only when it starts with `https://`,
   `http://` or `www.`. A name such as `readme.md` or `example.com` is no longer turned into a link
   to a site that does not exist.
@@ -16,10 +27,16 @@ All notable changes to this project are documented here. The format follows
 - The text of a `<script>` or `<style>` block written in a page is no longer shown: it is removed
   with its tags.
 
+### Fixed
+
+- A calendar entry linked to a page that is not published, or that sits under one that is not, is no
+  longer listed (its link led to an error page).
+
 ### Security
 
 - The HTML of the pages is cleaned by nh3, which is maintained, instead of bleach, which is not
-  anymore. Pages render faster (up to three times on a long page), and so does the live preview of the editor.
+  anymore. Pages render faster (up to three times on a long page), and so does the live preview of
+  the editor.
 
 ## [0.3.0] - 2026-12-17
 

@@ -13,8 +13,7 @@
         <section class="space-y-8">
             <header class="space-y-2">
                 <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Calendar" %} - {{ calendar.name }}</h1>
-                <a class="text-sm text-[var(--neutral-600)] hover:underline"
-                   href="{% url 'calendar-overview' %}">{% trans "See the calendar overview" %} <i class="fa-solid fa-up-right-from-square text-xs"></i></a>
+                {% include "_calendar_tabs.html" with current="list" %}
             </header>
             {% if entries %}
                 <ul class="cal-list card list-clean list-divider overflow-hidden">
@@ -74,47 +73,6 @@
         {% else %}
             <p class="text-[var(--neutral-600)]">{% trans "No entries." %}</p>
         {% endif %}
-        <!-- Compact timeline -->
-        <section class="space-y-4">
-            <h2 class="text-2xl font-semibold tracking-tight">{% trans "Compact timeline" %}</h2>
-            {% if entries %}
-                <div class="mini-timeline relative pl-5">
-                    <span class="mt-line" aria-hidden="true"></span>
-                    {% for e in entries %}
-                        {% with s=e.span.start eend=e.span.end %}
-                            <div class="mt-item flex items-start gap-3 py-2">
-                                <span class="mt-dot" aria-hidden="true"></span>
-                                <div class="mt-label">
-                                    <div class="text-sm font-mono text-[var(--neutral-600)]">
-                                        {% if s.year < 0 %}
-                                            {{ s.year }}
-                                        {% else %}
-                                            +{{ s.year }}
-                                        {% endif %}
-                                        {% if s.month %}· {{ s.month.name }}{% endif %}
-                                        {% if s.day %}{{ s.day }}{% endif %}
-                                    </div>
-                                    <div class="text-sm">
-                                        {% if e.page %}
-                                            <a href="{{ e.page.get_absolute_url }}"
-                                               class="font-medium text-[var(--text)] hover:underline">{{ e.page.title }}</a>
-                                        {% elif e.session %}
-                                            <a href="{{ e.session.get_absolute_url }}"
-                                               class="font-medium text-[var(--text)] hover:underline">{{ e.session.title }}</a>
-                                            <span class="muted">· {{ e.session.campaign.title }}</span>
-                                        {% else %}
-                                            <span class="font-medium text-[var(--text)]">{{ e.title }}</span>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            </div>
-                        {% endwith %}
-                    {% endfor %}
-                </div>
-            {% else %}
-                <p class="text-[var(--neutral-600)]">{% trans "Nothing to display for now." %}</p>
-            {% endif %}
-        </section>
     </section>
 {% endif %}
 {% endblock %}

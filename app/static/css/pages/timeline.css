@@ -1,0 +1,358 @@
+/* The timeline of the calendar (frontend/timeline/timeline.js): colours follow the theme. */
+.tl-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+}
+.tl-field {
+    display: flex;
+    flex: 1 1 9rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 14rem;
+}
+.tl-field[hidden] {
+    display: none;
+}
+.tl-field > span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--neutral-500);
+}
+/* Over "form select" of the site: one height for all. */
+.tl-filters .tl-field select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 2.25rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--neutral-300);
+    border-radius: 0.375rem;
+    background: var(--bg);
+    color: var(--text);
+}
+.tl-reset {
+    height: 2.25rem;
+    margin-left: auto;
+}
+
+/* ---------------------------------------------------------------- toolbar */
+.tl-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+}
+.tl-tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--neutral-200);
+    border-radius: 0.375rem;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+}
+.tl-tool:hover {
+    background: var(--neutral-100);
+}
+.tl-hint {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--neutral-500);
+}
+
+/* ---------------------------------------------------------------- frame */
+.tl-frame {
+    display: flex;
+    border: 1px solid var(--neutral-200);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    overflow: hidden;
+}
+.tl-gutter {
+    position: relative;
+    flex: 0 0 5.5rem;
+    min-height: 15rem;
+    border-right: 1px solid var(--neutral-200);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--neutral-500);
+}
+.tl-lane-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    padding: 0.6rem 0.5rem;
+    border-top: 1px solid var(--neutral-200);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.tl-plot {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 15rem;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    /* A horizontal gesture moves the timeline; a vertical one still scrolls the page. */
+    touch-action: pan-y;
+}
+.tl-plot.is-dragging {
+    cursor: grabbing;
+}
+.tl-plot:focus-visible {
+    outline: none;
+    box-shadow: inset var(--ring, 0 0 0 2px var(--accent-500, #4460c8));
+}
+
+/* ---------------------------------------------------------------- eras and axis */
+.tl-band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: color-mix(in srgb, var(--era) 13%, transparent);
+    border-left: 1px solid color-mix(in srgb, var(--era) 40%, transparent);
+    pointer-events: none;
+}
+.tl-era {
+    position: absolute;
+    top: 0;
+    height: 22px;
+    box-sizing: border-box;
+    padding: 0 0.5rem;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--era) 35%, var(--bg));
+    border-bottom: 2px solid var(--era);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--text);
+}
+.tl-axis-rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--neutral-300);
+}
+.tl-tick {
+    position: absolute;
+    top: 22px;
+    height: 28px;
+    padding: 6px 0 0 4px;
+    border-left: 1px solid var(--neutral-300);
+    font-size: 0.6875rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--neutral-500);
+    pointer-events: none;
+}
+.tl-tick--major {
+    border-left-color: var(--neutral-500);
+    color: var(--text);
+    font-weight: 600;
+}
+.tl-tick--day {
+    height: 12px;
+    padding-top: 2px;
+    font-size: 0.625rem;
+    border-left-color: var(--neutral-200);
+}
+.tl-grid {
+    position: absolute;
+    top: 50px;
+    bottom: 0;
+    border-left: 1px dotted var(--neutral-200);
+    pointer-events: none;
+}
+.tl-grid--major {
+    border-left-style: solid;
+}
+.tl-lane-rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--neutral-200);
+    pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- entries */
+.tl-item {
+    position: absolute;
+    display: block;
+    height: 20px;
+    color: var(--text);
+    font-size: 0.8125rem;
+    line-height: 20px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+a.tl-item:hover .tl-label,
+a.tl-item:focus-visible .tl-label {
+    text-decoration: underline;
+}
+a.tl-item:focus-visible {
+    outline: 2px solid var(--c);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+.tl-bar {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    height: 12px;
+    min-width: 12px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    background: var(--c);
+    border: 2px solid color-mix(in srgb, var(--c) 55%, var(--bg));
+}
+/* A stretch of time, or a life: a taller bar, with its name inside when it fits. */
+.tl-item--long .tl-bar,
+.tl-item--life .tl-bar {
+    top: 0;
+    height: 20px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--c) 78%, var(--bg));
+}
+.tl-label {
+    position: absolute;
+    top: 0;
+    pointer-events: none;
+}
+.tl-label--inside {
+    color: #fff;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+    font-weight: 500;
+}
+/* Several entries close together: a filled, numbered pill (nothing else on the timeline looks
+   like it), a thin line to the last of them when they cover a stretch, and a click zooms in. */
+.tl-cluster {
+    display: block;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    cursor: zoom-in;
+}
+.tl-cluster__count {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    width: 26px;
+    height: 20px;
+    border-radius: 10px;
+    background: var(--accent-600, #2563eb);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--accent-600, #2563eb);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+.tl-cluster__span {
+    position: absolute;
+    left: 26px;
+    top: 9px;
+    height: 0;
+    border-top: 2px solid color-mix(in srgb, var(--accent-600, #2563eb) 55%, transparent);
+}
+.tl-cluster__span::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -7px;
+    height: 12px;
+    border-right: 2px solid color-mix(in srgb, var(--accent-600, #2563eb) 55%, transparent);
+}
+.tl-cluster:hover .tl-cluster__count,
+.tl-cluster:focus-visible .tl-cluster__count {
+    background: var(--accent-700, #1d4ed8);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-600, #2563eb) 35%, transparent);
+}
+.tl-cluster:focus-visible {
+    outline: none;
+}
+/* A session is a diamond: it is not an event of the world. */
+.tl-item--session .tl-bar {
+    transform: rotate(45deg) scale(0.8);
+    border-radius: 2px;
+}
+.tl-empty {
+    position: absolute;
+    inset: 4.5rem 0 0;
+    margin: 0;
+    text-align: center;
+    color: var(--neutral-500);
+}
+
+/* ---------------------------------------------------------------- status, legend */
+.tl-status {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--neutral-500);
+}
+.tl-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--neutral-500);
+}
+.tl-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.tl-legend li::before {
+    content: "";
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--dot);
+}
+.tl-legend .tl-legend__cluster::before {
+    width: 1.4rem;
+    height: 0.8rem;
+    border-radius: 0.4rem;
+    background: var(--accent-600, #2563eb);
+}
+.tl-legend [hidden] {
+    display: none;
+}
+.tl-note {
+    font-size: 0.875rem;
+}
+
+@media (max-width: 40rem) {
+    .tl-gutter {
+        flex-basis: 3.5rem;
+    }
+    .tl-hint {
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+    .tl-field {
+        max-width: none;
+    }
+}
+/* The empty sidebar of the layout takes no column beside the timeline. On a narrow screen it is
+   the drawer, which stays. */
+@media (min-width: 64rem) {
+    .layout__content:has([data-timeline]) + .layout__sidebar {
+        display: none;
+    }
+}

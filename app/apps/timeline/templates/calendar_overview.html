@@ -5,8 +5,9 @@
 {% endblock %}
 {% block content %}
     <section class="space-y-8">
-        <header>
+        <header class="space-y-2">
             <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Calendar" %} - {% trans "Overview" %}</h1>
+            {% include "_calendar_tabs.html" with current="overview" %}
         </header>
         <!-- Current date -->
         <section class="calovw-card card p-5 space-y-2">

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 12:10+0100\n"
+"POT-Creation-Date: 2026-12-17 13:54+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -236,18 +236,18 @@ msgstr "Campagnes"
 #: apps/health/templates/admin/health/orphan_pages.html:12
 #: apps/maps/models.py:15 apps/maps/models.py:118 apps/pages/admin.py:212
 #: apps/pages/history.py:186 apps/pages/models.py:141 apps/pages/models.py:419
-#: apps/timeline/models.py:244
+#: apps/timeline/models.py:243
 msgid "Title"
 msgstr "Titre"
 
 #: apps/campaigns/models.py:18 apps/maps/models.py:16 apps/pages/models.py:26
-#: apps/pages/models.py:145 apps/pages/models.py:535 apps/timeline/models.py:13
+#: apps/pages/models.py:145 apps/pages/models.py:535 apps/timeline/models.py:12
 msgid "Slug"
 msgstr "Slug"
 
 #: apps/campaigns/models.py:20 apps/maps/models.py:130 apps/pages/models.py:28
 #: apps/pages/models.py:372 apps/pages/models.py:487
-#: apps/timeline/models.py:314
+#: apps/timeline/models.py:311
 msgid "Description"
 msgstr "Description"
 
@@ -262,7 +262,8 @@ msgstr "Utilisateurs autorisés"
 #: apps/campaigns/models.py:54 apps/campaigns/models.py:94
 #: apps/campaigns/templates/campaign_detail.html:5
 #: apps/campaigns/templates/session_detail.html:10
-#: apps/timeline/templates/calendar.html:57
+#: apps/timeline/templates/calendar.html:56
+#: apps/timeline/templates/timeline.html:44
 msgid "Campaign"
 msgstr "Campagne"
 
@@ -292,14 +293,14 @@ msgstr "Entités"
 #: apps/campaigns/templates/session_detail.html:12
 #: apps/campaigns/templates/session_detail.html:25
 #: apps/pages/templates/partials/page_footer.html:61
-#: apps/timeline/models.py:261
+#: apps/timeline/models.py:260
 msgid "Session"
 msgstr "Session"
 
 #: apps/campaigns/models.py:129
 #: apps/campaigns/templates/campaign_detail.html:20
 #: apps/pages/templates/partials/page_footer.html:57 apps/setup/status.py:193
-#: quillkeep/settings/unfold.py:187
+#: apps/timeline/templates/timeline.html:24 quillkeep/settings/unfold.py:187
 msgid "Sessions"
 msgstr "Sessions"
 
@@ -900,7 +901,7 @@ msgstr "Santé du wiki"
 
 #: apps/health/models.py:11 apps/maps/models.py:124 apps/pages/models.py:242
 #: apps/pages/models.py:417 apps/pages/models.py:533 apps/pages/models.py:568
-#: apps/timeline/models.py:254
+#: apps/timeline/models.py:253
 msgid "Page"
 msgstr "Page"
 
@@ -953,8 +954,8 @@ msgstr ""
 #: apps/health/templates/admin/health/wanted_pages.html:12
 #: apps/maps/models.py:88 apps/pages/models.py:25 apps/pages/models.py:51
 #: apps/pages/models.py:367 apps/setup/models.py:380 apps/setup/status.py:120
-#: apps/timeline/models.py:12 apps/timeline/models.py:78
-#: apps/timeline/models.py:307 apps/timeline/models.py:418
+#: apps/timeline/models.py:11 apps/timeline/models.py:77
+#: apps/timeline/models.py:304 apps/timeline/models.py:415
 msgid "Name"
 msgstr "Nom"
 
@@ -1076,7 +1077,7 @@ msgid "Icon image (e.g., 32x32px)"
 msgstr "Image d'icône (par exemple, 32x32px)"
 
 #: apps/maps/models.py:93 apps/maps/models.py:137 apps/pages/models.py:183
-#: apps/pages/models.py:389 apps/timeline/models.py:421
+#: apps/pages/models.py:389 apps/timeline/models.py:418
 msgid "Icon"
 msgstr "Icône"
 
@@ -1230,11 +1231,13 @@ msgstr "{family} : {names}"
 
 #: apps/network/templates/network/_canvas.html:20
 #: apps/network/templates/network/_canvas.html:21
+#: apps/timeline/templates/timeline.html:54
 msgid "Zoom in"
 msgstr "Zoomer"
 
 #: apps/network/templates/network/_canvas.html:27
 #: apps/network/templates/network/_canvas.html:28
+#: apps/timeline/templates/timeline.html:58
 msgid "Zoom out"
 msgstr "Dézoomer"
 
@@ -1266,6 +1269,7 @@ msgid "Find a page"
 msgstr "Trouver une page"
 
 #: apps/network/templates/network/_canvas.html:66
+#: apps/timeline/templates/timeline.html:26
 msgid "Nothing matches these filters."
 msgstr "Rien ne correspond à ces filtres."
 
@@ -1327,6 +1331,7 @@ msgid "Two steps"
 msgstr "À deux pas"
 
 #: apps/network/templates/network/graph.html:34
+#: apps/timeline/templates/timeline.html:36
 msgid "Type of page"
 msgstr "Type de page"
 
@@ -1334,6 +1339,9 @@ msgstr "Type de page"
 #: apps/network/templates/network/graph.html:39
 #: apps/network/templates/network/graph.html:43
 #: apps/network/templates/network/graph.html:52
+#: apps/timeline/templates/timeline.html:37
+#: apps/timeline/templates/timeline.html:41
+#: apps/timeline/templates/timeline.html:45
 msgid "All"
 msgstr "Tout"
 
@@ -1344,6 +1352,7 @@ msgstr "Dossier"
 #: apps/network/templates/network/graph.html:42 apps/pages/models.py:35
 #: apps/pages/templates/tag_detail.html:4
 #: apps/pages/templates/tag_detail.html:12
+#: apps/timeline/templates/timeline.html:40
 msgid "Tag"
 msgstr "Étiquette"
 
@@ -1351,7 +1360,7 @@ msgstr "Étiquette"
 msgid "Period"
 msgstr "Période"
 
-#: apps/network/templates/network/graph.html:50 apps/timeline/models.py:360
+#: apps/network/templates/network/graph.html:50 apps/timeline/models.py:357
 msgid "Era"
 msgstr "Ère"
 
@@ -1364,6 +1373,7 @@ msgid "To year"
 msgstr "À l’année"
 
 #: apps/network/templates/network/graph.html:72
+#: apps/timeline/templates/timeline.html:49
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -1594,8 +1604,8 @@ msgstr "Étiquettes"
 msgid "Display order (ascending)."
 msgstr "Ordre d'affichage (ascendant)."
 
-#: apps/pages/models.py:53 apps/timeline/models.py:77
-#: apps/timeline/models.py:312 apps/timeline/models.py:419
+#: apps/pages/models.py:53 apps/timeline/models.py:76
+#: apps/timeline/models.py:309 apps/timeline/models.py:416
 msgid "Order"
 msgstr "Ordre"
 
@@ -1603,8 +1613,8 @@ msgstr "Ordre"
 msgid "Optional, e.g., #3366cc or CSS name to style the title."
 msgstr "Optionnel, par exemple, #3366cc ou nom CSS pour styliser le titre."
 
-#: apps/pages/models.py:58 apps/timeline/models.py:311
-#: apps/timeline/models.py:420
+#: apps/pages/models.py:58 apps/timeline/models.py:308
+#: apps/timeline/models.py:417
 msgid "Color"
 msgstr "Couleur"
 
@@ -1633,7 +1643,7 @@ msgstr "Objet"
 msgid "Organization"
 msgstr "Organisation"
 
-#: apps/pages/models.py:134 apps/timeline/templates/calendar.html:63
+#: apps/pages/models.py:134 apps/timeline/templates/calendar.html:62
 msgid "Event"
 msgstr "Événement"
 
@@ -2359,16 +2369,17 @@ msgid "Campaigns and their sessions."
 msgstr "Les campagnes et leurs séances."
 
 #: apps/setup/forms.py:127 apps/setup/models.py:293 apps/setup/status.py:149
-#: apps/timeline/apps.py:8 apps/timeline/models.py:36
-#: apps/timeline/models.py:75 apps/timeline/models.py:106
-#: apps/timeline/models.py:175 apps/timeline/models.py:235
-#: apps/timeline/models.py:305 apps/timeline/models.py:416
+#: apps/timeline/apps.py:8 apps/timeline/models.py:35
+#: apps/timeline/models.py:74 apps/timeline/models.py:105
+#: apps/timeline/models.py:174 apps/timeline/models.py:234
+#: apps/timeline/models.py:302 apps/timeline/models.py:413
 #: apps/timeline/templates/calendar.html:4
 #: apps/timeline/templates/calendar.html:9
 #: apps/timeline/templates/calendar.html:15
 #: apps/timeline/templates/calendar_overview.html:4
 #: apps/timeline/templates/calendar_overview.html:9
-#: quillkeep/settings/unfold.py:217 templates/partials/nav_links.html:29
+#: apps/timeline/templates/timeline.html:31 quillkeep/settings/unfold.py:217
+#: templates/partials/nav_links.html:29
 msgid "Calendar"
 msgstr "Calendrier"
 
@@ -3349,79 +3360,79 @@ msgstr ""
 msgid "End day out of range for this month."
 msgstr "Le jour de fin est hors de portée pour ce mois."
 
-#: apps/timeline/admin.py:303 apps/timeline/models.py:241
+#: apps/timeline/admin.py:303 apps/timeline/models.py:240
 msgid "Span"
 msgstr "Durée"
 
-#: apps/timeline/models.py:17
+#: apps/timeline/models.py:16
 msgid "Ex: ['Sol', 'Lun', ...']"
 msgstr "Ex : ['Sol', 'Lun', ...']"
 
-#: apps/timeline/models.py:18 apps/timeline/templates/calendar_overview.html:58
+#: apps/timeline/models.py:17 apps/timeline/templates/calendar_overview.html:59
 msgid "Weekdays"
 msgstr "Jours de la semaine"
 
-#: apps/timeline/models.py:22
+#: apps/timeline/models.py:21
 msgid "Allow years < 0 (before the Era)"
 msgstr "Autoriser les années < 0 (avant l'Ère)"
 
-#: apps/timeline/models.py:23
+#: apps/timeline/models.py:22
 msgid "Allow negative years"
 msgstr "Autoriser les années négatives"
 
-#: apps/timeline/models.py:28
+#: apps/timeline/models.py:27
 msgid "Ex: 'AE' / 'A.E.' / 'Ancient Era'"
 msgstr "Ex : 'EA' / 'E.A.' / 'Ère Ancienne'"
 
-#: apps/timeline/models.py:29
+#: apps/timeline/models.py:28
 msgid "Epoch label"
 msgstr "Libellé de l'ère de référence"
 
-#: apps/timeline/models.py:37 quillkeep/settings/unfold.py:222
+#: apps/timeline/models.py:36 quillkeep/settings/unfold.py:222
 msgid "Calendars"
 msgstr "Calendriers"
 
-#: apps/timeline/models.py:79
+#: apps/timeline/models.py:78
 msgid "Length (days)"
 msgstr "Durée (jours)"
 
-#: apps/timeline/models.py:82
+#: apps/timeline/models.py:81
 msgid "Intercalary month/day (always present)"
 msgstr "Mois/jour intercalaire (toujours présent)"
 
-#: apps/timeline/models.py:83
+#: apps/timeline/models.py:82
 msgid "Intercalary"
 msgstr "Intercalaire"
 
-#: apps/timeline/models.py:90
+#: apps/timeline/models.py:89
 msgid "Calendar month"
 msgstr "Mois du calendrier"
 
-#: apps/timeline/models.py:91
+#: apps/timeline/models.py:90
 msgid "Calendar months"
 msgstr "Mois du calendrier"
 
-#: apps/timeline/models.py:109
+#: apps/timeline/models.py:108
 msgid "0 allowed, negative if before the Era if desired"
 msgstr "0 autorisé, négatif si avant l'Ère si désiré"
 
-#: apps/timeline/models.py:110
+#: apps/timeline/models.py:109
 msgid "Year"
 msgstr "Année"
 
-#: apps/timeline/models.py:113
+#: apps/timeline/models.py:112
 msgid "Month"
 msgstr "Mois"
 
-#: apps/timeline/models.py:115
+#: apps/timeline/models.py:114
 msgid "Day"
 msgstr "Jour"
 
-#: apps/timeline/models.py:118
+#: apps/timeline/models.py:117
 msgid "Ordinal"
 msgstr "Ordinal"
 
-#: apps/timeline/models.py:125
+#: apps/timeline/models.py:124
 msgid ""
 "If checked: the date is considered approximate (display ~), but the ordinal "
 "is still calculated precisely."
@@ -3429,253 +3440,298 @@ msgstr ""
 "Si coché : la date est considérée comme approximative (affichage ~), mais "
 "l'ordinal est toujours calculé précisément."
 
-#: apps/timeline/models.py:128
+#: apps/timeline/models.py:127
 msgid "Vague"
 msgstr "Imprécis"
 
-#: apps/timeline/models.py:135
+#: apps/timeline/models.py:134
 msgid "Calendar instant"
 msgstr "Instant du calendrier"
 
-#: apps/timeline/models.py:136
+#: apps/timeline/models.py:135
 msgid "Calendar instants"
 msgstr "Instants du calendrier"
 
-#: apps/timeline/models.py:152
+#: apps/timeline/models.py:151
 msgid "The month does not belong to the calendar."
 msgstr "Le mois n'appartient pas au calendrier."
 
-#: apps/timeline/models.py:154
+#: apps/timeline/models.py:153
 msgid "Day out of range for this month."
 msgstr "Jour hors de portée pour ce mois."
 
-#: apps/timeline/models.py:181 apps/timeline/models.py:325
+#: apps/timeline/models.py:180 apps/timeline/models.py:322
 msgid "Start"
 msgstr "Début"
 
-#: apps/timeline/models.py:189 apps/timeline/models.py:334
+#: apps/timeline/models.py:188 apps/timeline/models.py:331
 msgid "End"
 msgstr "Fin"
 
-#: apps/timeline/models.py:193 apps/timeline/models.py:345
+#: apps/timeline/models.py:192 apps/timeline/models.py:342
 msgid "Start ordinal"
 msgstr "Ordinal de début"
 
-#: apps/timeline/models.py:200 apps/timeline/models.py:353
+#: apps/timeline/models.py:199 apps/timeline/models.py:350
 msgid "End ordinal"
 msgstr "Ordinal de fin"
 
-#: apps/timeline/models.py:207
+#: apps/timeline/models.py:206
 msgid "Calendar span"
 msgstr "Période du calendrier"
 
-#: apps/timeline/models.py:208
+#: apps/timeline/models.py:207
 msgid "Calendar spans"
 msgstr "Périodes du calendrier"
 
-#: apps/timeline/models.py:213
+#: apps/timeline/models.py:212
 msgid "Start does not belong to the calendar."
 msgstr "Le début n'appartient pas au calendrier."
 
-#: apps/timeline/models.py:215
+#: apps/timeline/models.py:214
 msgid "End does not belong to the calendar."
 msgstr "La fin n'appartient pas au calendrier."
 
-#: apps/timeline/models.py:217
+#: apps/timeline/models.py:216
 msgid "End < Start."
 msgstr "La fin est antérieure au début."
 
-#: apps/timeline/models.py:247
+#: apps/timeline/models.py:246
 msgid "Description (Markdown)"
 msgstr "Description (Markdown)"
 
-#: apps/timeline/models.py:268
+#: apps/timeline/models.py:267
 msgid "Calendar entry"
 msgstr "Entrée du calendrier"
 
-#: apps/timeline/models.py:269 quillkeep/settings/unfold.py:229
+#: apps/timeline/models.py:268 quillkeep/settings/unfold.py:229
 msgid "Calendar entries"
 msgstr "Entrées du calendrier"
 
-#: apps/timeline/models.py:284
+#: apps/timeline/models.py:283
 msgid "Entry"
 msgstr "Entrée"
 
-#: apps/timeline/models.py:290
+#: apps/timeline/models.py:289
 msgid "At least one of title, page, or session must be provided."
 msgstr "Au moins un des éléments titre, page ou session doit être fourni."
 
 #: apps/timeline/models.py:294
-msgid "The linked page must be of type 'Event'."
-msgstr "La page liée doit être de type 'Événement'."
-
-#: apps/timeline/models.py:297
 msgid "The span does not belong to the calendar."
 msgstr "La durée n'appartient pas au calendrier."
 
-#: apps/timeline/models.py:309
+#: apps/timeline/models.py:306
 msgid "Abbreviation"
 msgstr "Abréviation"
 
-#: apps/timeline/models.py:324
+#: apps/timeline/models.py:321
 msgid "Can be empty for an era with an undefined start."
 msgstr "Peut être vide pour une ère avec un début indéfini."
 
-#: apps/timeline/models.py:333
+#: apps/timeline/models.py:330
 msgid "Empty if the era is ongoing."
 msgstr "Vide si l'ère est en cours."
 
-#: apps/timeline/models.py:344
+#: apps/timeline/models.py:341
 msgid "Null if undefined start"
 msgstr "Nul si début indéfini"
 
-#: apps/timeline/models.py:352
+#: apps/timeline/models.py:349
 msgid "Null if undefined end"
 msgstr "Nul si fin indéfinie"
 
-#: apps/timeline/models.py:361
-#: apps/timeline/templates/calendar_overview.html:98
+#: apps/timeline/models.py:358
+#: apps/timeline/templates/calendar_overview.html:99
 #: quillkeep/settings/unfold.py:236
 msgid "Eras"
 msgstr "Ères"
 
-#: apps/timeline/models.py:375
+#: apps/timeline/models.py:372
 msgid "An era must have at least one bound (start or end)."
 msgstr "Une ère doit avoir au moins une limite (début ou fin)."
 
-#: apps/timeline/models.py:380
+#: apps/timeline/models.py:377
 msgid "The start instant does not belong to the calendar."
 msgstr "L'instant de début n'appartient pas au calendrier."
 
-#: apps/timeline/models.py:383
+#: apps/timeline/models.py:380
 msgid "The end instant does not belong to the calendar."
 msgstr "L'instant de fin n'appartient pas au calendrier."
 
-#: apps/timeline/models.py:387
+#: apps/timeline/models.py:384
 msgid "End of era < start of era."
 msgstr "La fin de l'ère est antérieure au début de l'ère."
 
-#: apps/timeline/models.py:427 apps/timeline/models.py:440
+#: apps/timeline/models.py:424 apps/timeline/models.py:437
 msgid "Season"
 msgstr "Saison"
 
-#: apps/timeline/models.py:428
-#: apps/timeline/templates/calendar_overview.html:70
+#: apps/timeline/models.py:425
+#: apps/timeline/templates/calendar_overview.html:71
 #: quillkeep/settings/unfold.py:243
 msgid "Seasons"
 msgstr "Saisons"
 
-#: apps/timeline/models.py:442
+#: apps/timeline/models.py:439
 msgid "Start month"
 msgstr "Mois de début"
 
-#: apps/timeline/models.py:443
+#: apps/timeline/models.py:440
 msgid "Start day"
 msgstr "Jour de début"
 
-#: apps/timeline/models.py:444
+#: apps/timeline/models.py:441
 msgid "End month"
 msgstr "Mois de fin"
 
-#: apps/timeline/models.py:445
+#: apps/timeline/models.py:442
 msgid "End day"
 msgstr "Jour de fin"
 
-#: apps/timeline/models.py:451
+#: apps/timeline/models.py:448
 msgid "Season segment"
 msgstr "Segment de saison"
 
-#: apps/timeline/models.py:452
+#: apps/timeline/models.py:449
 msgid "Season segments"
 msgstr "Segments de saison"
 
-#: apps/timeline/templates/calendar.html:10
-msgid "No calendar has been defined, please create one."
-msgstr "Aucun calendrier n'a été défini, veuillez en créer un."
+#: apps/timeline/templates/_calendar_tabs.html:2
+msgid "Calendar views"
+msgstr "Vues du calendrier"
 
-#: apps/timeline/templates/calendar.html:17
-msgid "See the calendar overview"
-msgstr "Voir l'aperçu du calendrier"
+#: apps/timeline/templates/_calendar_tabs.html:6
+msgid "List"
+msgstr "Liste"
 
-#: apps/timeline/templates/calendar.html:75
-msgid "No entries."
-msgstr "Aucune entrée."
+#: apps/timeline/templates/_calendar_tabs.html:11
+#: apps/timeline/templates/timeline.html:4
+#: apps/timeline/templates/timeline.html:16
+#: apps/timeline/templates/timeline.html:73
+msgid "Timeline"
+msgstr "Frise"
 
-#: apps/timeline/templates/calendar.html:79
-msgid "Compact timeline"
-msgstr "Chronologie compacte"
-
-#: apps/timeline/templates/calendar.html:115
-msgid "Nothing to display for now."
-msgstr "Rien à afficher pour le moment."
-
+#: apps/timeline/templates/_calendar_tabs.html:16
 #: apps/timeline/templates/calendar_overview.html:4
 #: apps/timeline/templates/calendar_overview.html:9
 msgid "Overview"
 msgstr "Aperçu"
 
-#: apps/timeline/templates/calendar_overview.html:13
+#: apps/timeline/templates/calendar.html:10
+#: apps/timeline/templates/timeline.html:17
+msgid "No calendar has been defined, please create one."
+msgstr "Aucun calendrier n'a été défini, veuillez en créer un."
+
+#: apps/timeline/templates/calendar.html:74
+msgid "No entries."
+msgstr "Aucune entrée."
+
+#: apps/timeline/templates/calendar_overview.html:14
 msgid "Current date"
 msgstr "Date actuelle"
 
-#: apps/timeline/templates/calendar_overview.html:20
+#: apps/timeline/templates/calendar_overview.html:21
 msgid "Determined as the"
 msgstr "Déterminé comme le"
 
-#: apps/timeline/templates/calendar_overview.html:20
+#: apps/timeline/templates/calendar_overview.html:21
 msgid "last recorded date"
 msgstr "dernière date enregistrée"
 
-#: apps/timeline/templates/calendar_overview.html:20
+#: apps/timeline/templates/calendar_overview.html:21
 msgid "among the calendar entries."
 msgstr "parmi les entrées du calendrier."
 
-#: apps/timeline/templates/calendar_overview.html:23
+#: apps/timeline/templates/calendar_overview.html:24
 msgid "No date recorded yet."
 msgstr "Aucune date enregistrée pour le moment."
 
-#: apps/timeline/templates/calendar_overview.html:28
+#: apps/timeline/templates/calendar_overview.html:29
 msgid "Structure"
 msgstr "Structure"
 
-#: apps/timeline/templates/calendar_overview.html:31
+#: apps/timeline/templates/calendar_overview.html:32
 msgid "days per week"
 msgstr "jours par semaine"
 
-#: apps/timeline/templates/calendar_overview.html:33
+#: apps/timeline/templates/calendar_overview.html:34
 msgid "months"
 msgstr "mois"
 
-#: apps/timeline/templates/calendar_overview.html:33
+#: apps/timeline/templates/calendar_overview.html:34
 msgid "days per year"
 msgstr "jours par an"
 
-#: apps/timeline/templates/calendar_overview.html:37
+#: apps/timeline/templates/calendar_overview.html:38
 msgid "Months"
 msgstr "Mois"
 
-#: apps/timeline/templates/calendar_overview.html:46
+#: apps/timeline/templates/calendar_overview.html:47
 msgid "days"
 msgstr "jours"
 
-#: apps/timeline/templates/calendar_overview.html:48
+#: apps/timeline/templates/calendar_overview.html:49
 msgid "intercalary"
 msgstr "intercalaire"
 
-#: apps/timeline/templates/calendar_overview.html:54
+#: apps/timeline/templates/calendar_overview.html:55
 msgid "Intercalary means that a month is added to adjust the calendar."
 msgstr ""
 "Intercalaire signifie qu'un mois est ajouté pour ajuster le calendrier."
 
-#: apps/timeline/templates/calendar_overview.html:93
+#: apps/timeline/templates/calendar_overview.html:94
 msgid "No seasons defined."
 msgstr "Aucune saison définie."
 
-#: apps/timeline/templates/calendar_overview.html:144
+#: apps/timeline/templates/calendar_overview.html:145
 msgid "No eras defined."
 msgstr "Aucune ère définie."
 
-#: apps/timeline/views.py:45
+#: apps/timeline/templates/timeline.html:22
+msgid "Events"
+msgstr "Événements"
+
+#: apps/timeline/templates/timeline.html:23
+msgid "Lives"
+msgstr "Vies"
+
+#: apps/timeline/templates/timeline.html:25
+msgid "Nothing to show yet."
+msgstr "Rien à montrer pour l'instant."
+
+#: apps/timeline/templates/timeline.html:27
+#, python-brace-format
+msgid "{count} entries here: click to zoom in"
+msgstr "{count} entrées ici : cliquez pour zoomer"
+
+#: apps/timeline/templates/timeline.html:28
+msgid "Numbered mark: several entries close together, click to zoom in"
+msgstr "Pastille numérotée : plusieurs entrées proches, cliquez pour zoomer"
+
+#: apps/timeline/templates/timeline.html:29
+#, python-brace-format
+msgid "{shown} of {total} entries shown"
+msgstr "{shown} entrées affichées sur {total}"
+
+#: apps/timeline/templates/timeline.html:62
+msgid "Show everything"
+msgstr "Tout afficher"
+
+#: apps/timeline/templates/timeline.html:65
+msgid "Drag to move, Ctrl + scroll to zoom, click a numbered mark to open it."
+msgstr ""
+"Glissez pour déplacer, Ctrl + molette pour zoomer, cliquez sur une pastille "
+"numérotée pour l'ouvrir."
+
+#: apps/timeline/templates/timeline.html:79
+msgid "The timeline needs JavaScript."
+msgstr "La frise a besoin de JavaScript."
+
+#: apps/timeline/templates/timeline.html:80
+msgid "See the list of entries"
+msgstr "Voir la liste des entrées"
+
+#: apps/timeline/views.py:48
 msgid "No calendar has been defined yet."
 msgstr "Aucun calendrier n'a encore été défini."
 

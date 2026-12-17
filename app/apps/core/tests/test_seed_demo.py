@@ -37,7 +37,9 @@ class SeedDemoTests(InstanceTestCase):
         )
         self.assertEqual(Calendar.objects.get().year_length(), 240)
         self.assertEqual(Campaign.objects.get().sessions.count(), len(world.SESSIONS))
-        self.assertEqual(CalendarEntry.objects.count(), len(world.ENTRIES))
+        self.assertEqual(
+            CalendarEntry.objects.count(), len(world.ENTRIES) + len(world.SESSION_DATES)
+        )
         self.assertEqual(Relation.objects.count(), len(world.RELATIONS))
         self.assertEqual(Era.objects.count(), len(world.ERAS))
 
@@ -94,6 +96,18 @@ class SeedDemoTests(InstanceTestCase):
         for name, _abbrev, _color, start, end in world.ERAS:
             if end:
                 self.assertLess(start, end, name)
+
+    def test_the_sessions_are_on_the_calendar_and_the_lives_have_an_end(self):
+        self.seed()
+        numbers = {number for number, *_ in world.SESSIONS}
+        self.assertEqual(set(world.SESSION_DATES), numbers)
+        self.assertEqual(
+            CalendarEntry.objects.exclude(session=None).count(), len(numbers)
+        )
+        lives = CalendarEntry.objects.filter(
+            page__type=Page.TYPE_PERSON, span__end__isnull=False
+        )
+        self.assertGreaterEqual(lives.count(), 2)
 
     def test_refuses_a_wiki_that_already_has_pages(self):
         Page.objects.create(title="Mine", slug="mine")

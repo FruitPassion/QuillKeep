@@ -5,6 +5,7 @@ import forceAtlas2 from 'graphology-layout-forceatlas2';
 import Sigma from 'sigma';
 import {extremityArrow, layerFill, layerPlain} from 'sigma/rendering';
 import {layerBorder} from '@sigma/node-border';
+import {TYPE_COLOURS} from '../common/page-types.js';
 
 // The family of each relation type (the server offers one checkbox per family).
 const FAMILIES = {
@@ -25,18 +26,6 @@ const FAMILY_COLOURS = {
     family: '#d97706',
     hierarchy: '#7c3aed',
     other: '#0891b2',
-};
-const TYPE_COLOURS = {
-    person: '#2563eb',
-    place: '#16a34a',
-    item: '#d97706',
-    org: '#7c3aed',
-    event: '#db2777',
-    creature: '#b45309',
-    faction: '#9333ea',
-    power: '#0891b2',
-    tech: '#64748b',
-    generic: '#6b7280',
 };
 const GHOST_COLOUR = '#dc2626';
 // Relations that read one way, from the page that declares them: drawn with an arrow.

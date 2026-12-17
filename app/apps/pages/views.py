@@ -21,7 +21,7 @@ from pages.utils import extract_first_image_url, extract_first_paragraph
 from setup.modules import CALENDAR, CAMPAIGNS, HEALTH, is_enabled
 from setup.services import get_instance_settings
 from timeline.models import CalendarEntry
-from timeline.utils import instant_labels
+from timeline.utils import label_entries
 
 
 def _unlinked_mentions(page, request) -> int:
@@ -95,15 +95,10 @@ def page_detail(request, path=""):
     entries_qs = CalendarEntry.objects.none()
     if is_enabled(CALENDAR, request):
         entries_qs = CalendarEntry.objects.select_related(
-            "span", "span__start", "span__end", "calendar"
+            "span", "span__start__month", "span__end__month", "calendar"
         ).filter(page=page)
-    calendar_entries = []
-    for e in entries_qs:
-        meta = instant_labels(e.span.start)
-        e.era_label = meta["era_label"]
-        e.era = meta["era"]
-        e.season = meta["season"]
-        calendar_entries.append(e)
+    calendar_entries = list(entries_qs)
+    label_entries(calendar_entries)
 
     relations = _relations(outs, ins, request.user)
     sessions = _newest_first([*related_sessions, *backlink_sessions])

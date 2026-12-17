@@ -1621,6 +1621,9 @@ ERAS = [
 
 # Calendar entries: (title, start, end or None, page slug or None, description)
 ENTRIES = [
+    # Lives: a character page with a start and an end.
+    ("Teodor Brand", (74, 2, 9), (139, 5, 20), "teodor-brand", ""),
+    ("Aldous Ashgrove", (233, 3, 4), (281, 7, 9), "aldous-ashgrove", ""),
     ("The Landing", (1, 2, 10), None, "the-landing", ""),
     (
         "The first lantern is lit on the causeway",
@@ -1666,6 +1669,15 @@ ENTRIES = [
     ("Lantern Night", (299, 8, 30), None, "lantern-night", "The last of year 299."),
     ("Veyra today", (300, 2, 18), None, "veyran-history", ""),
 ]
+
+# The day of each session, by number: (year, month, day).
+SESSION_DATES = {
+    1: (300, 2, 15),
+    2: (300, 2, 19),
+    3: (300, 2, 27),
+    4: (300, 3, 6),
+    5: (300, 3, 14),
+}
 
 CAMPAIGN = (
     "The Lantern Road",

@@ -1,0 +1,18 @@
+{% load i18n %}
+<nav class="cal-tabs" aria-label="{% trans "Calendar views" %}">
+    <a href="{% url 'calendar' %}"
+       {% if current == "list" %}aria-current="page"{% endif %}>
+        <i class="fa-solid fa-list" aria-hidden="true"></i>
+        {% trans "List" %}
+    </a>
+    <a href="{% url 'calendar-timeline' %}"
+       {% if current == "timeline" %}aria-current="page"{% endif %}>
+        <i class="fa-solid fa-timeline" aria-hidden="true"></i>
+        {% trans "Timeline" %}
+    </a>
+    <a href="{% url 'calendar-overview' %}"
+       {% if current == "overview" %}aria-current="page"{% endif %}>
+        <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+        {% trans "Overview" %}
+    </a>
+</nav>

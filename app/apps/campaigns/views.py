@@ -5,7 +5,7 @@ from django.views.decorators.http import require_GET
 from campaigns.models import Campaign, Session
 from setup.modules import CALENDAR, CAMPAIGNS, is_enabled, module_required
 from timeline.models import CalendarEntry
-from timeline.utils import instant_labels
+from timeline.utils import label_entries
 
 
 @require_GET
@@ -47,14 +47,10 @@ def session_detail(request, slug, session_id):
     if is_enabled(CALENDAR, request):
         session_entries = list(
             CalendarEntry.objects.select_related(
-                "span", "span__start", "span__end", "calendar"
+                "span", "span__start__month", "span__end__month", "calendar"
             ).filter(session=sess)
         )
-    for e in session_entries:
-        meta = instant_labels(e.span.start)
-        e.era_label = meta["era_label"]
-        e.era = meta["era"]
-        e.season = meta["season"]
+    label_entries(session_entries)
 
     return render(
         request,

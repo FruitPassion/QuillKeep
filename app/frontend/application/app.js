@@ -17,3 +17,7 @@ for (const section of document.querySelectorAll('[data-graph]')) {
     }
     section.addEventListener('toggle', load, {once: true});
 }
+
+// The timeline of the calendar, only for its own page.
+const timeline = document.querySelector('[data-timeline]');
+if (timeline) import('../timeline/timeline.js').then(({mount}) => mount(timeline));

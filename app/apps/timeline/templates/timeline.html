@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Timeline" %}{% if calendar %} : {{ calendar.name }}{% endif %}{% endblock %}
+
+{% block supplementary %}
+    <link rel="stylesheet" href="{% static "css/pages/timeline.css" %}">
+{% endblock %}
+
+{# No sidebar: the timeline takes the whole width. #}
+{% block columns %}{% endblock %}
+
+{% block content %}
+    {% if not calendar %}
+        <section class="space-y-8">
+            <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Timeline" %}</h1>
+            <p class="text-[var(--neutral-600)]">{% trans "No calendar has been defined, please create one." %}</p>
+        </section>
+    {% else %}
+        <section class="space-y-4"
+                 data-timeline
+                 data-lane-event="{% trans "Events" %}"
+                 data-lane-life="{% trans "Lives" %}"
+                 data-lane-session="{% trans "Sessions" %}"
+                 data-empty="{% trans "Nothing to show yet." %}"
+                 data-empty-filtered="{% trans "Nothing matches these filters." %}"
+                 data-cluster="{% trans "{count} entries here: click to zoom in" %}"
+                 data-legend-cluster="{% trans "Numbered mark: several entries close together, click to zoom in" %}"
+                 data-status="{% trans "{shown} of {total} entries shown" %}">
+            <header class="space-y-2">
+                <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">{% trans "Calendar" %} - {{ calendar.name }}</h1>
+                {% include "_calendar_tabs.html" with current="timeline" %}
+            </header>
+            <form class="tl-filters card" data-timeline-filters>
+                <label class="tl-field" data-filter="type" {% if not types %}hidden{% endif %}>
+                    <span>{% trans "Type of page" %}</span>
+                    <select name="type"><option value="">{% trans "All" %}</option></select>
+                </label>
+                <label class="tl-field" data-filter="tag" {% if not tags %}hidden{% endif %}>
+                    <span>{% trans "Tag" %}</span>
+                    <select name="tag"><option value="">{% trans "All" %}</option></select>
+                </label>
+                <label class="tl-field" data-filter="campaign" {% if not campaigns %}hidden{% endif %}>
+                    <span>{% trans "Campaign" %}</span>
+                    <select name="campaign"><option value="">{% trans "All" %}</option></select>
+                </label>
+                <button type="reset" class="btn btn-outline btn-sm tl-reset">
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    {% trans "Reset" %}
+                </button>
+            </form>
+            <div class="tl-toolbar">
+                <button type="button" class="tl-tool" data-timeline-action="zoom-in"
+                        title="{% trans "Zoom in" %}" aria-label="{% trans "Zoom in" %}">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="tl-tool" data-timeline-action="zoom-out"
+                        title="{% trans "Zoom out" %}" aria-label="{% trans "Zoom out" %}">
+                    <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="tl-tool" data-timeline-action="fit"
+                        title="{% trans "Show everything" %}" aria-label="{% trans "Show everything" %}">
+                    <i class="fa-solid fa-maximize" aria-hidden="true"></i>
+                </button>
+                <span class="tl-hint">{% trans "Drag to move, Ctrl + scroll to zoom, click a numbered mark to open it." %}</span>
+            </div>
+            <div class="tl-frame">
+                <div class="tl-gutter" data-timeline-gutter aria-hidden="true"></div>
+                <div class="tl-plot"
+                     data-timeline-plot
+                     tabindex="0"
+                     role="group"
+                     aria-label="{% trans "Timeline" %}"></div>
+            </div>
+            <p class="tl-status" data-timeline-status role="status" aria-live="polite"></p>
+            <ul class="tl-legend" data-timeline-legend></ul>
+            <noscript>
+                <p class="tl-note">
+                    {% trans "The timeline needs JavaScript." %}
+                    <a href="{% url 'calendar' %}">{% trans "See the list of entries" %}</a>
+                </p>
+            </noscript>
+            {{ data|json_script:"timeline-data" }}
+        </section>
+    {% endif %}
+{% endblock %}

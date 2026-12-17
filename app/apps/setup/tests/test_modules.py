@@ -80,7 +80,7 @@ class ModuleTestCase(InstanceTestCase):
             f"/campaigns/road/session/{self.session.pk}/",
         )
 
-    calendar_urls = ("/calendar/", "/calendar/overview/")
+    calendar_urls = ("/calendar/", "/calendar/overview/", "/calendar/timeline/")
 
 
 class ModuleSettingTests(ModuleTestCase):

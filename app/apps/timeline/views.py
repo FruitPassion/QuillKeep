@@ -2,38 +2,43 @@ from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET
 
-from setup.modules import CALENDAR, CAMPAIGNS, is_enabled, module_required
+from setup.modules import CALENDAR, module_required
 from timeline.models import Calendar, CalendarEntry, Era, Season
-from timeline.utils import entry_visible_for, format_instant, instant_labels
+from timeline.payload import timeline_data
+from timeline.utils import CalendarContext, format_instant, visible_entries
 
 
 @require_GET
 @module_required(CALENDAR)
 def calendar(request, slug=None):
     cal = Calendar.get_active_calendar()
-    entries_qs = (
-        CalendarEntry.objects.select_related(
-            "span", "span__start", "span__end", "page", "session"
-        )
-        .filter(calendar=cal)
-        .order_by("span__start_ordinal", "id")
-    )
-    campaigns_enabled = is_enabled(CAMPAIGNS, request)
     entries = []
-    for e in entries_qs:
-        if not entry_visible_for(request.user, e):
-            continue
-        if e.session_id and not campaigns_enabled:
-            # The entry may stay, but nothing of the session or its campaign shows.
-            if not (e.title or e.page_id):
-                continue
-            e.session = None  # for display only: never saved
-        meta = instant_labels(e.span.start)
-        e.era_label = meta["era_label"]
-        e.era = meta["era"]
-        e.season = meta["season"]
-        entries.append(e)
+    if cal:
+        entries = visible_entries(request, cal, CalendarContext(cal))
     return render(request, "calendar.html", {"calendar": cal, "entries": entries})
+
+
+@require_GET
+@module_required(CALENDAR)
+def calendar_timeline(request):
+    cal = Calendar.get_active_calendar()
+    if not cal:
+        return render(request, "timeline.html", {"calendar": None})
+    context = CalendarContext(cal)
+    data = timeline_data(
+        request, context, visible_entries(request, cal, context, labelled=False)
+    )
+    return render(
+        request,
+        "timeline.html",
+        {
+            "calendar": cal,
+            "data": data,
+            "types": data["filters"]["types"],
+            "tags": data["filters"]["tags"],
+            "campaigns": data["filters"]["campaigns"],
+        },
+    )
 
 
 @require_GET

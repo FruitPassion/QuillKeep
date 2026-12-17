@@ -5,7 +5,6 @@ from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
 from multilingual.query import TranslatableManager
-from pages.models import Page
 
 
 class Calendar(models.Model):
@@ -290,8 +289,6 @@ class CalendarEntry(models.Model):
                 _("At least one of title, page, or session must be provided.")
             )
 
-        if self.page_id and self.page.type != Page.TYPE_EVENT:
-            raise ValidationError(_("The linked page must be of type 'Event'."))
         if self.span_id and self.calendar_id:
             if self.span.calendar_id != self.calendar_id:
                 raise ValidationError(_("The span does not belong to the calendar."))
