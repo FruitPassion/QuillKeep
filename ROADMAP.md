@@ -33,10 +33,9 @@ The basics of a wiki: backlinks, [[Title]] links in the Obsidian syntax, wanted 
 
 Moving in and writing: import from Obsidian or a folder of Markdown files, syntax colouring, page templates, consistency checks, favourites.
 
-- [ ] **Page templates** (Medium): Start a new page from a template so that recurring kinds of content keep the same structure.
-- [ ] **Consistency dashboard** (Medium): Report the pages that lack a summary, tags, a date or a section, with completeness rules per page type.
 - [x] **Import** (High): Import a world from Obsidian or from a folder of Markdown files.
 - [x] **Markdown syntax colouring** (High): Colour the Markdown while writing, including the blocks of the wiki (GM notes, maps, images).
+- [x] **Page templates** (Medium): Start a new page from a template so that recurring kinds of content keep the same structure.
 - [x] **Favourites** (Low): Mark a page as a favourite or as "read later" with a personal flag.
 
 ## v0.4 – What the table knows
@@ -70,6 +69,7 @@ Good ideas without a date: taken up when the milestones above are well advanced.
 
 - [ ] **Editorial workflow** (Medium): Scheduled publication and review states (in review, approved) for pages, on top of the existing drafts.
 - [ ] **Export** (Medium): Export parts of the wiki as Markdown, PDF or EPUB, to write offline.
+- [ ] **Consistency dashboard** (Medium): Report the pages that lack a summary, tags, a date or a section, with completeness rules per page type.
 - [ ] **Comments** (Low): Comments and private notes on pages, for collaborative writing.
 - [ ] **Map layers** (Low): Show several layers (regions, routes, eras) on a single map and switch them on and off.
 - [ ] **Narrative metadata** (Low): Record the point of view, the tone or the genre of each page.
