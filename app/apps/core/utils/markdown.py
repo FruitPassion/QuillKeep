@@ -18,6 +18,7 @@ from markdown.treeprocessors import Treeprocessor
 from markdown.util import STX, AtomicString
 
 from core import versions
+from core.certainty import CERTAINTY_CHOICES, MARKED_LEVELS
 from setup.languages import render_key
 from setup.modules import MAPS, is_enabled
 
@@ -63,7 +64,7 @@ class _GMAdmonitionProcessor(AdmonitionProcessor):
 
 
 _FENCE_OPENING = re.compile(
-    r"(?:^|\n)[ ]{0,3}:::[ \t]*gm(?![\w-])[ \t]*(?P<title>[^\n]*?)[ \t]*(?:\n|$)",
+    r"(?:^|\n)[ ]{0,3}:::[ \t]*(?P<kind>gm|pov)(?![\w-])[ \t]*(?P<title>[^\n]*?)[ \t]*(?:\n|$)",
     re.IGNORECASE,
 )
 _FENCE_CLOSING = re.compile(r"[ ]{0,3}:::[ \t]*$")
@@ -73,6 +74,9 @@ _FENCE_ANY_OPENING = re.compile(r"[ ]{0,3}:::[ \t]*[\w-]")
 # The text-level cleaning is looser than the parser (any indentation, blockquote marks): it may
 # take out too much, never too little. See ``strip_gm_notes``.
 _LOOSE_OPENING = re.compile(r"[ \t]*:::[ \t]*gm(?![\w-])", re.IGNORECASE)
+_LOOSE_POV_OPENING = re.compile(
+    r"[ \t]*:::[ \t]*pov(?![\w-])[ \t]*(?P<title>.*)", re.IGNORECASE
+)
 _LOOSE_ANY_OPENING = re.compile(r"[ \t]*:::[ \t]*[\w-]")
 _LOOSE_CLOSING = re.compile(r"[ \t]*:::[ \t]*$")
 
@@ -103,8 +107,41 @@ def _read_fence_body(chunk: str, blocks: list[str]) -> tuple[list[str], str]:
         chunk = blocks.pop(0)
 
 
+def _unquoted(title: str) -> str:
+    title = title.strip()
+    if len(title) >= 2 and title[0] == title[-1] and title[0] in "\"'":
+        title = title[1:-1].strip()
+    return title
+
+
+def _read_pov_heading(text: str) -> tuple[str, str, bool]:
+    """The narrator, the certainty and "for game masters only" of ``:::pov Narrator | rumour, gm``.
+
+    What follows the last ``|`` is a list of options only if every word of it is one: otherwise it
+    is part of the narrator (``[[The Empire|the Empire]]`` is a link, not a certainty).
+    """
+    title = text.strip()
+    head, bar, tail = title.rpartition("|")
+    words = [word.lower() for word in re.split(r"[,\s]+", tail.strip()) if word]
+    if bar and words and all(word in _POV_OPTIONS for word in words):
+        title = head.strip()
+    else:
+        words = []
+    level = next((word for word in words if word in MARKED_LEVELS), "")
+    return _unquoted(title), level, GM_CLASS in words
+
+
+_POV_OPTIONS = {GM_CLASS, *MARKED_LEVELS}
+POV_CLASS = "pov"
+
+
+def _is_pov(element) -> bool:
+    return element.tag == "div" and POV_CLASS in element.get("class", "").split()
+
+
 class _GMFenceProcessor(BlockProcessor):
-    """``:::gm Title`` ... ``:::``, a note bounded by its two lines."""
+    """``:::gm Title`` ... ``:::``, a note bounded by its two lines; and ``:::pov Narrator``
+    ... ``:::``, the same passage as one narrator tells it."""
 
     def test(self, parent, block):
         return bool(_FENCE_OPENING.search(block))
@@ -116,19 +153,25 @@ class _GMFenceProcessor(BlockProcessor):
         if before.strip():
             self.parser.parseBlocks(parent, [before])
 
-        title = opening["title"].strip()
-        if len(title) >= 2 and title[0] == title[-1] and title[0] in "\"'":
-            title = title[1:-1].strip()
-
         body, after = _read_fence_body(block[opening.end() :], blocks)
 
-        # Not yet "admonition": the admonition processor would take the indented block that
-        # follows for the rest of this note. The labeler below gives it that class.
         note = etree.SubElement(parent, "div")
-        note.set("class", GM_CLASS)
         heading = etree.SubElement(note, "p")
-        heading.text = title or gettext("GM note")
-        heading.set("class", "admonition-title")
+        if opening["kind"].lower() == POV_CLASS:
+            title, level, gm_only = _read_pov_heading(opening["title"])
+            # Only for game masters: the same class as a note, so that whoever may not read it
+            # never receives it (see ``_GMNotesRemover``).
+            note.set("class", f"{POV_CLASS} {GM_CLASS}" if gm_only else POV_CLASS)
+            heading.set("class", "pov-title")
+            heading.text = title or gettext("Neutral version")
+            if level:
+                heading.set("data-pov-certainty", str(dict(CERTAINTY_CHOICES)[level]))
+        else:
+            # Not yet "admonition": the admonition processor would take the indented block that
+            # follows for the rest of this note. The labeler below gives it that class.
+            note.set("class", GM_CLASS)
+            heading.set("class", "admonition-title")
+            heading.text = _unquoted(opening["title"]) or gettext("GM note")
         self.parser.parseChunk(note, "\n\n".join(body))
 
         if after.strip("\n"):
@@ -143,7 +186,7 @@ class _GMNotesLabeler(Treeprocessor):
         for node in root.iter("div"):
             if not _is_gm_note(node):
                 continue
-            node.set("class", "admonition gm")
+            node.set("class", "pov gm" if _is_pov(node) else "admonition gm")
             if len(node) and node[0].tag == "p":
                 # The title: the stylesheet reads the label from it with attr().
                 node[0].set("data-gm-label", label)
@@ -159,6 +202,32 @@ class _GMNotesRemover(Treeprocessor):
                     prune(child)
 
         prune(root)
+
+
+class _PovGrouper(Treeprocessor):
+    """Versions that follow each other are the tabs of one group, where they are written."""
+
+    def run(self, root):
+        def group(parent):
+            children = list(parent)
+            run = []
+            for child in [*children, None]:
+                if child is not None and _is_pov(child):
+                    run.append(child)
+                    continue
+                if run:
+                    wrapper = etree.Element("div")
+                    wrapper.set("class", "pov-group")
+                    parent.insert(list(parent).index(run[0]), wrapper)
+                    for version in run:
+                        parent.remove(version)
+                        wrapper.append(version)
+                        group(version)
+                    run = []
+                if child is not None:
+                    group(child)
+
+        group(root)
 
 
 class _GMAdmonitionExtension(AdmonitionExtension):
@@ -179,6 +248,8 @@ class _GMAdmonitionExtension(AdmonitionExtension):
         else:
             # Before the inline and "toc" processors: nothing of a removed note is left in the page.
             md.treeprocessors.register(_GMNotesRemover(md), "gm_notes_remover", 25)
+        # After the removal: the versions around a removed one are neighbours.
+        md.treeprocessors.register(_PovGrouper(md), "pov_grouper", 24)
 
 
 # ------------------------------------------------------------------ [[links]]
@@ -431,30 +502,74 @@ def _body_indent(line: str) -> int | None:
     return len(text) - len(text.lstrip())
 
 
+def _lines_of(md_text: str) -> list[str]:
+    # A browser sends CRLF; the parser reads it as LF, and so must the cleaning of the text.
+    return (md_text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+
+
+def _opens_gm_only_block(line: str) -> bool:
+    """Whether a line opens a ``:::`` block that only game masters receive: a note, or a version
+    of a passage that is marked ``gm``."""
+    text = _without_quote_marks(line)
+    if _LOOSE_OPENING.match(text):
+        return True
+    pov = _LOOSE_POV_OPENING.match(text)
+    return bool(pov) and _read_pov_heading(pov["title"])[2]
+
+
+def _end_of_block(lines: list[str], start: int) -> tuple[int, bool]:
+    """Where the ``:::`` block opened on ``lines[start]`` ends: the index of the line after its
+    closing line (the end of the text if there is none), and whether it was closed.
+
+    The indentation of each block still open is kept: a closing line indented far more than its
+    block is no closing line for the parser, so it is not one here either.
+    """
+    open_blocks = [_body_indent(lines[start])]
+    i = start + 1
+    while i < len(lines):
+        text = _without_quote_marks(lines[i])
+        if _LOOSE_ANY_OPENING.match(text):
+            open_blocks.append(_body_indent(lines[i]))
+        elif _LOOSE_CLOSING.match(text) and (
+            _body_indent(lines[i]) <= open_blocks[-1] + 3
+        ):
+            open_blocks.pop()
+            if not open_blocks:
+                return i + 1, True
+        i += 1
+    return i, False
+
+
+def common_text(md_text: str) -> str:
+    """What every reader gets whichever version they pick: the text without its ``:::pov``
+    blocks. A text that is only versions gives the body of the first one instead (a preview needs
+    some words).
+    """
+    lines = _lines_of(md_text)
+    kept, first, i = [], None, 0
+    while i < len(lines):
+        if _LOOSE_POV_OPENING.match(_without_quote_marks(lines[i])):
+            end, closed = _end_of_block(lines, i)
+            if first is None:
+                first = lines[i + 1 : end - 1 if closed else end]
+            i = end
+            continue
+        kept.append(lines[i])
+        i += 1
+    text = "\n".join(kept)
+    return text if text.strip() or first is None else "\n".join(first)
+
+
 def strip_gm_notes(md_text: str) -> str:
     """The Markdown source without its GM notes, for what is not rendered (thumbnails, links).
 
     Best effort on the text; what a reader sees is decided by ``render_markdown``.
     """
-    # A browser sends CRLF; the parser reads it as LF, and so must this.
-    lines = (md_text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    lines = _lines_of(md_text)
     kept, i = [], 0
     while i < len(lines):
-        if _LOOSE_OPENING.match(_without_quote_marks(lines[i])):
-            # To the closing line of this block, or to the end of the text if there is none. The
-            # indentation of each block still open is kept: a closing line indented far more than
-            # its block is no closing line for the parser, so it is not one here either.
-            open_blocks = [_body_indent(lines[i])]
-            i += 1
-            while i < len(lines) and open_blocks:
-                text = _without_quote_marks(lines[i])
-                if _LOOSE_ANY_OPENING.match(text):
-                    open_blocks.append(_body_indent(lines[i]))
-                elif _LOOSE_CLOSING.match(text) and (
-                    _body_indent(lines[i]) <= open_blocks[-1] + 3
-                ):
-                    open_blocks.pop()
-                i += 1
+        if _opens_gm_only_block(lines[i]):
+            i = _end_of_block(lines, i)[0]
             continue
         opening = _GM_OPENING.match(lines[i])
         if not opening or GM_CLASS not in opening["classes"].lower().split():
@@ -537,7 +652,7 @@ _ALLOWED_ATTRS = {
     "span": {"class"},
     "img": {"src", "alt", "title", "class", "width", "height", "loading", "decoding"},
     "a": {"href", "title", "target", "rel", "class", "data-page-id"},
-    "p": {"data-gm-label"},
+    "p": {"data-gm-label", "data-pov-certainty"},
     "i": {"class", "aria-hidden"},
     "div": {"id", "class"}
     | {f"data-{k}" for k in ["map", "lat", "lng", "zoom", "geojson", "error"]},

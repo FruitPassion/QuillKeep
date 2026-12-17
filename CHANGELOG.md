@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **Points of view**: a passage can be told by several narrators, between `:::pov Narrator` and
+  `:::` (a *Point of view* button in the editor asks for the narrator, how certain that version is
+  and whether only game masters see it). Versions that follow each other become tabs, and choosing a
+  narrator in one group chooses it in the others; without script they are listed one under the
+  other. A `[[link]]` as the narrator puts the page among the pages that mention the narrator's.
+  `| gm` makes a version that only game masters receive, removed on the server like a GM note.
 - **Discord announcements** (a module, off by default: `ENABLE_ANNOUNCEMENTS`). Webhooks, made in the
   admin, post a new page, a changed page or a new session in a Discord channel, with a link to the
   wiki. A general channel only gets what every visitor can read; the webhook of a campaign is the

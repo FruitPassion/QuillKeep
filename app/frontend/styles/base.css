@@ -1490,7 +1490,8 @@ a.external-link {
     mask: var(--gm-eye) center / contain no-repeat;
 }
 
-.admonition.gm {
+.admonition.gm,
+.pov.gm {
     --gm-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E");
 }
 
@@ -1514,6 +1515,159 @@ html:not(.dark) .admonition.gm > p:first-child {
 @media print {
     .admonition.gm {
         break-inside: avoid;
+    }
+}
+
+/* ------------------------------------------------------------------ points of view
+   `:::pov Narrator` in the Markdown renders as <div class="pov">; the ones that follow each other
+   are in a <div class="pov-group"> (see core.utils.markdown). Without script they follow each
+   other, each under its title (the first <p>, the sanitiser drops its class); pov-tabs.js makes
+   tabs of them. A version marked "gm" is a note as well, and only game masters receive it. */
+.pov-group {
+    margin: var(--space-24, 1.5rem) 0;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: var(--radius-sm, 0.375rem);
+    overflow: hidden;
+}
+
+.pov {
+    padding: 0.75rem 1rem 0.5rem 1.25rem;
+    border-left: 4px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.pov-group:not(.pov-group--tabs) > .pov + .pov {
+    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.pov > p:first-child {
+    margin: 0 0 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.pov > p:first-child[data-pov-certainty]::after {
+    content: "· " attr(data-pov-certainty);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.pov > :last-child {
+    margin-bottom: 0.25rem;
+}
+
+/* A version for game masters only: the look of a GM note. */
+.pov.gm {
+    border-left: 5px solid var(--accent-500, #4460c8);
+    background: color-mix(in srgb, var(--accent-500, #4460c8) 12%, var(--card-bg, transparent));
+}
+
+.pov.gm > p:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-400, #6f86d6);
+}
+
+html:not(.dark) .pov.gm > p:first-child {
+    color: var(--accent-700, #2f4396);
+}
+
+.pov.gm > p:first-child::before {
+    content: "";
+    width: 1.1em;
+    height: 1.1em;
+    background: currentColor;
+    -webkit-mask: var(--gm-eye) center / contain no-repeat;
+    mask: var(--gm-eye) center / contain no-repeat;
+}
+
+.pov.gm > p:first-child[data-gm-label]::after {
+    content: "· " attr(data-gm-label);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.pov.gm > p:first-child[data-gm-label][data-pov-certainty]::after {
+    content: "· " attr(data-pov-certainty) " · " attr(data-gm-label);
+}
+
+/* The tabs (added by pov-tabs.js). */
+.pov-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.5rem 0.5rem 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.pov-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: -1px;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: var(--radius-sm, 0.375rem) var(--radius-sm, 0.375rem) 0 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.pov-tab:hover {
+    opacity: 1;
+}
+
+.pov-tab[aria-selected="true"] {
+    border-color: color-mix(in srgb, currentColor 22%, transparent);
+    background: var(--card-bg, Canvas);
+    opacity: 1;
+}
+
+.pov-tab:focus-visible {
+    outline: 2px solid var(--accent-500, #4460c8);
+    outline-offset: -2px;
+}
+
+.pov-tab__badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.pov-tab__certainty {
+    font-style: italic;
+}
+
+/* In a tab the narrator is the tab: its title is hidden (the flex of a GM version must not show it
+   again), except where it holds the link to the narrator's page. */
+.pov > p:first-child[hidden] {
+    display: none;
+}
+
+.pov > p.pov-narrator:first-child {
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+@media print {
+    .pov-group {
+        break-inside: avoid;
+    }
+    .pov-tabs {
+        display: none;
+    }
+    .pov[hidden],
+    .pov > p:first-child[hidden] {
+        display: block;
     }
 }
 

@@ -21,3 +21,6 @@ for (const section of document.querySelectorAll('[data-graph]')) {
 // The timeline of the calendar, only for its own page.
 const timeline = document.querySelector('[data-timeline]');
 if (timeline) import('../timeline/timeline.js').then(({mount}) => mount(timeline));
+
+// The versions of a passage (:::pov) become tabs, only for the pages that have some.
+if (document.querySelector('.pov-group')) import('../pages/pov-tabs.js').then(({mount}) => mount());

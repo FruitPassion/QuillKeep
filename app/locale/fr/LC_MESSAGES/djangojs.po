@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 15:29+0100\n"
+"POT-Creation-Date: 2026-12-17 21:41+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: frontend/admin/dialogs.js:24 frontend/admin/markdown-editor.js:315
+#: frontend/admin/dialogs.js:24 frontend/admin/markdown-editor.js:404
 msgid "Close"
 msgstr "Fermer"
 
@@ -26,7 +26,8 @@ msgstr "Rechercher…"
 msgid "Select an item"
 msgstr "Sélectionner un élément"
 
-#: frontend/admin/dialogs.js:96 frontend/admin/markdown-editor.js:350
+#: frontend/admin/dialogs.js:96 frontend/admin/markdown-editor.js:339
+#: frontend/admin/markdown-editor.js:439
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -42,144 +43,192 @@ msgstr "Supprimer cette police ? Là où elle sert, la police du thème reprend.
 msgid "The font could not be deleted."
 msgstr "La police n'a pas pu être supprimée."
 
-#: frontend/admin/markdown-editor.js:58
+#: frontend/admin/markdown-editor.js:71
 msgid "Generating preview…"
 msgstr "Aperçu en cours de génération…"
 
-#: frontend/admin/markdown-editor.js:71
+#: frontend/admin/markdown-editor.js:84
 msgid "No content."
 msgstr "Aucun contenu."
 
-#: frontend/admin/markdown-editor.js:76
+#: frontend/admin/markdown-editor.js:89
 msgid "Preview failed."
 msgstr "Erreur lors de l’aperçu."
 
-#: frontend/admin/markdown-editor.js:95
+#: frontend/admin/markdown-editor.js:108
 msgid "Insert an image (size/position)"
 msgstr "Insérer une image (taille/position)"
 
-#: frontend/admin/markdown-editor.js:102 frontend/admin/markdown-editor.js:176
+#: frontend/admin/markdown-editor.js:115 frontend/admin/markdown-editor.js:198
 msgid "Insert a map"
 msgstr "Insérer une carte"
 
-#: frontend/admin/markdown-editor.js:108
+#: frontend/admin/markdown-editor.js:121
 msgid "GM note (only game masters see it)"
 msgstr "Note du MJ (seuls les MJ la voient)"
 
-#: frontend/admin/markdown-editor.js:114 frontend/admin/markdown-editor.js:188
+#: frontend/admin/markdown-editor.js:127
+msgid "Point of view (a passage told by a narrator)"
+msgstr "Point de vue (un passage raconté par un narrateur)"
+
+#: frontend/admin/markdown-editor.js:133 frontend/admin/markdown-editor.js:210
 msgid "Mention a page"
 msgstr "Mentionner une page"
 
-#: frontend/admin/markdown-editor.js:121
+#: frontend/admin/markdown-editor.js:140
 msgid "Help (syntax & attributes)"
 msgstr "Aide (syntaxes & attributs)"
 
-#: frontend/admin/markdown-editor.js:127
+#: frontend/admin/markdown-editor.js:146
 msgid "Full preview (server)"
 msgstr "Aperçu complet (serveur)"
 
-#: frontend/admin/markdown-editor.js:133 frontend/admin/theme-preview.js:319
+#: frontend/admin/markdown-editor.js:152 frontend/admin/theme-preview.js:323
 msgid "Full screen"
 msgstr "Plein écran"
 
-#: frontend/admin/markdown-editor.js:165
+#: frontend/admin/markdown-editor.js:187
 msgid "Could not load the list."
 msgstr "Impossible de charger la liste."
 
-#: frontend/admin/markdown-editor.js:170
+#: frontend/admin/markdown-editor.js:192
 msgid "No map available."
 msgstr "Aucune carte disponible."
 
-#: frontend/admin/markdown-editor.js:170
+#: frontend/admin/markdown-editor.js:192
 msgid "No page available."
 msgstr "Aucune page disponible."
 
-#: frontend/admin/markdown-editor.js:177
+#: frontend/admin/markdown-editor.js:199
 msgid "Filter maps…"
 msgstr "Filtrer les cartes…"
 
-#: frontend/admin/markdown-editor.js:189
+#: frontend/admin/markdown-editor.js:211
 msgid "Filter pages…"
 msgstr "Filtrer les pages…"
 
-#: frontend/admin/markdown-editor.js:270 frontend/admin/markdown-editor.js:303
+#: frontend/admin/markdown-editor.js:292 frontend/admin/markdown-editor.js:387
 msgid "GM note"
 msgstr "Note du MJ"
 
-#: frontend/admin/markdown-editor.js:271
+#: frontend/admin/markdown-editor.js:293
 msgid "Text for the game master."
 msgstr "Texte pour le MJ."
 
-#: frontend/admin/markdown-editor.js:288
+#: frontend/admin/markdown-editor.js:310
+msgid "A narrator, or [[Page title]] to link a page"
+msgstr "Un narrateur, ou [[Titre de la page]] pour lier une page"
+
+#: frontend/admin/markdown-editor.js:314
+msgid "Confirmed"
+msgstr "Confirmé"
+
+#: frontend/admin/markdown-editor.js:315
+msgid "Probable"
+msgstr "Probable"
+
+#: frontend/admin/markdown-editor.js:316
+msgid "Speculative"
+msgstr "Spéculatif"
+
+#: frontend/admin/markdown-editor.js:317
+msgid "Rumour"
+msgstr "Rumeur"
+
+#: frontend/admin/markdown-editor.js:328
+msgid "Only game masters see this version"
+msgstr "Seuls les MJ voient cette version"
+
+#: frontend/admin/markdown-editor.js:334
+msgid "Narrator (empty: the neutral version)"
+msgstr "Narrateur (vide : la version neutre)"
+
+#: frontend/admin/markdown-editor.js:335
+msgid "How certain is it?"
+msgstr "Quel est son degré de certitude ?"
+
+#: frontend/admin/markdown-editor.js:340
+msgid "Insert"
+msgstr "Insérer"
+
+#: frontend/admin/markdown-editor.js:342
+msgid "Point of view"
+msgstr "Point de vue"
+
+#: frontend/admin/markdown-editor.js:352
+msgid "What the narrator tells."
+msgstr "Ce que raconte le narrateur."
+
+#: frontend/admin/markdown-editor.js:372
 msgid "Links to pages"
 msgstr "Liens vers des pages"
 
-#: frontend/admin/markdown-editor.js:289 frontend/admin/markdown-editor.js:290
-#: frontend/admin/markdown-editor.js:291 frontend/admin/markdown-editor.js:292
+#: frontend/admin/markdown-editor.js:373 frontend/admin/markdown-editor.js:374
+#: frontend/admin/markdown-editor.js:375 frontend/admin/markdown-editor.js:376
 msgid "Title"
 msgstr "Titre"
 
-#: frontend/admin/markdown-editor.js:289
+#: frontend/admin/markdown-editor.js:373
 msgid "typing [[ lists the pages"
 msgstr "taper [[ affiche la liste des pages"
 
-#: frontend/admin/markdown-editor.js:290
+#: frontend/admin/markdown-editor.js:374
 msgid "shown text"
 msgstr "texte affiché"
 
-#: frontend/admin/markdown-editor.js:291
+#: frontend/admin/markdown-editor.js:375
 msgid "Heading"
 msgstr "Section"
 
-#: frontend/admin/markdown-editor.js:291
+#: frontend/admin/markdown-editor.js:375
 msgid "a heading of the page"
 msgstr "une section de la page"
 
-#: frontend/admin/markdown-editor.js:292
+#: frontend/admin/markdown-editor.js:376
 msgid "Folder"
 msgstr "Dossier"
 
-#: frontend/admin/markdown-editor.js:292
+#: frontend/admin/markdown-editor.js:376
 msgid "when two pages share a title"
 msgstr "quand deux pages ont le même titre"
 
-#: frontend/admin/markdown-editor.js:293
+#: frontend/admin/markdown-editor.js:377
 msgid "Images (attr_list)"
 msgstr "Images (attr_list)"
 
-#: frontend/admin/markdown-editor.js:295
+#: frontend/admin/markdown-editor.js:379
 msgid "Alignment (text wrapping)"
 msgstr "Alignement (habillage du texte)"
 
-#: frontend/admin/markdown-editor.js:296
+#: frontend/admin/markdown-editor.js:380
 msgid "image on the left, text on the right"
 msgstr "image à gauche, texte à droite"
 
-#: frontend/admin/markdown-editor.js:297
+#: frontend/admin/markdown-editor.js:381
 msgid "image on the right, text on the left"
 msgstr "image à droite, texte à gauche"
 
-#: frontend/admin/markdown-editor.js:298
+#: frontend/admin/markdown-editor.js:382
 msgid "Centering (no wrapping)"
 msgstr "Centrage (pas d’habillage)"
 
-#: frontend/admin/markdown-editor.js:300
+#: frontend/admin/markdown-editor.js:384
 msgid "Width"
 msgstr "Largeur"
 
-#: frontend/admin/markdown-editor.js:302
+#: frontend/admin/markdown-editor.js:386
 msgid "etc. - % through classes"
 msgstr "etc. - % via classes"
 
-#: frontend/admin/markdown-editor.js:304
+#: frontend/admin/markdown-editor.js:388
 msgid "Optional title"
 msgstr "Titre facultatif"
 
-#: frontend/admin/markdown-editor.js:305
+#: frontend/admin/markdown-editor.js:389
 msgid "text, only visible to game masters"
 msgstr "texte, visible des MJ uniquement"
 
-#: frontend/admin/markdown-editor.js:307
+#: frontend/admin/markdown-editor.js:391
 msgid ""
 "The note ends at the line that only holds :::. Without it, the note runs to "
 "the end of the page."
@@ -187,82 +236,105 @@ msgstr ""
 "La note se termine à la ligne qui ne contient que :::. Sans elle, la note va "
 "jusqu'à la fin de la page."
 
-#: frontend/admin/markdown-editor.js:308
+#: frontend/admin/markdown-editor.js:392
+msgid "Points of view"
+msgstr "Points de vue"
+
+#: frontend/admin/markdown-editor.js:393
+msgid "Narrator"
+msgstr "Narrateur"
+
+#: frontend/admin/markdown-editor.js:394
+msgid "what this narrator tells"
+msgstr "ce que raconte ce narrateur"
+
+#: frontend/admin/markdown-editor.js:396
+msgid ""
+"Versions that follow each other become tabs. After the | : probable, "
+"speculative, rumour, gm (only game masters see the version). Without a "
+"narrator: the neutral version."
+msgstr "Les versions qui se suivent forment des onglets. Après le | : probable, speculative, rumour, gm (seuls les MJ voient la version). Sans narrateur : la version neutre."
+
+#: frontend/admin/markdown-editor.js:397
 msgid "Examples"
 msgstr "Exemples"
 
-#: frontend/admin/markdown-editor.js:312
+#: frontend/admin/markdown-editor.js:401
 msgid "Help: syntax & attributes"
 msgstr "Aide : syntaxes & attributs"
 
-#: frontend/admin/markdown-editor.js:323
+#: frontend/admin/markdown-editor.js:412
 msgid "Image description"
 msgstr "Description de l'image"
 
-#: frontend/admin/markdown-editor.js:324
+#: frontend/admin/markdown-editor.js:413
 msgid "e.g. 320"
 msgstr "ex : 320"
 
-#: frontend/admin/markdown-editor.js:331
+#: frontend/admin/markdown-editor.js:420
 msgid "Left (text on the right)"
 msgstr "Gauche (texte à droite)"
 
-#: frontend/admin/markdown-editor.js:332
+#: frontend/admin/markdown-editor.js:421
 msgid "Right (text on the left)"
 msgstr "Droite (texte à gauche)"
 
-#: frontend/admin/markdown-editor.js:333
+#: frontend/admin/markdown-editor.js:422
 msgid "Centered (no wrapping)"
 msgstr "Centrée (pas d’habillage)"
 
-#: frontend/admin/markdown-editor.js:342
+#: frontend/admin/markdown-editor.js:431
 msgid "Width (px)"
 msgstr "Largeur (px)"
 
-#: frontend/admin/markdown-editor.js:342
+#: frontend/admin/markdown-editor.js:431
 msgid "…or width (%)"
 msgstr "…ou largeur (%)"
 
-#: frontend/admin/markdown-editor.js:344
+#: frontend/admin/markdown-editor.js:433
 msgid "File"
 msgstr "Fichier"
 
-#: frontend/admin/markdown-editor.js:345
+#: frontend/admin/markdown-editor.js:434
 msgid "Alternative text (alt)"
 msgstr "Texte alternatif (alt)"
 
-#: frontend/admin/markdown-editor.js:347
+#: frontend/admin/markdown-editor.js:436
 msgid "Position"
 msgstr "Position"
 
-#: frontend/admin/markdown-editor.js:351
+#: frontend/admin/markdown-editor.js:440
 msgid "Upload & insert"
 msgstr "Envoyer & insérer"
 
-#: frontend/admin/markdown-editor.js:352
+#: frontend/admin/markdown-editor.js:441
 msgid "Insert an image"
 msgstr "Insérer une image"
 
-#: frontend/admin/markdown-editor.js:357
+#: frontend/admin/markdown-editor.js:446
 msgid "Choose an image file."
 msgstr "Choisissez un fichier image."
 
-#: frontend/admin/markdown-editor.js:362
+#: frontend/admin/markdown-editor.js:451
 msgid "Uploading…"
 msgstr "Envoi…"
 
-#: frontend/admin/markdown-editor.js:378
+#: frontend/admin/markdown-editor.js:467
 msgid "Image upload failed."
 msgstr "Échec de l'envoi de l'image."
 
-#: frontend/admin/markdown-editor.js:402
+#: frontend/admin/markdown-editor.js:491
 #, javascript-format
 msgid "Upload failed (%s)"
 msgstr "Échec de l'envoi (%s)"
 
-#: frontend/admin/markdown-editor.js:406
+#: frontend/admin/markdown-editor.js:495
 msgid "Unexpected upload response (filePath/url missing)."
 msgstr "Réponse d'envoi inattendue (filePath/url manquant)."
+
+#: frontend/admin/page-template-picker.js:24
+msgid "Changing the template replaces the text you have written. Continue?"
+msgstr "Changer de modèle remplace le texte que vous avez écrit. Continuer ?"
 
 #: frontend/admin/page-tree.js:117
 #, javascript-format
@@ -274,31 +346,31 @@ msgstr "Déplacement refusé (%s)"
 msgid "“%s” moved."
 msgstr "« %s » déplacée."
 
-#: frontend/admin/quiet-save.js:48
+#: frontend/admin/quiet-save.js:57
 msgid "Saving…"
 msgstr "Enregistrement…"
 
-#: frontend/admin/quiet-save.js:89
+#: frontend/admin/quiet-save.js:98
 msgid "Settings saved."
 msgstr "Réglages enregistrés."
 
-#: frontend/admin/theme-preview.js:163
+#: frontend/admin/theme-preview.js:167
 msgid "Colour of the theme"
 msgstr "Couleur du thème"
 
-#: frontend/admin/theme-preview.js:207
+#: frontend/admin/theme-preview.js:211
 msgid "Updating…"
 msgstr "Mise à jour…"
 
-#: frontend/admin/theme-preview.js:217
+#: frontend/admin/theme-preview.js:221
 msgid "Up to date"
 msgstr "À jour"
 
-#: frontend/admin/theme-preview.js:220
+#: frontend/admin/theme-preview.js:224
 msgid "The preview could not be updated."
 msgstr "L'aperçu n'a pas pu être mis à jour."
 
-#: frontend/admin/theme-preview.js:319
+#: frontend/admin/theme-preview.js:323
 msgid "Exit full screen"
 msgstr "Quitter le plein écran"
 
@@ -381,10 +453,6 @@ msgstr "Enregistrer et quitter"
 #: frontend/admin/unsaved-guard.js:47
 msgid "Leave without saving"
 msgstr "Quitter sans enregistrer"
-
-#: frontend/admin/page-template-picker.js:24
-msgid "Changing the template replaces the text you have written. Continue?"
-msgstr "Changer de modèle remplace le texte que vous avez écrit. Continuer ?"
 
 #~ msgid "Show"
 #~ msgstr "Afficher"

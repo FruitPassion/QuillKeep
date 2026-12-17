@@ -85,6 +85,8 @@ html.dark .EasyMDEContainer .CodeMirror-gutters {
     --md-gm-bg: color-mix(in srgb, var(--color-primary-500) 10%, transparent);
     --md-gm-edge: var(--color-primary-500);
     --md-gm-dash: color-mix(in srgb, var(--color-primary-500) 55%, transparent);
+    --md-pov-bg: color-mix(in srgb, var(--md-c2) 9%, transparent);
+    --md-pov-dash: color-mix(in srgb, var(--md-c2) 55%, transparent);
     --md-selection: var(--color-primary-200);
     /* Three more hues, for code and for the wiki's maps and attributes. */
     --md-c1: #8a3ea8;
@@ -102,6 +104,8 @@ html.dark .EasyMDEContainer .CodeMirror {
     --md-gm-bg: color-mix(in srgb, var(--color-primary-500) 18%, transparent);
     --md-gm-edge: var(--color-primary-400);
     --md-gm-dash: color-mix(in srgb, var(--color-primary-400) 55%, transparent);
+    --md-pov-bg: color-mix(in srgb, var(--md-c2) 14%, transparent);
+    --md-pov-dash: color-mix(in srgb, var(--md-c2) 55%, transparent);
     --md-selection: var(--color-primary-900);
     --md-c1: #c79bf0;
     --md-c2: #7ddba0;
@@ -238,6 +242,17 @@ html.dark .EasyMDEContainer .CodeMirror {
 .EasyMDEContainer .CodeMirror-linebackground.wf-code {
     background-image: linear-gradient(var(--md-code-bg), var(--md-code-bg));
 }
+/* A version of a passage (:::pov): before the notes, which win where the two meet. */
+.EasyMDEContainer .CodeMirror-linebackground.wf-pov {
+    background-color: var(--md-pov-bg);
+    border-left: 3px solid var(--md-c2);
+}
+.EasyMDEContainer .CodeMirror-linebackground.wf-pov-open {
+    border-top: 1px dashed var(--md-pov-dash);
+}
+.EasyMDEContainer .CodeMirror-linebackground.wf-pov-close {
+    border-bottom: 1px dashed var(--md-pov-dash);
+}
 .EasyMDEContainer .CodeMirror-linebackground.wf-gm {
     background-color: var(--md-gm-bg);
     border-left: 3px solid var(--md-gm-edge);
@@ -366,6 +381,55 @@ html.dark .editor-preview-side .admonition.gm > p:first-child {
 .editor-preview .admonition.gm > :last-child,
 .editor-preview-side .admonition.gm > :last-child {
     margin-bottom: 0.25rem;
+}
+
+/* ---- versions of a passage in the preview: one under the other, without tabs ---- */
+.editor-preview .pov-group,
+.editor-preview-side .pov-group {
+    margin: 1.25rem 0;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+.editor-preview .pov,
+.editor-preview-side .pov {
+    padding: 0.75rem 1rem 0.5rem 1.25rem;
+    border-left: 4px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.editor-preview .pov + .pov,
+.editor-preview-side .pov + .pov {
+    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.editor-preview .pov > p:first-child,
+.editor-preview-side .pov > p:first-child {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+.editor-preview .pov > p:first-child[data-pov-certainty]::after,
+.editor-preview-side .pov > p:first-child[data-pov-certainty]::after {
+    content: "· " attr(data-pov-certainty);
+    font-weight: 500;
+    font-style: italic;
+    opacity: 0.8;
+}
+.editor-preview .pov.gm,
+.editor-preview-side .pov.gm {
+    border-left: 5px solid var(--color-primary-500);
+    background: color-mix(in srgb, var(--color-primary-500) 10%, #fff);
+}
+html.dark .editor-preview .pov.gm,
+html.dark .editor-preview-side .pov.gm {
+    background: color-mix(in srgb, var(--color-primary-500) 18%, var(--color-base-900));
+}
+.editor-preview .pov.gm > p:first-child[data-gm-label]::after,
+.editor-preview-side .pov.gm > p:first-child[data-gm-label]::after {
+    content: "· " attr(data-gm-label);
+    font-weight: 500;
+    opacity: 0.8;
+}
+.editor-preview .pov.gm > p:first-child[data-gm-label][data-pov-certainty]::after,
+.editor-preview-side .pov.gm > p:first-child[data-gm-label][data-pov-certainty]::after {
+    content: "· " attr(data-pov-certainty) " · " attr(data-gm-label);
 }
 
 /* The full preview covers the writing area: give that area room while it is shown, instead of

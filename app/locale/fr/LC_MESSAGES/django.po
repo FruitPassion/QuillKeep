@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quillkeep\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 16:18+0100\n"
+"POT-Creation-Date: 2026-12-17 21:40+0100\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -40,7 +40,7 @@ msgstr "Non"
 
 #: apps/accounts/admin.py:52 apps/accounts/models.py:16
 #: apps/accounts/models.py:121 apps/notifications/models.py:13
-#: apps/pages/models.py:562
+#: apps/pages/models.py:578
 #: apps/pages/templates/admin/pages/page/object_history.html:17
 msgid "User"
 msgstr "Utilisateur"
@@ -152,8 +152,8 @@ msgstr "Créé par"
 #: apps/campaigns/models.py:22 apps/campaigns/models.py:115
 #: apps/core/models.py:56 apps/health/models.py:13 apps/maps/models.py:36
 #: apps/notifications/models.py:15 apps/notifications/models.py:35
-#: apps/pages/models.py:217 apps/pages/models.py:395 apps/pages/models.py:445
-#: apps/pages/models.py:537 apps/pages/models.py:571 apps/pages/models.py:609
+#: apps/pages/models.py:228 apps/pages/models.py:411 apps/pages/models.py:461
+#: apps/pages/models.py:553 apps/pages/models.py:587 apps/pages/models.py:625
 msgid "Created at"
 msgstr "Créé le"
 
@@ -210,7 +210,9 @@ msgstr "Adresse du webhook"
 #, python-format
 msgid ""
 "Stored (%(address)s) and not shown again. Paste a new address to replace it."
-msgstr "Enregistrée (%(address)s) et jamais réaffichée. Collez une nouvelle adresse pour la remplacer."
+msgstr ""
+"Enregistrée (%(address)s) et jamais réaffichée. Collez une nouvelle adresse "
+"pour la remplacer."
 
 #: apps/announcements/admin.py:69
 msgid "What is announced"
@@ -266,18 +268,22 @@ msgstr "Ne pas annoncer sur Discord"
 msgid ""
 "For a minor correction. A change that only touches what the players cannot "
 "read is never announced."
-msgstr "Pour une correction mineure. Un changement qui ne touche que ce que les joueurs ne peuvent pas lire n'est jamais annoncé."
+msgstr ""
+"Pour une correction mineure. Un changement qui ne touche que ce que les "
+"joueurs ne peuvent pas lire n'est jamais annoncé."
 
 #: apps/announcements/models.py:39
 msgid ""
 "This is not the address of a Discord webhook (https://discord.com/api/"
 "webhooks/…)."
-msgstr "Ce n'est pas l'adresse d'un webhook Discord (https://discord.com/api/webhooks/…)."
+msgstr ""
+"Ce n'est pas l'adresse d'un webhook Discord (https://discord.com/api/"
+"webhooks/…)."
 
 #: apps/announcements/models.py:54
 #: apps/health/templates/admin/health/wanted_pages.html:12
-#: apps/maps/models.py:88 apps/pages/models.py:25 apps/pages/models.py:51
-#: apps/pages/models.py:367 apps/setup/models.py:389 apps/setup/status.py:120
+#: apps/maps/models.py:88 apps/pages/models.py:26 apps/pages/models.py:52
+#: apps/pages/models.py:383 apps/setup/models.py:389 apps/setup/status.py:120
 #: apps/timeline/models.py:11 apps/timeline/models.py:77
 #: apps/timeline/models.py:304 apps/timeline/models.py:415
 msgid "Name"
@@ -291,7 +297,9 @@ msgstr "Pour vous : le salon où il publie, par exemple « Table du vendredi ».
 msgid ""
 "In Discord: channel settings, Integrations, Webhooks, Copy Webhook URL. Keep "
 "it secret."
-msgstr "Dans Discord : paramètres du salon, Intégrations, Webhooks, Copier l'URL du webhook. Gardez-la secrète."
+msgstr ""
+"Dans Discord : paramètres du salon, Intégrations, Webhooks, Copier l'URL du "
+"webhook. Gardez-la secrète."
 
 #: apps/announcements/models.py:72 apps/campaigns/models.py:54
 #: apps/campaigns/models.py:94 apps/campaigns/templates/campaign_detail.html:5
@@ -306,7 +314,10 @@ msgid ""
 "The channel of this campaign: it gets its sessions, whoever may read the "
 "campaign. Leave empty for a general channel, which only gets what every "
 "visitor can read."
-msgstr "Le salon de cette campagne : il reçoit ses séances, quelle que soit la visibilité de la campagne. Laissez vide pour un salon général, qui ne reçoit que ce que tout visiteur peut lire."
+msgstr ""
+"Le salon de cette campagne : il reçoit ses séances, quelle que soit la "
+"visibilité de la campagne. Laissez vide pour un salon général, qui ne reçoit "
+"que ce que tout visiteur peut lire."
 
 #: apps/announcements/models.py:79
 #: apps/pages/templates/partials/recent_pages.html:6
@@ -338,19 +349,19 @@ msgid "General"
 msgstr "Général"
 
 #: apps/campaigns/admin.py:29 apps/campaigns/models.py:35
-#: apps/pages/admin.py:68 apps/pages/admin.py:188 apps/pages/models.py:65
-#: apps/pages/models.py:193 apps/pages/templates/admin/pages/page_tree.html:27
+#: apps/pages/admin.py:68 apps/pages/admin.py:196 apps/pages/models.py:66
+#: apps/pages/models.py:204 apps/pages/templates/admin/pages/page_tree.html:27
 msgid "Visibility"
 msgstr "Visibilité"
 
 #: apps/campaigns/admin.py:35 apps/campaigns/admin.py:63
-#: apps/pages/admin.py:200
+#: apps/pages/admin.py:208
 msgid "Info"
 msgstr "Info"
 
 #: apps/campaigns/admin.py:60 apps/campaigns/models.py:106
-#: apps/pages/admin.py:186 apps/pages/admin.py:622 apps/pages/models.py:156
-#: apps/pages/models.py:375 apps/pages/models.py:421
+#: apps/pages/admin.py:194 apps/pages/admin.py:630 apps/pages/models.py:157
+#: apps/pages/models.py:391 apps/pages/models.py:437
 msgid "Content (Markdown)"
 msgstr "Contenu (Markdown)"
 
@@ -366,28 +377,28 @@ msgstr "Campagnes"
 
 #: apps/campaigns/models.py:17 apps/campaigns/models.py:102
 #: apps/health/templates/admin/health/orphan_pages.html:12
-#: apps/maps/models.py:15 apps/maps/models.py:118 apps/pages/admin.py:215
-#: apps/pages/history.py:186 apps/pages/models.py:141 apps/pages/models.py:419
+#: apps/maps/models.py:15 apps/maps/models.py:118 apps/pages/admin.py:223
+#: apps/pages/history.py:186 apps/pages/models.py:142 apps/pages/models.py:435
 #: apps/timeline/models.py:243
 msgid "Title"
 msgstr "Titre"
 
-#: apps/campaigns/models.py:18 apps/maps/models.py:16 apps/pages/models.py:26
-#: apps/pages/models.py:145 apps/pages/models.py:535 apps/timeline/models.py:12
+#: apps/campaigns/models.py:18 apps/maps/models.py:16 apps/pages/models.py:27
+#: apps/pages/models.py:146 apps/pages/models.py:551 apps/timeline/models.py:12
 msgid "Slug"
 msgstr "Slug"
 
-#: apps/campaigns/models.py:20 apps/maps/models.py:130 apps/pages/models.py:28
-#: apps/pages/models.py:372 apps/pages/models.py:487
+#: apps/campaigns/models.py:20 apps/maps/models.py:130 apps/pages/models.py:29
+#: apps/pages/models.py:388 apps/pages/models.py:503
 #: apps/timeline/models.py:311
 msgid "Description"
 msgstr "Description"
 
-#: apps/campaigns/models.py:41 apps/pages/models.py:71 apps/pages/models.py:199
+#: apps/campaigns/models.py:41 apps/pages/models.py:72 apps/pages/models.py:210
 msgid "Allowed groups"
 msgstr "Groupes autorisés"
 
-#: apps/campaigns/models.py:47 apps/pages/models.py:77 apps/pages/models.py:202
+#: apps/campaigns/models.py:47 apps/pages/models.py:78 apps/pages/models.py:213
 msgid "Allowed users"
 msgstr "Utilisateurs autorisés"
 
@@ -428,15 +439,15 @@ msgstr "Session"
 msgid "Sessions"
 msgstr "Sessions"
 
-#: apps/campaigns/models.py:160 apps/pages/models.py:601
+#: apps/campaigns/models.py:160 apps/pages/models.py:617
 msgid "To page"
 msgstr "Page cible"
 
-#: apps/campaigns/models.py:163 apps/pages/models.py:603
+#: apps/campaigns/models.py:163 apps/pages/models.py:619
 msgid "Target slug"
 msgstr "Adresse cible"
 
-#: apps/campaigns/models.py:166 apps/pages/models.py:606
+#: apps/campaigns/models.py:166 apps/pages/models.py:622
 msgid "Name written"
 msgstr "Nom écrit"
 
@@ -518,6 +529,22 @@ msgstr "Administration"
 #: apps/core/apps.py:9 quillkeep/settings/unfold.py:252
 msgid "Media"
 msgstr "Médias"
+
+#: apps/core/certainty.py:11
+msgid "Confirmed"
+msgstr "Confirmé"
+
+#: apps/core/certainty.py:12
+msgid "Probable"
+msgstr "Probable"
+
+#: apps/core/certainty.py:13
+msgid "Speculative"
+msgstr "Spéculatif"
+
+#: apps/core/certainty.py:14
+msgid "Rumour"
+msgstr "Rumeur"
 
 #: apps/core/models.py:12
 #: apps/core/templates/admin/markdownimage_report.html:71
@@ -677,7 +704,7 @@ msgstr "Annuler"
 
 #: apps/core/templates/empty_homepage.html:4
 #: apps/core/templates/empty_homepage.html:8 apps/pages/admin.py:85
-#: apps/pages/apps.py:8 apps/pages/models.py:243
+#: apps/pages/apps.py:8 apps/pages/models.py:254
 #: apps/pages/templates/empty_homepage.html:4
 #: apps/pages/templates/empty_homepage.html:8 apps/setup/status.py:193
 #: quillkeep/settings/unfold.py:112 quillkeep/settings/unfold.py:117
@@ -693,22 +720,26 @@ msgstr "Aucune page n'a encore été créée, veuillez en créer une."
 msgid "The provided image must have a 'file' attribute."
 msgstr "L'image fournie doit avoir un attribut 'file'."
 
-#: apps/core/utils/markdown.py:61 apps/core/utils/markdown.py:111
+#: apps/core/utils/markdown.py:62 apps/core/utils/markdown.py:174
 #: apps/setup/templates/setup/preview_page.html:40
 msgid "GM note"
 msgstr "Note du MJ"
 
-#: apps/core/utils/markdown.py:123
+#: apps/core/utils/markdown.py:166
+msgid "Neutral version"
+msgstr "Version neutre"
+
+#: apps/core/utils/markdown.py:185
 #: apps/setup/templates/setup/preview_page.html:40
 msgid "Visible to game masters only"
 msgstr "Visible des MJ uniquement"
 
-#: apps/core/utils/markdown.py:260
+#: apps/core/utils/markdown.py:350
 #, python-format
 msgid "Map not found: %(slug)s"
 msgstr "Carte introuvable : %(slug)s"
 
-#: apps/core/utils/markdown.py:263 apps/maps/templates/maps/_on_the_map.html:11
+#: apps/core/utils/markdown.py:353 apps/maps/templates/maps/_on_the_map.html:11
 #: apps/maps/templates/maps/map_detail.html:20
 msgid "The map could not be loaded."
 msgstr "La carte n'a pas pu être chargée."
@@ -1023,8 +1054,8 @@ msgstr "L'archive n'est plus là : envoyez-la de nouveau."
 msgid "Wiki health"
 msgstr "Santé du wiki"
 
-#: apps/health/models.py:11 apps/maps/models.py:124 apps/pages/models.py:242
-#: apps/pages/models.py:417 apps/pages/models.py:533 apps/pages/models.py:568
+#: apps/health/models.py:11 apps/maps/models.py:124 apps/pages/models.py:253
+#: apps/pages/models.py:433 apps/pages/models.py:549 apps/pages/models.py:584
 #: apps/timeline/models.py:253
 msgid "Page"
 msgstr "Page"
@@ -1050,14 +1081,14 @@ msgid "Address"
 msgstr "Adresse"
 
 #: apps/health/templates/admin/health/orphan_pages.html:14
-#: apps/pages/models.py:186 apps/pages/models.py:381 apps/pages/models.py:484
+#: apps/pages/models.py:187 apps/pages/models.py:397 apps/pages/models.py:500
 #: apps/pages/templates/admin/pages/page_tree.html:28
 msgid "Type"
 msgstr "Type"
 
 #: apps/health/templates/admin/health/orphan_pages.html:15
 #: apps/maps/models.py:37 apps/multilingual/models.py:20
-#: apps/pages/models.py:218 apps/pages/models.py:396
+#: apps/pages/models.py:229 apps/pages/models.py:412
 msgid "Updated at"
 msgstr "Modifié le"
 
@@ -1162,7 +1193,7 @@ msgstr "Hauteur (px)"
 msgid "Thumbnail"
 msgstr "Vignette"
 
-#: apps/maps/models.py:30 apps/pages/models.py:158
+#: apps/maps/models.py:30 apps/pages/models.py:159
 #: apps/pages/templates/admin/pages/page_tree.html:25
 #: apps/pages/templates/admin/pages/page_tree.html:56
 msgid "Published"
@@ -1192,8 +1223,8 @@ msgstr "Nom interne (par exemple, 'château', 'arbre')"
 msgid "Icon image (e.g., 32x32px)"
 msgstr "Image d'icône (par exemple, 32x32px)"
 
-#: apps/maps/models.py:93 apps/maps/models.py:137 apps/pages/models.py:183
-#: apps/pages/models.py:389 apps/timeline/models.py:418
+#: apps/maps/models.py:93 apps/maps/models.py:137 apps/pages/models.py:184
+#: apps/pages/models.py:405 apps/timeline/models.py:418
 msgid "Icon"
 msgstr "Icône"
 
@@ -1284,7 +1315,7 @@ msgstr "Textes"
 msgid "Translation"
 msgstr "Traduction"
 
-#: apps/multilingual/models.py:24 apps/pages/models.py:425
+#: apps/multilingual/models.py:24 apps/pages/models.py:441
 msgid "Translations"
 msgstr "Traductions"
 
@@ -1465,7 +1496,7 @@ msgstr "Tout"
 msgid "Folder"
 msgstr "Dossier"
 
-#: apps/network/templates/network/graph.html:42 apps/pages/models.py:35
+#: apps/network/templates/network/graph.html:42 apps/pages/models.py:36
 #: apps/pages/templates/tag_detail.html:4
 #: apps/pages/templates/tag_detail.html:12
 #: apps/timeline/templates/timeline.html:40
@@ -1574,97 +1605,97 @@ msgstr "Marquer comme lu"
 msgid "Nothing for now."
 msgstr "Rien pour le moment."
 
-#: apps/pages/admin.py:127 apps/pages/models.py:494
+#: apps/pages/admin.py:127 apps/pages/models.py:510
 msgid "Relation"
 msgstr "Relation"
 
-#: apps/pages/admin.py:128 apps/pages/models.py:495
+#: apps/pages/admin.py:128 apps/pages/models.py:511
 #: apps/pages/templates/partials/page_footer.html:12
 msgid "Relations"
 msgstr "Relations"
 
-#: apps/pages/admin.py:169
+#: apps/pages/admin.py:176
 msgid "Details"
 msgstr "Détails"
 
-#: apps/pages/admin.py:261
+#: apps/pages/admin.py:269
 msgid "Make a template from the selected pages"
 msgstr "Faire un modèle à partir des pages sélectionnées"
 
-#: apps/pages/admin.py:290
+#: apps/pages/admin.py:298
 #, python-format
 msgid "Made from the page « %(title)s »."
 msgstr "Fait à partir de la page « %(title)s »."
 
-#: apps/pages/admin.py:298
+#: apps/pages/admin.py:306
 #, python-format
 msgid "The template « %(name)s » was made: adjust it here."
 msgstr "Le modèle « %(name)s » est créé : ajustez-le ici."
 
-#: apps/pages/admin.py:305
+#: apps/pages/admin.py:313
 #, python-format
 msgid "%(count)d template was made."
 msgid_plural "%(count)d templates were made."
 msgstr[0] "%(count)d modèle a été créé."
 msgstr[1] "%(count)d modèles ont été créés."
 
-#: apps/pages/admin.py:316
+#: apps/pages/admin.py:324
 msgid "Make a template"
 msgstr "Faire un modèle"
 
-#: apps/pages/admin.py:387
+#: apps/pages/admin.py:395
 msgid "This version does not exist."
 msgstr "Cette version n’existe pas."
 
-#: apps/pages/admin.py:423
+#: apps/pages/admin.py:431
 #, python-format
 msgid "Compare two versions of %(page)s"
 msgstr "Comparer deux versions de %(page)s"
 
-#: apps/pages/admin.py:425 apps/pages/admin.py:472
+#: apps/pages/admin.py:433 apps/pages/admin.py:480
 msgid "Current text"
 msgstr "Texte actuel"
 
-#: apps/pages/admin.py:452 apps/pages/admin.py:463
+#: apps/pages/admin.py:460 apps/pages/admin.py:471
 #, python-format
 msgid "Restored the version of %(date)s."
 msgstr "Version du %(date)s restaurée."
 
-#: apps/pages/admin.py:471
+#: apps/pages/admin.py:479
 #, python-format
 msgid "Restore a version of %(page)s"
 msgstr "Restaurer une version de %(page)s"
 
-#: apps/pages/admin.py:485
+#: apps/pages/admin.py:493
 msgid "Page tree"
 msgstr "Arborescence des pages"
 
-#: apps/pages/admin.py:528 apps/pages/admin.py:541
+#: apps/pages/admin.py:536 apps/pages/admin.py:549
 msgid "Permission denied."
 msgstr "Permission refusée."
 
-#: apps/pages/admin.py:535 apps/pages/admin.py:548
+#: apps/pages/admin.py:543 apps/pages/admin.py:556
 msgid "Invalid request."
 msgstr "Requête invalide."
 
-#: apps/pages/admin.py:539 apps/pages/admin.py:546
+#: apps/pages/admin.py:547 apps/pages/admin.py:554
 msgid "Page not found."
 msgstr "Page introuvable."
 
-#: apps/pages/admin.py:552
+#: apps/pages/admin.py:560
 msgid "This address is taken by the site itself: choose another one."
 msgstr ""
 "Cette adresse est prise par le site lui-même : choisissez-en une autre."
 
-#: apps/pages/admin.py:560
+#: apps/pages/admin.py:568
 msgid "A page with the same slug already exists at this level."
 msgstr "Une page avec le même identifiant (slug) existe déjà à ce niveau."
 
-#: apps/pages/admin.py:579
+#: apps/pages/admin.py:587
 msgid "Moved in the page tree."
 msgstr "Déplacée dans l'arborescence des pages."
 
-#: apps/pages/admin.py:589
+#: apps/pages/admin.py:597
 msgid "A page cannot be moved inside itself."
 msgstr "Une page ne peut pas être déplacée dans elle-même."
 
@@ -1708,7 +1739,7 @@ msgstr "Reconstruction des liens pour {total} séances..."
 msgid "Done."
 msgstr "Terminé."
 
-#: apps/pages/models.py:36 apps/pages/models.py:234 apps/pages/models.py:392
+#: apps/pages/models.py:37 apps/pages/models.py:245 apps/pages/models.py:408
 #: apps/pages/templates/tag_detail.html:7
 #: apps/pages/templates/tags_index.html:4
 #: apps/pages/templates/tags_index.html:7
@@ -1716,94 +1747,94 @@ msgstr "Terminé."
 msgid "Tags"
 msgstr "Étiquettes"
 
-#: apps/pages/models.py:53
+#: apps/pages/models.py:54
 msgid "Display order (ascending)."
 msgstr "Ordre d'affichage (ascendant)."
 
-#: apps/pages/models.py:53 apps/timeline/models.py:76
+#: apps/pages/models.py:54 apps/timeline/models.py:76
 #: apps/timeline/models.py:309 apps/timeline/models.py:416
 msgid "Order"
 msgstr "Ordre"
 
-#: apps/pages/models.py:57
+#: apps/pages/models.py:58
 msgid "Optional, e.g., #3366cc or CSS name to style the title."
 msgstr "Optionnel, par exemple, #3366cc ou nom CSS pour styliser le titre."
 
-#: apps/pages/models.py:58 apps/timeline/models.py:308
+#: apps/pages/models.py:59 apps/timeline/models.py:308
 #: apps/timeline/models.py:417
 msgid "Color"
 msgstr "Couleur"
 
-#: apps/pages/models.py:84 apps/pages/models.py:169
+#: apps/pages/models.py:85 apps/pages/models.py:170
 #: apps/pages/templates/admin/pages/page_tree.html:26
 msgid "Navigation group"
 msgstr "Groupe de navigation"
 
-#: apps/pages/models.py:85 quillkeep/settings/unfold.py:130
+#: apps/pages/models.py:86 quillkeep/settings/unfold.py:130
 msgid "Navigation groups"
 msgstr "Groupes de navigation"
 
-#: apps/pages/models.py:130
+#: apps/pages/models.py:131
 msgid "Character"
 msgstr "Personnage"
 
-#: apps/pages/models.py:131 apps/setup/templates/setup/preview_page.html:18
+#: apps/pages/models.py:132 apps/setup/templates/setup/preview_page.html:18
 msgid "Place"
 msgstr "Lieu"
 
-#: apps/pages/models.py:132
+#: apps/pages/models.py:133
 msgid "Item"
 msgstr "Objet"
 
-#: apps/pages/models.py:133
+#: apps/pages/models.py:134
 msgid "Organization"
 msgstr "Organisation"
 
-#: apps/pages/models.py:134 apps/timeline/templates/calendar.html:62
+#: apps/pages/models.py:135 apps/timeline/templates/calendar.html:62
 msgid "Event"
 msgstr "Événement"
 
-#: apps/pages/models.py:135
+#: apps/pages/models.py:136
 msgid "Creature / Monster"
 msgstr "Créature / Monstre"
 
-#: apps/pages/models.py:136
+#: apps/pages/models.py:137
 msgid "Faction / Religion"
 msgstr "Faction / Religion"
 
-#: apps/pages/models.py:137
+#: apps/pages/models.py:138
 msgid "Power / Spell"
 msgstr "Pouvoir / Sort"
 
-#: apps/pages/models.py:138
+#: apps/pages/models.py:139
 msgid "Technology / Artifact"
 msgstr "Technologie / Artéfact"
 
-#: apps/pages/models.py:144
+#: apps/pages/models.py:145
 msgid "URL segment (e.g., 'kingdom-history')"
 msgstr "Segment d'URL (par exemple, 'histoire-du-royaume')"
 
-#: apps/pages/models.py:153 apps/pages/models.py:464
+#: apps/pages/models.py:154 apps/pages/models.py:480
 msgid "Parent"
 msgstr "Parent"
 
-#: apps/pages/models.py:160
+#: apps/pages/models.py:161
 msgid "Show in navigation"
 msgstr "Afficher dans la navigation"
 
-#: apps/pages/models.py:168
+#: apps/pages/models.py:169
 msgid "Navigation group (inherited from roots)."
 msgstr "Groupe de navigation (hérité des racines)."
 
-#: apps/pages/models.py:174
+#: apps/pages/models.py:175
 msgid "Cover image"
 msgstr "Image de couverture"
 
-#: apps/pages/models.py:175
+#: apps/pages/models.py:176
 msgid "Shown at the top of the page and in link previews."
 msgstr "Affichée en haut de la page et dans les aperçus de lien."
 
-#: apps/pages/models.py:181 apps/pages/models.py:387
+#: apps/pages/models.py:182 apps/pages/models.py:403
 msgid ""
 "From the RPG-Awesome list (e.g., 'ra-dragon') or FontAwesome (e.g., 'fa-"
 "solid fa-dragon')"
@@ -1811,23 +1842,23 @@ msgstr ""
 "De la liste RPG-Awesome (par exemple, 'ra-dragon') ou FontAwesome (par "
 "exemple, 'fa-solid fa-dragon')"
 
-#: apps/pages/models.py:206
+#: apps/pages/models.py:217
 msgid "Edit groups"
 msgstr "Groupes pouvant modifier"
 
-#: apps/pages/models.py:209
+#: apps/pages/models.py:220
 msgid "Edit users"
 msgstr "Utilisateurs pouvant modifier"
 
-#: apps/pages/models.py:224
+#: apps/pages/models.py:235
 msgid "First published at"
 msgstr "Première publication le"
 
-#: apps/pages/models.py:230
+#: apps/pages/models.py:241
 msgid "Text changed at"
 msgstr "Texte modifié le"
 
-#: apps/pages/models.py:281
+#: apps/pages/models.py:297
 msgid ""
 "This address is taken by the site itself: choose another one, or put the "
 "page under another."
@@ -1835,117 +1866,117 @@ msgstr ""
 "Cette adresse est prise par le site lui-même : choisissez-en une autre, ou "
 "placez la page sous une autre."
 
-#: apps/pages/models.py:371
+#: apps/pages/models.py:387
 msgid "Says what the template is for, in the list of templates."
 msgstr "Dit à quoi sert le modèle, dans la liste des modèles."
 
-#: apps/pages/models.py:402
+#: apps/pages/models.py:418
 msgid "Page template"
 msgstr "Modèle de page"
 
-#: apps/pages/models.py:403 quillkeep/settings/unfold.py:124
+#: apps/pages/models.py:419 quillkeep/settings/unfold.py:124
 msgid "Page templates"
 msgstr "Modèles de page"
 
-#: apps/pages/models.py:433
+#: apps/pages/models.py:449
 msgid "Author"
 msgstr "Auteur"
 
-#: apps/pages/models.py:441
+#: apps/pages/models.py:457
 msgid "Restored from"
 msgstr "Restaurée depuis"
 
-#: apps/pages/models.py:449
+#: apps/pages/models.py:465
 msgid "Page version"
 msgstr "Version de page"
 
-#: apps/pages/models.py:450
+#: apps/pages/models.py:466
 msgid "Page versions"
 msgstr "Versions de page"
 
-#: apps/pages/models.py:460
+#: apps/pages/models.py:476
 msgid "Ally"
 msgstr "Allié"
 
-#: apps/pages/models.py:461
+#: apps/pages/models.py:477
 msgid "Enemy"
 msgstr "Ennemi"
 
-#: apps/pages/models.py:462
+#: apps/pages/models.py:478
 msgid "Member"
 msgstr "Membre"
 
-#: apps/pages/models.py:463
+#: apps/pages/models.py:479
 msgid "Belongs to"
 msgstr "Appartient à"
 
-#: apps/pages/models.py:465
+#: apps/pages/models.py:481
 msgid "Child"
 msgstr "Enfant"
 
-#: apps/pages/models.py:466
+#: apps/pages/models.py:482
 msgid "Related to"
 msgstr "Lié à"
 
-#: apps/pages/models.py:472
+#: apps/pages/models.py:488
 msgid "Source"
 msgstr "Source"
 
-#: apps/pages/models.py:478
+#: apps/pages/models.py:494
 msgid "Target"
 msgstr "Cible"
 
-#: apps/pages/models.py:511
+#: apps/pages/models.py:527
 msgid "Member of"
 msgstr "Membre de"
 
-#: apps/pages/models.py:521
+#: apps/pages/models.py:537
 msgid "Includes"
 msgstr "Comprend"
 
-#: apps/pages/models.py:540
+#: apps/pages/models.py:556
 msgid "Page slug alias"
 msgstr "Alias d'adresse de page"
 
-#: apps/pages/models.py:541
+#: apps/pages/models.py:557
 msgid "Page slug aliases"
 msgstr "Alias d'adresse de page"
 
-#: apps/pages/models.py:554 apps/pages/templates/partials/page_flags.html:17
+#: apps/pages/models.py:570 apps/pages/templates/partials/page_flags.html:17
 #: apps/pages/templates/partials/page_flags.html:25
 msgid "Favourite"
 msgstr "Favori"
 
-#: apps/pages/models.py:555 apps/pages/templates/partials/page_flags.html:37
+#: apps/pages/models.py:571 apps/pages/templates/partials/page_flags.html:37
 #: apps/pages/templates/partials/page_flags.html:45
 msgid "Read later"
 msgstr "À relire"
 
-#: apps/pages/models.py:570
+#: apps/pages/models.py:586
 msgid "Kind"
 msgstr "Type"
 
-#: apps/pages/models.py:574
+#: apps/pages/models.py:590
 msgid "Page flag"
 msgstr "Repère de page"
 
-#: apps/pages/models.py:575
+#: apps/pages/models.py:591
 msgid "Page flags"
 msgstr "Repères de page"
 
-#: apps/pages/models.py:593
+#: apps/pages/models.py:609
 msgid "From page"
 msgstr "Page d'origine"
 
-#: apps/pages/models.py:604
+#: apps/pages/models.py:620
 msgid "Label"
 msgstr "Libellé"
 
-#: apps/pages/models.py:612
+#: apps/pages/models.py:628
 msgid "Page link"
 msgstr "Lien de page"
 
-#: apps/pages/models.py:613
+#: apps/pages/models.py:629
 msgid "Page links"
 msgstr "Liens de page"
 
@@ -2095,7 +2126,7 @@ msgstr "Voir sur le site"
 msgid "No sub-pages yet."
 msgstr "Pas encore de sous-pages."
 
-#: apps/pages/templates/page.html:36
+#: apps/pages/templates/page.html:40
 #, python-format
 msgid "%(count)s unlinked mention"
 msgid_plural "%(count)s unlinked mentions"
@@ -2145,7 +2176,7 @@ msgstr "Recherche"
 msgid "Search…"
 msgstr "Recherche…"
 
-#: apps/pages/templates/search.html:36
+#: apps/pages/templates/search.html:46
 msgid "No results."
 msgstr "Aucun résultat."
 
@@ -2526,7 +2557,9 @@ msgstr "Écrire le contenu en plusieurs langues. Peut être activé plus tard."
 #: apps/setup/forms.py:173
 msgid ""
 "Announce new pages and sessions in a Discord channel. Can be turned on later."
-msgstr "Annonce les nouvelles pages et séances dans un salon Discord. Peut être activé plus tard."
+msgstr ""
+"Annonce les nouvelles pages et séances dans un salon Discord. Peut être "
+"activé plus tard."
 
 #: apps/setup/forms.py:229
 msgid "Enter a colour such as #2563eb."
@@ -2862,7 +2895,10 @@ msgid ""
 "Announce new and changed pages and sessions in a Discord channel, through "
 "webhooks. Off by default: it sends text out of the site. When off, nothing "
 "is sent; the webhooks are kept."
-msgstr "Annonce les pages et les séances nouvelles ou modifiées dans un salon Discord, par des webhooks. Désactivé par défaut : il envoie du texte hors du site. Désactivé, rien n'est envoyé ; les webhooks sont conservés."
+msgstr ""
+"Annonce les pages et les séances nouvelles ou modifiées dans un salon "
+"Discord, par des webhooks. Désactivé par défaut : il envoie du texte hors du "
+"site. Désactivé, rien n'est envoyé ; les webhooks sont conservés."
 
 #: apps/setup/models.py:349 apps/setup/status.py:376
 msgid "Automatic backup"

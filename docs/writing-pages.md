@@ -171,6 +171,42 @@ Who counts as a game master: see [Accounts](accounts.md#roles).
 
 ![A GM note](images/gm-note.webp)
 
+## Points of view
+
+A subject is rarely told the same way by everyone: two factions do not tell the same war, a god is
+not the same for the faithful and for their enemies. Write each telling between `:::pov` and `:::`
+(the editor has a button, *Point of view*):
+
+```markdown
+The war lasted three years.
+
+:::pov [[The Lantern Guild]]
+The Saltwrights burnt the first shed.
+:::
+
+:::pov [[The Saltwrights]] | rumour
+The Guild's own lamplighters set the first fire.
+:::
+```
+
+Versions that follow each other become the tabs of one group, where they are written; the text
+around them is shared. A page can have several groups, and choosing a narrator in one chooses the
+same narrator in the others. Without script, the versions follow each other, each under its
+narrator. When printed, all of them are shown.
+
+- The narrator is any text. A `[[link]]` links the narrator's page, which then lists this page in
+  *Mentioned in*. `:::pov` alone is the neutral version.
+- After a `|`, one or several of `probable`, `speculative`, `rumour` (how certain that telling is:
+  a mark on its tab) and `gm`. These words are the same in every language of the interface.
+- `gm` makes a version that only game masters receive: it is removed on the server like a
+  [GM note](#gm-notes), so it is left out of search results and link previews too, and it shows
+  with the same mark for them. To make it public, take the word out.
+- A GM note can be written inside a version, and a version inside a GM note: what is inside a
+  note stays for game masters. Any block written inside another one has its own closing line.
+- Like a GM note, a version that is never closed runs to the end of the page.
+
+![The versions of a passage, as tabs](images/pov-tabs.webp)
+
 ## Search
 
 The search covers titles and texts, ignores accents ("epee" finds "épée") and matches the

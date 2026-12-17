@@ -1113,6 +1113,27 @@ Guildmaster. The original document is [[The Guild Charter]].
 Three years (180-183) of burnt sheds and broken lanterns between [[The Saltwrights]] and
 [[The Lantern Guild]], over who could cut peat at the edge of the marsh. Few died; many were
 ruined. It ended with [[The Treaty of the Breakwater]].
+
+## Who tells it
+
+:::pov [[The Lantern Guild]]
+The Saltwrights burnt the first shed, and the Guild only defended the causeway it had lit for a
+hundred years.
+:::
+
+:::pov [[The Saltwrights]] | rumour
+The Guild lit its lanterns only along the peat it wanted for itself, and its own lamplighters
+set the first fire.
+:::
+
+:::pov Old songs | speculative
+Neither: a fen-hound broke loose in a shed, and both sides needed someone to blame.
+:::
+
+:::pov The game master's version | gm
+The first shed was burnt by [[The Black Wick]], who had been paid by a third party to start the
+war. Nobody has found out yet.
+:::
 """,
     ),
     (

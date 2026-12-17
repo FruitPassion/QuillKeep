@@ -122,6 +122,12 @@ function initEditor(textarea) {
                 action: (editor) => insertGmNote(editor),
             },
             {
+                name: "pov",
+                className: "fa-solid fa-people-arrows",
+                title: gettext("Point of view (a passage told by a narrator)"),
+                action: (editor) => openPovDialog(editor),
+            },
+            {
                 name: "pageMention",
                 className: "fa-solid fa-hashtag",
                 title: gettext("Mention a page"),
@@ -294,6 +300,68 @@ function insertGmNote(editor) {
     cm.focus();
 }
 
+// ---------------------------------------------------------------- point of view
+
+/** `:::pov Narrator | rumour, gm` ... `:::` block: a version of a passage (see core.utils.markdown). */
+function openPovDialog(editor) {
+    const narrator = input({
+        type: "text",
+        id: "wf-pov-narrator",
+        placeholder: gettext("A narrator, or [[Page title]] to link a page"),
+    });
+    const certainty = select(
+        [
+            ["", gettext("Confirmed")],
+            ["probable", gettext("Probable")],
+            ["speculative", gettext("Speculative")],
+            ["rumour", gettext("Rumour")],
+        ],
+        { id: "wf-pov-certainty" },
+    );
+    const gmOnly = document.createElement("input");
+    gmOnly.type = "checkbox";
+    gmOnly.id = "wf-pov-gm";
+    const gmRow = document.createElement("div");
+    gmRow.className = "wf-field wf-field--check";
+    const gmLabel = document.createElement("label");
+    gmLabel.htmlFor = gmOnly.id;
+    gmLabel.textContent = gettext("Only game masters see this version");
+    gmRow.append(gmOnly, gmLabel);
+
+    const body = document.createElement("div");
+    body.className = "wf-form";
+    body.append(
+        field(gettext("Narrator (empty: the neutral version)"), narrator).row,
+        field(gettext("How certain is it?"), certainty).row,
+        gmRow,
+    );
+
+    const cancel = button(gettext("Cancel"), { onClick: () => close() });
+    const submit = button(gettext("Insert"), { primary: true });
+    const { close, dialog } = openDialog({
+        title: gettext("Point of view"),
+        body,
+        footer: [cancel, submit],
+    });
+    narrator.focus();
+
+    submit.addEventListener("click", () => {
+        const options = [certainty.value, gmOnly.checked ? "gm" : ""].filter(Boolean).join(", ");
+        const heading = [":::pov", narrator.value.trim()].filter(Boolean).join(" ") + (options ? ` | ${options}` : "");
+        const cm = editor.codemirror;
+        const text = cm.getSelection() || gettext("What the narrator tells.");
+        cm.replaceSelection(`\n\n${heading}\n${text}\n:::\n\n`);
+        close();
+        cm.focus();
+    });
+    dialog.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && event.target === narrator) {
+            event.preventDefault();
+            submit.click();
+        }
+    });
+}
+
 // ---------------------------------------------------------------- help
 
 function openHelpDialog() {
@@ -321,6 +389,11 @@ function openHelpDialog() {
 <p><code>${gettext("text, only visible to game masters")}</code></p>
 <p><code>:::</code></p>
 <p>${gettext("The note ends at the line that only holds :::. Without it, the note runs to the end of the page.")}</p>
+<h3>${gettext("Points of view")}</h3>
+<p><code>:::pov ${gettext("Narrator")} | rumour</code></p>
+<p><code>${gettext("what this narrator tells")}</code></p>
+<p><code>:::</code></p>
+<p>${gettext("Versions that follow each other become tabs. After the | : probable, speculative, rumour, gm (only game masters see the version). Without a narrator: the neutral version.")}</p>
 <h4>${gettext("Examples")}</h4>
 <p><code>![Logo](/img/logo.webp){: .img-left width="240" }</code></p>
 <p><code>![Photo](/img/p.webp){: .img-center .w-75 }</code></p>`;

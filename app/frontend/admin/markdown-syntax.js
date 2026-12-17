@@ -7,6 +7,7 @@
 //   !map:slug                                -> wf-map
 //   {: .img-left }                           -> wf-attr
 //   :::gm Title ... :::, !!! gm              -> wf-fence on the markers, line class wf-gm on the block
+//   :::pov Narrator ... :::                  -> the same, with wf-pov (and wf-gm when marked "gm")
 //   | a | b | tables                         -> wf-table-pipe, wf-table-rule
 //   fenced code                              -> line classes wf-code, wf-code-text (the language
 //                                               colours come from the Markdown mode itself)
@@ -19,6 +20,9 @@ export const MODE = "wiki-markdown";
 
 const FENCE_OPEN = /^ {0,3}(`{3,}|~{3,})[ \t]*[\w/+#-]*[^\n`]*$/;
 const GM_BLOCK_OPEN = /^ {0,3}:::[ \t]*gm(?![\w-])/i;
+const POV_BLOCK_OPEN = /^ {0,3}:::[ \t]*pov(?![\w-])(.*)$/i;
+// The words after the last "|" of a ":::pov" line, as the server reads them.
+const POV_OPTIONS = new Set(["gm", "probable", "speculative", "rumour"]);
 const BLOCK_MARKER = /^ {0,3}:::[ \t]*[\w-]*/;
 const BLOCK_ANY_OPEN = /^ {0,3}:::[ \t]*[\w-]/;
 const BLOCK_CLOSE = /^ {0,3}:::[ \t]*$/;
@@ -42,9 +46,9 @@ function bodyIndent(line) {
 function freshState() {
     return {
         fence: null, // { char, length } while inside a fenced code block
-        // The blocks open at this line, outermost first: "gm", or "other" for a block written
-        // inside one (the server counts them, so that the closing line of the inner block does
-        // not end the one around it).
+        // The blocks open at this line, outermost first: "gm", "pov", "povgm" (a version for game
+        // masters only), or "other" for a block written inside one (the server counts them, so
+        // that the closing line of the inner block does not end the one around it).
         blocks: [],
         admonition: null, // { indent } while inside "!!! gm" and its indented body
         table: false, // after the delimiter row of a table, until a blank line
@@ -68,11 +72,28 @@ function freshState() {
 function lineClasses(state, extra = []) {
     const classes = [...extra];
     if (state.fence) classes.push("wf-code");
-    if (state.blocks.includes("gm") || state.admonition) classes.push("wf-gm");
+    if (state.blocks.some((kind) => kind === "gm" || kind === "povgm") || state.admonition) {
+        classes.push("wf-gm");
+    }
+    if (state.blocks.some((kind) => kind === "pov" || kind === "povgm")) classes.push("wf-pov");
     const lines = classes.map((name) => `line-background-${name}`);
     if (state.fence) lines.push("line-wf-code-text");
     return lines.join(" ");
 }
+
+/** The kind of block a line opens, if the server reads it as one: "gm", "pov" or "povgm". */
+function blockKind(text) {
+    if (GM_BLOCK_OPEN.test(text)) return "gm";
+    const pov = POV_BLOCK_OPEN.exec(text);
+    if (!pov) return null;
+    const bar = pov[1].lastIndexOf("|");
+    const words = bar < 0 ? [] : pov[1].slice(bar + 1).split(/[,\s]+/).filter(Boolean).map((w) => w.toLowerCase());
+    const options = words.length > 0 && words.every((word) => POV_OPTIONS.has(word));
+    return options && words.includes("gm") ? "povgm" : "pov";
+}
+
+/** The class of the opening and closing lines of a block: a version is tinted apart from a note. */
+const edge = (kind) => (kind === "pov" ? "pov" : "gm");
 
 /** Reads the start of a line: moves the block state on, and returns the line classes. */
 function startLine(state, text) {
@@ -108,17 +129,21 @@ function startLine(state, text) {
 
     // ":::gm" ... ":::": the closing line is the one that matches the last opening line.
     if (state.blocks.length && BLOCK_CLOSE.test(text)) {
-        const classes = lineClasses(state, state.blocks.length === 1 ? ["wf-gm-close"] : []);
+        const classes = lineClasses(
+            state,
+            state.blocks.length === 1 ? [`wf-${edge(state.blocks[0])}-close`] : [],
+        );
         state.blocks.pop();
         state.marker = text.length;
         return classes;
     }
-    if (BLOCK_ANY_OPEN.test(text) && (state.blocks.length || GM_BLOCK_OPEN.test(text))) {
+    const kind = blockKind(text);
+    if (BLOCK_ANY_OPEN.test(text) && (state.blocks.length || kind)) {
         const outermost = !state.blocks.length;
-        state.blocks.push(GM_BLOCK_OPEN.test(text) ? "gm" : "other");
+        state.blocks.push(kind || "other");
         state.marker = BLOCK_MARKER.exec(text)[0].length;
         state.title = true;
-        return lineClasses(state, outermost ? ["wf-gm-open"] : []);
+        return lineClasses(state, outermost ? [`wf-${edge(kind)}-open`] : []);
     }
     if (BLOCK_MARKER.test(text)) {
         // Another kind of block, or a closing line without its block.

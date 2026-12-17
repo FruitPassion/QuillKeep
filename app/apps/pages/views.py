@@ -8,7 +8,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from accounts.roles import can_see_gm_notes
 from campaigns.links import sessions_mentioning
-from core.utils.markdown import render_markdown, strip_gm_notes
+from core.utils.markdown import common_text, render_markdown, strip_gm_notes
 from health import mentions
 from multilingual import context as content_language
 from multilingual.decorators import content_language_from_query
@@ -140,10 +140,11 @@ def page_preview(request, pk: int):
         raise Http404
 
     # What the reader may not see is left out before choosing the first paragraph and the image.
+    # The paragraph is one of the text every version shares: the preview is not a tab.
     may_see = can_see_gm_notes(request.user)
     source = page.content_md if may_see else strip_gm_notes(page.content_md)
     content_html = render_markdown(
-        extract_first_paragraph(source), gm_notes=may_see, source=page.pk
+        extract_first_paragraph(common_text(source)), gm_notes=may_see, source=page.pk
     )
     thumb = (
         page.cover_image.url if page.cover_image else extract_first_image_url(source)

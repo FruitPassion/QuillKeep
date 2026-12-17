@@ -87,6 +87,11 @@ html.dark .wf-dialog__footer {
     flex-direction: column;
     gap: 0.25rem;
 }
+.wf-field--check {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
 .wf-label {
     font-size: 0.8125rem;
     font-weight: 500;
