@@ -176,6 +176,52 @@ class MarkdownTests(InstanceTestCase):
         self.assertIn("Public note", html)
         self.assertIn("admonition note", html)
 
+    def test_a_block_inside_a_note_does_not_end_it(self):
+        variants = {
+            "another kind of block": f":::gm\nA\n:::aside\nB\n:::\n{SECRET}\n:::\nok",
+            "another note": f":::gm\nA\n:::gm\nB\n:::\n{SECRET}\n:::\nok",
+            "over blank lines": f":::gm\nA\n\n:::aside\nB\n\n:::\n\n{SECRET}\n:::\nok",
+            "two levels": f":::gm\n:::a\n:::b\n:::\n:::\n{SECRET}\n:::\nok",
+            "opened with a space": f":::gm\n::: aside\nB\n:::\n{SECRET}\n:::\nok",
+            "closing line indented too far": f":::gm\nA\n    :::\n{SECRET}\n:::\nok",
+        }
+        for name, source in variants.items():
+            with self.subTest(name):
+                public = render_markdown(source)
+                self.assertNotIn(SECRET, public)
+                self.assertIn("ok", public)
+                shown = render_markdown(source, gm_notes=True)
+                self.assertIn(SECRET, shown)
+                self.assertIn("ok", shown)
+                stripped = strip_gm_notes(source)
+                self.assertNotIn(SECRET, stripped)
+                self.assertEqual(stripped.strip(), "ok")
+
+    def test_an_inner_block_that_is_never_closed_hides_the_rest(self):
+        # Hiding too much, never too little: the closing line is taken by the inner block.
+        source = f"visible\n\n:::gm\n:::aside\n{SECRET}\n:::\nmore {SECRET}"
+        self.assertEqual(
+            render_markdown(source).count(SECRET)
+            + strip_gm_notes(source).count(SECRET),
+            0,
+        )
+        self.assertIn("visible", render_markdown(source))
+
+    def test_strip_gm_notes_reads_the_text_as_the_parser_does(self):
+        variants = {
+            "in a blockquote": f"> :::gm\n> {SECRET}\n> :::\nok",
+            "in a nested blockquote": f"> > :::gm\n> > {SECRET}\n> > :::\nok",
+            "CRLF": f":::gm\r\n{SECRET}\r\n:::\r\nok",
+            "CRLF, admonition": f"!!! gm\r\n    {SECRET}\r\n\r\nok",
+            "CR only": f":::gm\r{SECRET}\r:::\rok",
+        }
+        for name, source in variants.items():
+            with self.subTest(name):
+                self.assertNotIn(SECRET, render_markdown(source))
+                stripped = strip_gm_notes(source)
+                self.assertNotIn(SECRET, stripped)
+                self.assertEqual(stripped.strip(), "ok")
+
     def test_strip_gm_notes_on_the_source(self):
         for source in (
             NOTE,
@@ -293,6 +339,26 @@ class NoLeakTests(InstanceTestCase):
         self.assertEqual(search.search("KING"), [])
         self.assertEqual(search.search("Hush"), [])
         self.assertEqual(search.search("VILLAIN"), [])
+
+    def test_a_block_inside_a_note_leaks_nowhere(self):
+        self.page.content_md = f":::gm\none\n:::aside\ntwo\n:::\n{SECRET} !page:Hidden:hidden\n:::\n\nAfter"
+        self.page.save()
+        self.assertNotContains(self.get(self.player, "/maren/"), SECRET)
+        self.assertContains(self.get(self.gm, "/maren/"), SECRET)
+        preview = self.get(
+            self.player, reverse("page-preview", args=[self.page.pk])
+        ).json()
+        self.assertNotIn(SECRET, str(preview))
+        self.assertIn("After", preview["content_html"])
+        self.assertEqual(search.search("VILLAIN"), [])
+        self.assertEqual(
+            set(
+                PageLink.objects.filter(from_page=self.page).values_list(
+                    "target_slug", flat=True
+                )
+            ),
+            set(),
+        )
 
     def test_links_inside_a_note_are_not_links_of_the_page(self):
         self.page.content_md = (

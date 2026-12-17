@@ -66,11 +66,41 @@ _FENCE_OPENING = re.compile(
     r"(?:^|\n)[ ]{0,3}:::[ \t]*gm(?![\w-])[ \t]*(?P<title>[^\n]*?)[ \t]*(?:\n|$)",
     re.IGNORECASE,
 )
-_FENCE_CLOSING = re.compile(r"^[ ]{0,3}:::[ \t]*$", re.MULTILINE)
-# The text-level cleaning is looser than the parser (any indentation): it may take out too much,
-# never too little.
-_LOOSE_OPENING = re.compile(r"^\s*:::[ \t]*gm(?![\w-])", re.IGNORECASE)
-_LOOSE_CLOSING = re.compile(r"^\s*:::[ \t]*$")
+_FENCE_CLOSING = re.compile(r"[ ]{0,3}:::[ \t]*$")
+# Any ``:::word`` line opens a block, whatever its kind: a block inside another has its own closing
+# line, and that one must not end the block around it.
+_FENCE_ANY_OPENING = re.compile(r"[ ]{0,3}:::[ \t]*[\w-]")
+# The text-level cleaning is looser than the parser (any indentation, blockquote marks): it may
+# take out too much, never too little. See ``strip_gm_notes``.
+_LOOSE_OPENING = re.compile(r"[ \t]*:::[ \t]*gm(?![\w-])", re.IGNORECASE)
+_LOOSE_ANY_OPENING = re.compile(r"[ \t]*:::[ \t]*[\w-]")
+_LOOSE_CLOSING = re.compile(r"[ \t]*:::[ \t]*$")
+
+
+def _read_fence_body(chunk: str, blocks: list[str]) -> tuple[list[str], str]:
+    """The body of a ``:::`` block that was just opened, and the text after its closing line.
+
+    ``chunk`` is what follows the opening line in its block; ``blocks`` are the blocks after it (the
+    parser cut the text at blank lines, the note goes on over them). A line that opens another
+    block counts: the closing line of that one does not end this one. Never closed: the body runs
+    to the end of the text.
+    """
+    depth, body = 1, []
+    while True:
+        pos = 0
+        for line in chunk.split("\n"):
+            if _FENCE_CLOSING.match(line):
+                depth -= 1
+                if depth == 0:
+                    body.append(chunk[:pos])
+                    return body, chunk[pos + len(line) + 1 :]
+            elif _FENCE_ANY_OPENING.match(line):
+                depth += 1
+            pos += len(line) + 1
+        body.append(chunk)
+        if not blocks:
+            return body, ""
+        chunk = blocks.pop(0)
 
 
 class _GMFenceProcessor(BlockProcessor):
@@ -90,18 +120,7 @@ class _GMFenceProcessor(BlockProcessor):
         if len(title) >= 2 and title[0] == title[-1] and title[0] in "\"'":
             title = title[1:-1].strip()
 
-        # The note goes on over blank lines (the parser cut the text there) up to the closing line.
-        chunk, body, after = block[opening.end() :], [], ""
-        while True:
-            closing = _FENCE_CLOSING.search(chunk)
-            if closing:
-                body.append(chunk[: closing.start()])
-                after = chunk[closing.end() :]
-                break
-            body.append(chunk)
-            if not blocks:
-                break  # never closed: to the end
-            chunk = blocks.pop(0)
+        body, after = _read_fence_body(block[opening.end() :], blocks)
 
         # Not yet "admonition": the admonition processor would take the indented block that
         # follows for the rest of this note. The labeler below gives it that class.
@@ -400,6 +419,10 @@ _GM_OPENING = re.compile(
 _QUOTE_PREFIX = re.compile(r"^(?:[ \t]*>)*")
 
 
+def _without_quote_marks(line: str) -> str:
+    return line[_QUOTE_PREFIX.match(line).end() :]
+
+
 def _body_indent(line: str) -> int | None:
     """Indentation of a line after its blockquote marks; None for a blank line."""
     text = line[_QUOTE_PREFIX.match(line).end() :].expandtabs(4)
@@ -413,14 +436,25 @@ def strip_gm_notes(md_text: str) -> str:
 
     Best effort on the text; what a reader sees is decided by ``render_markdown``.
     """
-    lines = (md_text or "").split("\n")
+    # A browser sends CRLF; the parser reads it as LF, and so must this.
+    lines = (md_text or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
     kept, i = [], 0
     while i < len(lines):
-        if _LOOSE_OPENING.match(lines[i]):
-            i += 1  # to the closing line, or to the end of the text if there is none
-            while i < len(lines) and not _LOOSE_CLOSING.match(lines[i]):
-                i += 1
+        if _LOOSE_OPENING.match(_without_quote_marks(lines[i])):
+            # To the closing line of this block, or to the end of the text if there is none. The
+            # indentation of each block still open is kept: a closing line indented far more than
+            # its block is no closing line for the parser, so it is not one here either.
+            open_blocks = [_body_indent(lines[i])]
             i += 1
+            while i < len(lines) and open_blocks:
+                text = _without_quote_marks(lines[i])
+                if _LOOSE_ANY_OPENING.match(text):
+                    open_blocks.append(_body_indent(lines[i]))
+                elif _LOOSE_CLOSING.match(text) and (
+                    _body_indent(lines[i]) <= open_blocks[-1] + 3
+                ):
+                    open_blocks.pop()
+                i += 1
             continue
         opening = _GM_OPENING.match(lines[i])
         if not opening or GM_CLASS not in opening["classes"].lower().split():
@@ -662,7 +696,7 @@ def _render(md_text: str, gm_notes: bool, source: int | None = None) -> str:
 RENDER_TTL = 86400
 # Part of the key of a kept result. Bump it when the HTML of a text changes without the text
 # changing (another sanitiser, a new rule): the old results are then never served again.
-RENDER_VERSION = "md2"
+RENDER_VERSION = "md3"
 
 
 def render_markdown(

@@ -20,6 +20,7 @@ export const MODE = "wiki-markdown";
 const FENCE_OPEN = /^ {0,3}(`{3,}|~{3,})[ \t]*[\w/+#-]*[^\n`]*$/;
 const GM_BLOCK_OPEN = /^ {0,3}:::[ \t]*gm(?![\w-])/i;
 const BLOCK_MARKER = /^ {0,3}:::[ \t]*[\w-]*/;
+const BLOCK_ANY_OPEN = /^ {0,3}:::[ \t]*[\w-]/;
 const BLOCK_CLOSE = /^ {0,3}:::[ \t]*$/;
 const ADMONITION_OPEN = /^((?:[ \t]*>)*)([ \t]*)!!! ?([\w-]+(?: +[\w-]+)*)(?: +".*?")? *$/;
 const QUOTE_PREFIX = /^(?:[ \t]*>)*/;
@@ -41,7 +42,10 @@ function bodyIndent(line) {
 function freshState() {
     return {
         fence: null, // { char, length } while inside a fenced code block
-        gm: false, // inside ":::gm" ... ":::"
+        // The blocks open at this line, outermost first: "gm", or "other" for a block written
+        // inside one (the server counts them, so that the closing line of the inner block does
+        // not end the one around it).
+        blocks: [],
         admonition: null, // { indent } while inside "!!! gm" and its indented body
         table: false, // after the delimiter row of a table, until a blank line
         previousHasPipe: false,
@@ -64,7 +68,7 @@ function freshState() {
 function lineClasses(state, extra = []) {
     const classes = [...extra];
     if (state.fence) classes.push("wf-code");
-    if (state.gm || state.admonition) classes.push("wf-gm");
+    if (state.blocks.includes("gm") || state.admonition) classes.push("wf-gm");
     const lines = classes.map((name) => `line-background-${name}`);
     if (state.fence) lines.push("line-wf-code-text");
     return lines.join(" ");
@@ -102,18 +106,19 @@ function startLine(state, text) {
         return lineClasses(state);
     }
 
-    // ":::gm" ... ":::" (the server closes at the first line that only holds ":::").
-    if (state.gm && BLOCK_CLOSE.test(text)) {
-        const classes = lineClasses(state, ["wf-gm-close"]);
-        state.gm = false;
+    // ":::gm" ... ":::": the closing line is the one that matches the last opening line.
+    if (state.blocks.length && BLOCK_CLOSE.test(text)) {
+        const classes = lineClasses(state, state.blocks.length === 1 ? ["wf-gm-close"] : []);
+        state.blocks.pop();
         state.marker = text.length;
         return classes;
     }
-    if (!state.gm && GM_BLOCK_OPEN.test(text)) {
-        state.gm = true;
-        state.marker = GM_BLOCK_OPEN.exec(text)[0].length;
+    if (BLOCK_ANY_OPEN.test(text) && (state.blocks.length || GM_BLOCK_OPEN.test(text))) {
+        const outermost = !state.blocks.length;
+        state.blocks.push(GM_BLOCK_OPEN.test(text) ? "gm" : "other");
+        state.marker = BLOCK_MARKER.exec(text)[0].length;
         state.title = true;
-        return lineClasses(state, ["wf-gm-open"]);
+        return lineClasses(state, outermost ? ["wf-gm-open"] : []);
     }
     if (BLOCK_MARKER.test(text)) {
         // Another kind of block, or a closing line without its block.
@@ -218,6 +223,7 @@ function readToken(stream, state) {
 function copyState(state) {
     return {
         ...state,
+        blocks: [...state.blocks],
         fence: state.fence && { ...state.fence },
         admonition: state.admonition && { ...state.admonition },
     };

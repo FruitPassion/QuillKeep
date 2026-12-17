@@ -42,6 +42,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Security
 
+- A GM note no longer ends at the closing line of a block written inside it: the rest of the note
+  was shown to everyone. Blocks inside a block now each have their own closing line.
+- The text kept for link previews and for comparing versions did not always leave out a GM note: one
+  written in a quote, one with an indented `:::` line inside, and a `!!! gm` note in a text saved
+  with Windows line endings. They are now left out like anywhere else.
 - The HTML of the pages is cleaned by nh3, which is maintained, instead of bleach, which is not
   anymore. Pages render faster (up to three times on a long page), and so does the live preview of
   the editor.
