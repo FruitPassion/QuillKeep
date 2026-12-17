@@ -106,6 +106,7 @@ def configure(request):
             "network_enabled": config.network_enabled,
             "exchange_enabled": config.exchange_enabled,
             "multilingual_enabled": config.multilingual_enabled,
+            "announcements_enabled": config.announcements_enabled,
         },
         locked=config.locked,
     )
@@ -130,6 +131,7 @@ def configure(request):
             row.network_enabled = form.cleaned_data["network_enabled"]
             row.exchange_enabled = form.cleaned_data["exchange_enabled"]
             row.multilingual_enabled = form.cleaned_data["multilingual_enabled"]
+            row.announcements_enabled = form.cleaned_data["announcements_enabled"]
             row.default_language = request.session.get(LANGUAGE_SESSION_KEY, "")
             row.setup_completed_at = timezone.now()
             row.save()

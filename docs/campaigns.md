@@ -24,6 +24,8 @@ written down.
 
 [GM notes](writing-pages.md#gm-notes) work in sessions too: prepare secrets next to the recap.
 
+A session can be [announced in Discord](announcements.md) when you save it.
+
 ## Turn it off
 
 `ENABLE_CAMPAIGNS=false`, or *Instance settings*. It is hidden everywhere; nothing is deleted.

@@ -336,6 +336,15 @@ class InstanceSettings(models.Model):
             "language; translations are kept."
         ),
     )
+    announcements_enabled = models.BooleanField(
+        _("Discord announcements"),
+        default=False,
+        help_text=_(
+            "Announce new and changed pages and sessions in a Discord channel, through "
+            "webhooks. Off by default: it sends text out of the site. When off, nothing is "
+            "sent; the webhooks are kept."
+        ),
+    )
     auto_backup = models.BooleanField(
         _("Automatic backup"),
         default=False,

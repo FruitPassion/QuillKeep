@@ -12,6 +12,7 @@ from django.http import Http404
 from .models import RegistrationMode
 from .services import get_instance_settings
 
+ANNOUNCEMENTS = "announcements"
 CAMPAIGNS = "campaigns"
 CALENDAR = "calendar"
 EXCHANGE = "exchange"
@@ -22,6 +23,7 @@ NETWORK = "network"
 
 # Django app owned by each module: its models, permissions and admin log entries.
 APPS = {
+    ANNOUNCEMENTS: "announcements",
     CAMPAIGNS: "campaigns",
     CALENDAR: "timeline",
     EXCHANGE: "exchange",

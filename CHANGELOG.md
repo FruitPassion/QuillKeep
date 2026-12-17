@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **Discord announcements** (a module, off by default: `ENABLE_ANNOUNCEMENTS`). Webhooks, made in the
+  admin, post a new page, a changed page or a new session in a Discord channel, with a link to the
+  wiki. A general channel only gets what every visitor can read; the webhook of a campaign is the
+  channel of that table. A message never holds a GM note, and a change that only touches one is not
+  announced. Saving never waits for Discord, and a *Do not announce on Discord* box covers minor
+  corrections. The webhook address is kept secret in the admin.
 - A timeline of the calendar, next to the list: the eras as coloured bands, the entries as points or
   stretches of time, the lives of characters (birth to death) and the sessions on their own lines.
   Zoom from centuries to days, drag to move, filter by type of page, tag and campaign; touching
@@ -29,6 +35,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Turning a module on or off in the instance settings now updates the menu of the admin as soon
+  as you save, without reloading the page by hand.
 - A calendar entry linked to a page that is not published, or that sits under one that is not, is no
   longer listed (its link led to an error page).
 

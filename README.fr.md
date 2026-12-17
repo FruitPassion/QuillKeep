@@ -32,6 +32,7 @@ configuration.
 - **Import** d'un coffre Obsidian ou d'un dossier de fichiers Markdown, avec un aperçu avant import
 - **Un graphe des connexions** autour de chaque page et pour tout le wiki, filtrable par relation ou période
 - **Un calendrier** avec vos mois, jours de semaine, ères et saisons, et une frise zoomable de son histoire
+- **Annonces Discord** (optionnel) : nouvelles pages et séances publiées dans le salon de la table
 - **Campagnes** et séances qui renvoient vers les pages concernées
 - **Visibilité** par page, groupe de navigation et campagne
 - **Recherche plein texte**, interface en français et en anglais ; **contenu en plusieurs langues** (optionnel)

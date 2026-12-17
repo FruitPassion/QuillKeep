@@ -165,6 +165,15 @@ class ConfigureForm(BaseUserCreationForm):
         help_text=_("Write the content in several languages. Can be turned on later."),
     )
 
+    announcements_enabled = forms.BooleanField(
+        label=_("Discord announcements"),
+        required=False,
+        initial=False,
+        help_text=_(
+            "Announce new pages and sessions in a Discord channel. Can be turned on later."
+        ),
+    )
+
     class Meta(BaseUserCreationForm.Meta):
         model = get_user_model()
         fields = ("username", "email")
@@ -188,6 +197,7 @@ class ConfigureForm(BaseUserCreationForm):
         "network_enabled",
         "exchange_enabled",
         "multilingual_enabled",
+        "announcements_enabled",
     )
 
     # Fields of this form that an environment variable may force (see settings.INSTANCE_OVERRIDES).
@@ -205,6 +215,7 @@ class ConfigureForm(BaseUserCreationForm):
         "network_enabled",
         "exchange_enabled",
         "multilingual_enabled",
+        "announcements_enabled",
     )
 
     def __init__(self, *args, locked=None, **kwargs):

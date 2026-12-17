@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 
+from announcements.mixins import AnnounceAdminMixin
 from campaigns.models import Campaign, Session
 from core.admin import LoggedModelAdmin, MarkdownAdminMixin
 from multilingual.admin import TranslationAdminMixin
@@ -38,7 +39,11 @@ class CampaignAdmin(CampaignsModuleAdmin, TranslationAdminMixin, LoggedModelAdmi
 
 @admin.register(Session)
 class SessionAdmin(
-    CampaignsModuleAdmin, TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin
+    CampaignsModuleAdmin,
+    AnnounceAdminMixin,
+    TranslationAdminMixin,
+    MarkdownAdminMixin,
+    LoggedModelAdmin,
 ):
     translation_fieldset_classes = ("tab",)
     unlinked_mentions = "session"

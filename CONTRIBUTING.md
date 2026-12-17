@@ -86,7 +86,7 @@ compares the copy with the original and tells you what to bring over.
 ## Project layout
 
 - `app/apps/` Django apps: `pages`, `campaigns`, `maps`, `timeline`,
-  `health` (reports on the wiki, optional), `network` (connection graph, optional), `exchange` (import, optional), `core` (Markdown, admin site), `accounts` (sign-in), `notifications`,
+  `health` (reports on the wiki, optional), `network` (connection graph, optional), `exchange` (import, optional), `announcements` (Discord announcements, optional), `core` (Markdown, admin site), `accounts` (sign-in), `notifications`,
   `multilingual` (translated content, optional), `setup` (instance settings, first-start setup).
 - `app/frontend/` Vite and Tailwind entry points. `app/templates/` Django templates.
 - `app/quillkeep/settings/` settings: everything instance-specific is read in `base.py`.

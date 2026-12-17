@@ -279,6 +279,13 @@ UNFOLD = {
                         "setup_instancesettings_status",
                         "setup.change_instancesettings",
                     ),
+                    _item(
+                        _("Discord webhooks"),
+                        "campaign",
+                        "announcements_discordwebhook_changelist",
+                        "announcements.view_discordwebhook",
+                        module="announcements",
+                    ),
                 ],
             },
             {

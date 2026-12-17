@@ -45,6 +45,7 @@ read-only in the admin.
 |---|---|---|
 | `ENABLE_CAMPAIGNS`, `ENABLE_CALENDAR`, `ENABLE_MAPS`, `ENABLE_HEALTH`, `ENABLE_NETWORK`, `ENABLE_EXCHANGE` | `true` | `false`: hide that module everywhere (data is kept) |
 | `ENABLE_MULTILINGUAL` | `false` | `true`: content in several languages, see [Several languages](multilingual.md) |
+| `ENABLE_ANNOUNCEMENTS` | `false` | `true`: announce pages and sessions in Discord, see [Discord announcements](announcements.md) |
 | `REGISTRATION_MODE` | `closed` | `closed`, `invite` or `open`: see [Accounts](accounts.md) |
 | `PUBLIC_READ` | `true` | `false`: visitors must sign in to read anything |
 | `SHOW_RECENT_PAGES` | `false` | `true`: [new and updated pages](organising.md#recent-pages-on-the-home-page) below the home page |

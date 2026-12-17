@@ -152,6 +152,7 @@ def _instance(section, config):
             (_("Connection graph"), config.network_enabled),
             (_("Import and export"), config.exchange_enabled),
             (_("Multilingual"), config.multilingual_enabled),
+            (_("Discord announcements"), config.announcements_enabled),
         )
         if on
     ]

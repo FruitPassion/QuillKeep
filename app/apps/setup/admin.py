@@ -189,6 +189,7 @@ class InstanceSettingsAdmin(TranslationAdminMixin, ModelAdmin):
                     "network_enabled",
                     "exchange_enabled",
                     "multilingual_enabled",
+                    "announcements_enabled",
                 )
             },
         ),

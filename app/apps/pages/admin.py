@@ -25,6 +25,7 @@ from unfold.decorators import action, display
 from unfold.views import UnfoldModelAdminViewMixin
 from unfold.widgets import UnfoldAdminTextareaWidget
 
+from announcements.mixins import AnnounceAdminMixin
 from core.admin import LoggedModelAdmin, MarkdownAdminMixin
 from core.widgets import IconPreviewWidget
 from multilingual.admin import (
@@ -128,7 +129,9 @@ class RelationOutInline(TranslationInlineMixin, TabularInline):
 
 
 @admin.register(Page)
-class PageAdmin(TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin):
+class PageAdmin(
+    AnnounceAdminMixin, TranslationAdminMixin, MarkdownAdminMixin, LoggedModelAdmin
+):
     translation_fieldset_classes = ("tab",)
     unlinked_mentions = "page"
     form = PageAdminForm

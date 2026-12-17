@@ -19,6 +19,7 @@
 - [Maps](maps.md)
 - [Calendar](calendar.md)
 - [Campaigns and sessions](campaigns.md)
+- [Discord announcements](announcements.md): tell the table when the wiki grows
 - [Look of the site](appearance.md)
 - [Several languages](multilingual.md)
 

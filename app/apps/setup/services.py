@@ -61,6 +61,7 @@ ENV_VARS = {
     "exchange_enabled": "ENABLE_EXCHANGE",
     "auto_backup": "AUTO_BACKUP",
     "multilingual_enabled": "ENABLE_MULTILINGUAL",
+    "announcements_enabled": "ENABLE_ANNOUNCEMENTS",
     "discord_client_id": "DISCORD_CLIENT_ID",
     "discord_secret": "DISCORD_SECRET",
 }
@@ -87,6 +88,7 @@ class InstanceConfig:
     exchange_enabled: bool = True
     auto_backup: bool = False
     multilingual_enabled: bool = False
+    announcements_enabled: bool = False
     theme: str = DEFAULT_THEME
     show_banner: bool = False
     show_recent_pages: bool = False
@@ -286,6 +288,7 @@ def _build() -> InstanceConfig:
         exchange_enabled=pick_bool("exchange_enabled"),
         auto_backup=pick_bool("auto_backup", default=False),
         multilingual_enabled=pick_bool("multilingual_enabled", default=False),
+        announcements_enabled=pick_bool("announcements_enabled", default=False),
         theme=theme.key,
         theme_inputs=theme_inputs,
         show_recent_pages=pick_bool("show_recent_pages", default=False),

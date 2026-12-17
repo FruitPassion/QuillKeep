@@ -100,6 +100,7 @@ INSTANCE_OVERRIDES = {
         "exchange_enabled": env.bool("ENABLE_EXCHANGE", default=None),
         "auto_backup": env.bool("AUTO_BACKUP", default=None),
         "multilingual_enabled": env.bool("ENABLE_MULTILINGUAL", default=None),
+        "announcements_enabled": env.bool("ENABLE_ANNOUNCEMENTS", default=None),
         "discord_client_id": env.str("DISCORD_CLIENT_ID", default=""),
         "discord_secret": env.str("DISCORD_SECRET", default=""),
     }.items()
@@ -139,6 +140,7 @@ INSTALLED_APPS = [
     "health.apps.HealthConfig",
     "network.apps.NetworkConfig",
     "exchange.apps.ExchangeConfig",
+    "announcements.apps.AnnouncementsConfig",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",

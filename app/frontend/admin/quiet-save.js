@@ -16,6 +16,14 @@ function translationFields(root) {
         .join(",");
 }
 
+// The state of the module boxes: turning a module on or off changes the menu of the admin (and
+// the pages it adds), which only a fresh page shows.
+function moduleBoxes(root) {
+    return Array.from(root.querySelectorAll("input[type='checkbox'][name$='_enabled']"), (box) => `${box.name}=${box.checked}`)
+        .sort()
+        .join(",");
+}
+
 // Unfold puts the messages in a block right before the content of the page (admin/base.html).
 function messagesBlock(doc) {
     const previous = doc.querySelector("#main > .grow")?.previousElementSibling;
@@ -39,6 +47,7 @@ function toast(text) {
  */
 export function initQuietSave(form, { say, onSaved }) {
     let saving = false;
+    let savedModules = moduleBoxes(form);
     const buttons = () => Array.from(form.elements).filter((field) => field.type === "submit");
 
     async function save(submitter = null) {
@@ -69,7 +78,7 @@ export function initQuietSave(form, { say, onSaved }) {
             return false;
         }
 
-        if (translationFields(form) !== translationFields(fresh)) {
+        if (translationFields(form) !== translationFields(fresh) || moduleBoxes(form) !== savedModules) {
             location.reload();
             return true;
         }
