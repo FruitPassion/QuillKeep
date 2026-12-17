@@ -98,6 +98,10 @@ def split_front_matter(text: str) -> tuple[dict, str, bool]:
     if len(block.encode()) > MAX_PROPERTIES_BYTES:
         return {}, body, False
     try:
+        # An alias ("*name") lets a few bytes stand for a list that holds itself many times over:
+        # flattened below, it would fill the memory. Properties written by hand never use one.
+        if any(isinstance(event, yaml.AliasEvent) for event in yaml.parse(block)):
+            return {}, body, False
         properties = yaml.safe_load(block)
     except yaml.YAMLError:
         return {}, body, False

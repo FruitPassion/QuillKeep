@@ -1,4 +1,5 @@
 import tempfile
+import time
 import zipfile
 from io import BytesIO
 from unittest import mock
@@ -147,6 +148,19 @@ class TreeTests(ImportTestCase):
 
 
 class PropertiesTests(ImportTestCase):
+    def test_properties_with_aliases_are_left_out_instead_of_unfolded(self):
+        # Twelve lists of four times the one before: sixteen million tags once flattened.
+        lines = ["a0: &a0 [x]"] + [
+            f"a{i}: &a{i} [" + ",".join([f"*a{i - 1}"] * 4) + "]" for i in range(1, 12)
+        ]
+        note = "---\n" + "\n".join(lines) + "\ntags: *a11\n---\nText.\n"
+        started = time.monotonic()
+        plan = plan_import(Vault.from_files({"Note.md": note.encode()}))
+        self.assertLess(time.monotonic() - started, 2)
+        self.assertEqual(plan.pages[0].tags, [])
+        self.assertEqual(plan.pages[0].body, "Text.\n")
+        self.assertTrue(any("could not be read" in text for text in plan.warnings))
+
     def test_title_type_tags_and_aliases(self):
         self.do_import(
             {
