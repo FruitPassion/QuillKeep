@@ -74,6 +74,19 @@ La documentation est en anglais : [sommaire](docs/README.md).
   [performances](docs/performance.md)
 - [Journal des changements](CHANGELOG.md) et [feuille de route](ROADMAP.md) (en anglais)
 
+## Comment il est fait
+
+Je conçois Quillkeep, je décide de ce qui y entre et je relis chaque changement, mais l'essentiel du
+code est écrit avec Claude Code, un assistant de programmation IA. Le monde de démonstration a été
+fait de la même façon, son texte comme sa carte (dessinée en code) : il ne sert qu'à essayer l'outil.
+
+Ce qui garantit le sérieux : plus de mille tests lancés à chaque commit, une
+[politique de sécurité](SECURITY.md), l'audit des dépendances, et un vrai wiki de campagne qui
+tourne dessus en production.
+
+Il n'y a aucune IA dans le produit : rien n'est généré, rien n'est envoyé ailleurs, et votre monde
+reste sur votre serveur.
+
 ## Assistance et contributions
 
 - Une question ou une idée : ouvrez une **discussion** sur le dépôt.
@@ -90,4 +103,4 @@ de page renvoie vers l'original, faites-le pointer vers le vôtre (`PROJECT_URL`
 `app/quillkeep/settings/base.py`). Les composants
 tiers sont listés dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Copyright (C) 2026 The project contributors.
+Copyright (C) 2026 Raphael Boudin.

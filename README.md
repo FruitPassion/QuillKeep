@@ -69,6 +69,19 @@ docker compose exec web python manage.py seed_demo
   [performance](docs/performance.md)
 - [Changelog](CHANGELOG.md) and [roadmap](ROADMAP.md)
 
+## How it's built
+
+I design Quillkeep, decide what goes in and review every change, but most of the code is written
+with Claude Code, an AI coding assistant. The demo world was made the same way, its text and its
+map (drawn in code): it is only there to try the tool.
+
+What keeps it in check: more than a thousand tests run on every commit, a
+[security policy](SECURITY.md), dependency audits, and a real campaign wiki running on it in
+production.
+
+There is no AI in the product itself: nothing is generated, nothing is sent anywhere, and your world
+stays on your server.
+
 ## Support and contributing
 
 - A question or an idea: open a **discussion** on the repository.
@@ -85,4 +98,4 @@ original one, point it to yours (`PROJECT_URL` in
 `app/quillkeep/settings/base.py`). Third-party components are listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Copyright (C) 2026 The project contributors.
+Copyright (C) 2026 Raphael Boudin.
