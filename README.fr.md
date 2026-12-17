@@ -44,6 +44,37 @@ configuration.
 | ![Une carte avec un marqueur ouvert](docs/images/map.webp) | ![Une note visible du seul MJ](docs/images/gm-note.webp) |
 | ![Le calendrier](docs/images/calendar.webp) | ![Les réglages avec l'aperçu en direct](docs/images/appearance.webp) |
 
+## Prérequis
+
+Docker avec le plugin Compose, sur un hôte Linux amd64 ou arm64. Un wiki fait tourner trois
+conteneurs (application, cache, passerelle), environ 0,7 Go d'images.
+
+| Serveur | Membres qui lisent en même temps | Mémoire utilisée |
+|---|---|---|
+| 1 vCPU, 1 Go de RAM | jusqu'à ~600 | 0,4 Go (0,6 Go avec 20 000 pages) |
+| 2 vCPU, 2 Go de RAM | jusqu'à ~900 | 0,6 Go |
+| 4 vCPU, 4 Go de RAM | jusqu'à ~1 800 | 0,8 Go (1,1 Go avec 20 000 pages) |
+
+Un groupe de jeu, ou plusieurs, reste loin sous la première ligne : 1 vCPU et 1 Go suffisent
+largement.
+
+- **Les visiteurs non connectés** comptent à peine : la passerelle leur répond depuis son cache
+  (20 000 requêtes par seconde sur un vCPU pendant le test).
+- **Les membres connectés** sont ce qui compte : leurs pages sont construites pour chacun. Un membre
+  ouvre une page toutes les 20 à 60 secondes ; le tableau compte 30 s, et la moitié de ce qui a été
+  mesuré, pour un cœur de serveur plus lent que celui de la machine de test.
+- **Les pages** coûtent de la mémoire, pas de la vitesse : une page est servie aussi vite dans un
+  wiki de 1 000, 5 000 ou 20 000 pages. Au-delà d'environ 10 000 pages, montez `CACHE_MEMORY` à
+  `256mb`.
+- **Les comptes** qui ne lisent pas ne coûtent rien (essayé avec 10 000).
+- **Disque** : la base reste petite (50 Mo pour 5 000 pages et 10 000 comptes pendant le test) ;
+  les cartes et les images prennent le plus de place, et la sauvegarde automatique garde 7 copies
+  des deux.
+- **Construire** l'image sur le serveur demande environ 0,6 Go de mémoire libre : sur un serveur de
+  1 Go, prenez l'image publiée (`WIKI_IMAGE`) ou ajoutez du swap.
+
+Comment c'est mesuré : [performance](docs/performance.md#sizing) (en anglais).
+
 ## Démarrage rapide
 
 Il faut Docker avec le plugin Compose.

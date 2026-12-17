@@ -41,6 +41,34 @@ wiki, and everything about it (name, logo, colours, who can sign in) is configur
 | ![A map with a marker open](docs/images/map.webp) | ![A note only the game master sees](docs/images/gm-note.webp) |
 | ![The calendar](docs/images/calendar.webp) | ![Instance settings with the live preview](docs/images/appearance.webp) |
 
+## Requirements
+
+Docker with the Compose plugin, on an amd64 or arm64 Linux host. A wiki runs three containers
+(application, cache, gateway), about 0.7 GB of images.
+
+| Server | Members reading at the same time | Memory used |
+|---|---|---|
+| 1 vCPU, 1 GB of RAM | up to ~600 | 0.4 GB (0.6 GB with 20 000 pages) |
+| 2 vCPU, 2 GB of RAM | up to ~900 | 0.6 GB |
+| 4 vCPU, 4 GB of RAM | up to ~1 800 | 0.8 GB (1.1 GB with 20 000 pages) |
+
+One gaming group, or several, is far below the first line: 1 vCPU and 1 GB are plenty.
+
+- **Visitors who are not signed in** barely count: the gateway answers them from its cache (20 000
+  requests per second on one vCPU in the test).
+- **Signed-in members** are what counts: their pages are built for each of them. A member opens a
+  page every 20 to 60 seconds; the table counts 30 s, and half of what was measured, for a server
+  core slower than the test machine's.
+- **Pages** cost memory, not speed: a page is served as fast in a wiki of 1 000, 5 000 or 20 000
+  pages. Beyond about 10 000 pages, raise `CACHE_MEMORY` to `256mb`.
+- **Accounts** that are not reading cost nothing (tested with 10 000).
+- **Disk**: the database stays small (50 MB for 5 000 pages and 10 000 accounts in the test); maps
+  and images take the most room, and the automatic backup keeps 7 copies of both.
+- **Building** the image on the server needs about 0.6 GB of free memory: on a 1 GB server, use the
+  published image (`WIKI_IMAGE`) or add swap.
+
+How it was measured: [performance](docs/performance.md#sizing).
+
 ## Quick start
 
 You need Docker with the Compose plugin.
