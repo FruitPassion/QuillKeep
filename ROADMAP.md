@@ -42,9 +42,8 @@ Moving in and writing: import from Obsidian or a folder of Markdown files, synta
 
 A wiki that knows what each table knows, and from when: reveals during sessions, links that appear at a date of the world, mirror pages and certainty, the timeline they build on, Discord announcements.
 
-- [ ] **Mirror pages and certainty** (High): Show how one subject is told by different factions, peoples or eras, and how certain each statement is (confirmed, probable, speculative, rumour).
-- [ ] **Conditional links** (High): Links that only appear once a date of the in-world calendar is reached, to avoid spoilers.
 - [ ] **Reveals** (High): The game master marks what a session revealed, and the players of that campaign see it from then on.
+- [x] **Points of view and certainty** (High): Show how factions, peoples or eras tell the same subject, side by side in tabs, and mark how certain a page or a version is (confirmed, probable, speculative, rumour).
 - [x] **Timeline view** (Medium): A timeline view of the calendar, besides the list.
 - [x] **Discord announcements** (Medium): Post the news of a campaign in the Discord channel of the table.
 
