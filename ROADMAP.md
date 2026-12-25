@@ -40,9 +40,8 @@ Moving in and writing: import from Obsidian or a folder of Markdown files, synta
 
 ## v0.4 – What the table knows
 
-A wiki that knows what each table knows, and from when: reveals during sessions, links that appear at a date of the world, mirror pages and certainty, the timeline they build on, Discord announcements.
+A wiki that knows who tells what, and how sure it is: points of view, certainty of a page, a timeline of the calendar, Discord announcements.
 
-- [ ] **Reveals** (High): The game master marks what a session revealed, and the players of that campaign see it from then on.
 - [x] **Points of view and certainty** (High): Show how factions, peoples or eras tell the same subject, side by side in tabs, and mark how certain a page or a version is (confirmed, probable, speculative, rumour).
 - [x] **Timeline view** (Medium): A timeline view of the calendar, besides the list.
 - [x] **Discord announcements** (Medium): Post the news of a campaign in the Discord channel of the table.
