@@ -25,8 +25,16 @@ else
   pip_audit=(uvx pip-audit)
 fi
 
+# Advisories without a released fix, each one checked to be out of reach here. Remove the line as soon
+# as the fixed version is out.
+ignored=(
+  # Pillow <= 13.0.0, fixed in 13.1.0: crash in the division and modulo of ImageMath, which neither
+  # the application nor its dependencies use.
+  --ignore-vuln CVE-2026-137940
+)
+
 echo "== Python"
-"${pip_audit[@]}" --no-deps --disable-pip -r "$requirements"
+"${pip_audit[@]}" --no-deps --disable-pip "${ignored[@]}" -r "$requirements"
 
 echo "== npm"
 (cd app && npm audit --omit=dev)
