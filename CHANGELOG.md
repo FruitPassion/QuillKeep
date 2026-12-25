@@ -67,6 +67,16 @@ All notable changes to this project are documented here. The format follows
   links to a page and the sessions that mention it are kept instead of being looked up on every
   visit, and unlinked mentions are only counted for staff, the only ones who can fix them.
 
+### Upgrade notes
+
+- If a GM note of your wiki has another block inside, or is written in a quote, run
+  `docker compose exec web python manage.py rebuild_index` and
+  `docker compose exec web python manage.py rebuild_page_links` once after the update. Pages are
+  protected at once, but the search index and the recorded links keep what the former version read
+  in a note until the page is saved again. When in doubt, run both: they only take a moment.
+- A block inside a GM note now needs its own closing `:::`. A note that had a single one for both
+  runs to the end of the page: players see less than before, never more. Add the missing line.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

@@ -89,6 +89,10 @@ When updating to the version that brings [page templates](writing-pages.md#templ
 *Page template* permissions to the groups that write them (*Groups* in the admin): the update does
 not add them to any group, and only superusers have them until then.
 
+When updating from 0.3 or older, run `rebuild_index` and `rebuild_page_links` once (see below) if a
+[GM note](writing-pages.md#gm-notes) has another block inside or is written in a quote: the search
+index and the recorded links may still hold a part of it, read by the former version.
+
 ## Instance status
 
 *Instance status* in the admin (same permission as *Instance settings*) shows the version, database
